@@ -564,6 +564,57 @@
         ] 
       }
     },
+    "full_pid_no_aki_no_cs": {
+      "name": "DE PID - Full PID w/o aki w/o credential sets",
+      "description": "Fordert Daten aus der deutschen PID an; testet ohne aki sowie credential sets",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_given_name", "path": ["given_name"] }, 
+              { "id": "c_family_name", "path": ["family_name"] }, 
+              { "id": "c_birthdate", "path": ["birthdate"] }, 
+              { "id": "c_birth_name", "path": ["birth_name"] }, 
+              { "id": "c_title", "path": ["title"] }, 
+              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
+              { "id": "c_street_address", "path": ["address", "street_address"] }, 
+              { "id": "c_locality", "path": ["address", "locality"] }, 
+              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
+              { "id": "c_country", "path": ["address", "country"] } 
+            ] 
+          } 
+        ] 
+      }
+    },
+    "pid_singe_claim_test": {
+      "name": "DE PID - single attribute (test)",
+      "description": "Fordert Daten aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_title", "path": ["title"] }
+            ] 
+          } 
+        ] 
+      }
+    },
     "full_pid_with_claim_sets_no_aki": {
       "name": "DE PID - Full PID with claim_sets w/o aki",
       "description": "Fordert Daten aus der deutschen PID an; testet credential_sets ohne aki",
