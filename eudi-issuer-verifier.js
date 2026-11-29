@@ -415,7 +415,7 @@ class EUDIPIDIssuerVerifier {
   }
 
   issuePID(params = {}) {
-    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null, x5c = null, issuerPrivateKeyPem } = params;
+    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null, x5c = null, issuerPrivateKeyPem = null } = params;
     const now = Math.floor(Date.now() / 1000);
     const exp = now + (validityDays * 86400);
     console.log("[ISSUER] format:", format);
