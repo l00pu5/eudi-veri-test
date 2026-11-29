@@ -69,6 +69,32 @@ app.get('/error.html', (req, res) => {
   }
 });
 
+// route for serving support page
+app.get(['/support', 'support.html'], (req, res) => {
+  const supportFile = path.join(__dirname, 'support.html');
+  if (fs.existsSync(supportFile)) {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.sendFile(path.join(__dirname, 'support.html'));
+  }
+  else {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.sendFile(path.join(__dirname, 'index.html'));
+  }
+});
+
+// route for serving privacy page
+app.get(['/privacy', '/privacy.html'], (req, res) => {
+  const supportFile = path.join(__dirname, 'privacy.html');
+  if (fs.existsSync(supportFile)) {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.sendFile(path.join(__dirname, 'privacy.html'));
+  }
+  else {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.sendFile(path.join(__dirname, 'index.html'));
+  }
+});
+
 // session management for storing nonces + verification results
 app.use(session({
   secret: crypto.randomBytes(32).toString('hex'),
@@ -2324,9 +2350,11 @@ app.post('/api/issuance/credential', (req, res) => {
   console.log("🔎 credential result:", credResult);
 
   if (credResult.success) {
-    const format = tokenData.format || "dc+sd-jwt";
+    const rawFormat = tokenData.format || activeIssuanceScenario?.credentialType || "dc+sd-jwt";
+    const format = (rawFormat === "mso_mdoc" || rawFormat === "mDL_ISO_18013_5" || rawFormat === "MSO") ? "mso_mdoc" : "dc+sd-jwt";
     const holderJwk = extractHolderJwk(credentialRequest, credResult.devicePublicKeyJwk || tokenData.dpopKey);
     console.log("[ISS] attestation PoP verified; generating credential...");
+    console.log("[ISS] format:", format);
 
     const defaultClaims = {
       given_name: "Erika",
@@ -2349,7 +2377,8 @@ app.post('/api/issuance/credential', (req, res) => {
       claims: finalClaims,
       holderJwk: holderJwk,
       validityDays: tokenData.validityDays || 90,
-      format: format
+      format: format,
+      x5c: (typeof issuerX5cHeaderArray !== "undefined" && issuerX5cHeaderArray.length > 0) ? issuerX5cHeaderArray : x5cHeaderArray
     });
 
     const nonceResponse = pidIssuer.generateNonceResponse();
