@@ -1,0 +1,1009 @@
+{
+  "defaultScenario": "pid_age_18",
+  "scenarios": {
+    "pid_age_18": {
+      "name": "DE PID - age verification",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_age_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_no_claims": {
+      "name": "DE PID - empty claims",
+      "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": []
+          }
+        ] 
+      }
+    },
+    "pid_mdoc_no_claims": {
+      "name": "DE PID (mdoc) - empty claims",
+      "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_mdoc_name.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [ ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_full": {
+      "name": "DE PID - full PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_PID_all.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "birthdate" ] },
+              { "path": [ "place_of_birth" ] },
+              { "path": [ "nationalities" ] },
+              { "path": [ "address", "country" ] },
+              { "path": [ "address", "region" ] },
+              { "path": [ "address", "locality" ] },
+              { "path": [ "address", "postal_code" ] },
+              { "path": [ "address", "street_address" ] },
+              { "path": [ "source_document_type" ] },
+              { "path": [ "title" ] },
+              { "path": [ "birth_name" ] },
+              { "path": [ "raw_eid_birth_date" ] },
+              { "path": [ "issuing_authority" ] },
+              { "path": [ "issuing_country" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_full2": {
+      "name": "DE PID - full PID (with invalid claim)",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_PID_all.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "birthdate" ] },
+              { "path": [ "place_of_birth" ] },
+              { "path": [ "nationalities" ] },
+              { "path": [ "address", "country" ] },
+              { "path": [ "address", "region" ] },
+              { "path": [ "address", "locality" ] },
+              { "path": [ "address", "postal_code" ] },
+              { "path": [ "address", "street_address" ] },
+              { "path": [ "source_document_type" ] },
+              { "path": [ "age_equal_or_over", "12" ] },
+              { "path": [ "age_equal_or_over", "14" ] },
+              { "path": [ "age_equal_or_over", "16" ] },
+              { "path": [ "age_equal_or_over", "18" ] },
+              { "path": [ "age_equal_or_over", "21" ] },
+              { "path": [ "age_equal_or_over", "65" ] },
+              { "path": [ "title" ] },
+              { "path": [ "birth_name" ] },
+              { "path": [ "raw_eid_birth_date" ] },
+              { "path": [ "status" ] },
+              { "path": [ "issuing_authority" ] },
+              { "path": [ "issuing_country" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_name": {
+      "name": "DE PID (mdoc) - name",
+      "description": "Fordert Vorname, Nachname aus der PID im ISO mdoc-Format an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_mdoc_name.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_name2": {
+      "name": "DE PID (mdoc) - name + birth_name",
+      "description": "Fordert Vorname, Nachname und Geburtsname aus der PID im ISO mdoc-Format an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_mdoc_name2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_check": {
+      "name": "DE PID (mdoc) - multiple claims",
+      "description": "Fordert mehrere Claims aus der PID im ISO mdoc-Format an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_mdoc_check2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "nationality" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "resident_state" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "issuing_authority" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "issuing_country" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "source_document_type" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "raw_eid_birth_date" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_age_expired_cert": {
+      "name": "DE PID - age verification - old sandbox certificate",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.cer",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_age_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_invalid_claim": {
+      "name": "DE PID - invalid claim",
+      "description": "Fordert Angaben aus der deutschen PID an; Claim ist invalide, aber im WRPRC deklariert",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_invaölid_claim.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "bla_bla_bla" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_age_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_age_18_a": {
+      "name": "DE PID - age verification - incorrect options value",
+      "description": "Fordert Angaben aus der deutschen PID an; options in credential_sets ist inkorrekt deklariert",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_age" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_age_18_b": {
+      "name": "DE PID - age verification - Untrusted X5C Chain",
+      "description": "Fordert Angaben aus der deutschen PID an; veraltete Zertifikate ohne CRL DPs",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.cer",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_age_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_age_18_oa": {
+      "name": "DE PID - age verification - Overasking",
+      "description": "Fordert Angaben aus der deutschen PID an; Overasking",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_age_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_given_name_only_b": {
+      "name": "DE PID - given_name - Untrusted X5C Chain",
+      "description": "Fordert Vorname aus der deutschen PID an; veraltete Zertifikate ohne CRL DPs",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.cer",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_given_name_only": {
+      "name": "DE PID - given_name",
+      "description": "Fordert Vorname aus der deutschen PID an; aktuelle Zertifikate",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_nbf": {
+      "name": "DE PID - nbf",
+      "description": "Fordert nbf aus der deutschen PID an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_nbf_exp.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "nbf" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "full_pid_with_claim_sets": {
+      "name": "DE PID - Full PID with claim_sets + aki",
+      "description": "Fordert Daten aus der deutschen PID an; testet credential_sets + aki",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "trusted_authorities": [
+              {
+                "type": "aki",
+                "values": [
+                  "DwxXXjAPjh_JTDmMvShj9mxzzd4",
+                  "meBmzkS6HU7Aiwkm88YrTJ-AjAQ",
+                  "gF_OyGFlHJhs9NWUXV_6gFhDvl8"
+                ]
+              }
+            ],
+            "claims": [ 
+              { "id": "c_given_name", "path": ["given_name"] }, 
+              { "id": "c_family_name", "path": ["family_name"] }, 
+              { "id": "c_birthdate", "path": ["birthdate"] }, 
+              { "id": "c_birth_name", "path": ["birth_name"] }, 
+              { "id": "c_title", "path": ["title"] }, 
+              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
+              { "id": "c_street_address", "path": ["address", "street_address"] }, 
+              { "id": "c_locality", "path": ["address", "locality"] }, 
+              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
+              { "id": "c_country", "path": ["address", "country"] } 
+            ], 
+            "claim_sets": [ 
+              [ "c_title", "c_birthdate", "c_place_of_birth", "c_given_name", "c_locality", "c_country", "c_family_name", "c_postal_code", "c_street_address", "c_birth_name" ], 
+              [ "c_birthdate", "c_place_of_birth", "c_given_name", "c_locality", "c_country", "c_family_name", "c_postal_code", "c_street_address", "c_birth_name" ] 
+            ]   
+          } 
+        ] 
+      }
+    },
+    "full_pid_with_aki": {
+      "name": "DE PID - Full PID with aki",
+      "description": "Fordert Daten aus der deutschen PID an; testet aki",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "trusted_authorities": [
+              {
+                "type": "aki",
+                "values": [
+                  "DwxXXjAPjh_JTDmMvShj9mxzzd4",
+                  "meBmzkS6HU7Aiwkm88YrTJ-AjAQ",
+                  "gF_OyGFlHJhs9NWUXV_6gFhDvl8"
+                ]
+              }
+            ],
+            "claims": [ 
+              { "id": "c_given_name", "path": ["given_name"] }, 
+              { "id": "c_family_name", "path": ["family_name"] }, 
+              { "id": "c_birthdate", "path": ["birthdate"] }, 
+              { "id": "c_birth_name", "path": ["birth_name"] }, 
+              { "id": "c_title", "path": ["title"] }, 
+              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
+              { "id": "c_street_address", "path": ["address", "street_address"] }, 
+              { "id": "c_locality", "path": ["address", "locality"] }, 
+              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
+              { "id": "c_country", "path": ["address", "country"] } 
+            ] 
+          } 
+        ] 
+      }
+    },
+    "full_pid_no_aki_no_cs": {
+      "name": "DE PID - Full PID w/o aki w/o credential sets",
+      "description": "Fordert Daten aus der deutschen PID an; testet ohne aki sowie credential sets",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_given_name", "path": ["given_name"] }, 
+              { "id": "c_family_name", "path": ["family_name"] }, 
+              { "id": "c_birthdate", "path": ["birthdate"] }, 
+              { "id": "c_birth_name", "path": ["birth_name"] }, 
+              { "id": "c_title", "path": ["title"] }, 
+              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
+              { "id": "c_street_address", "path": ["address", "street_address"] }, 
+              { "id": "c_locality", "path": ["address", "locality"] }, 
+              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
+              { "id": "c_country", "path": ["address", "country"] } 
+            ] 
+          } 
+        ] 
+      }
+    },
+    "pid_singe_claim_test": {
+      "name": "DE PID - single attribute (test)",
+      "description": "Fordert Daten aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_title", "path": ["title"] }
+            ] 
+          } 
+        ] 
+      }
+    },
+    "full_pid_with_claim_sets_no_aki": {
+      "name": "DE PID - Full PID with claim_sets w/o aki",
+      "description": "Fordert Daten aus der deutschen PID an; testet credential_sets ohne aki",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_02.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "trusted_authorities": [
+              {
+                "type": "aki",
+                "values": [
+                  "DwxXXjAPjh_JTDmMvShj9mxzzd4",
+                  "meBmzkS6HU7Aiwkm88YrTJ-AjAQ",
+                  "gF_OyGFlHJhs9NWUXV_6gFhDvl8"
+                ]
+              }
+            ],
+            "claims": [ 
+              { "id": "c_given_name", "path": ["given_name"] }, 
+              { "id": "c_family_name", "path": ["family_name"] }, 
+              { "id": "c_birthdate", "path": ["birthdate"] }, 
+              { "id": "c_birth_name", "path": ["birth_name"] }, 
+              { "id": "c_title", "path": ["title"] }, 
+              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
+              { "id": "c_street_address", "path": ["address", "street_address"] }, 
+              { "id": "c_locality", "path": ["address", "locality"] }, 
+              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
+              { "id": "c_country", "path": ["address", "country"] } 
+            ], 
+            "claim_sets": [ 
+              [ "c_title", "c_birthdate", "c_place_of_birth", "c_given_name", "c_locality", "c_country", "c_family_name", "c_postal_code", "c_street_address", "c_birth_name" ], 
+              [ "c_birthdate", "c_place_of_birth", "c_given_name", "c_locality", "c_country", "c_family_name", "c_postal_code", "c_street_address", "c_birth_name" ] 
+            ]   
+          } 
+        ] 
+      }
+    },
+    "pid_mdoc_age_18": {
+      "name": "DE PID (mdoc) - age verification (18) - Untrusted X5C Chain",
+      "description": "Fordert Vorname, Nachname und die Bestätigung 'age_over_18' aus der PID im ISO mdoc-Format an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_mdoc.cer",
+        "accessPrivateKey": "certs/access_certificate_key_mdoc.pem",
+        "registrationCertificate": "certs/registration_certificate_mdoc.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_full_identity": {
+      "name": "DE PID - Full PID - invalid signature",
+      "description": "Fordert Vorname, Nachname, Geburtsdatum und Wohnort aus der deutschen PID an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_full_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "birthdate" ] },
+              { "path": [ "place_of_birth", "locality" ] },
+              { "path": [ "address", "street_address" ] },
+              { "path": [ "address", "locality" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "pid_full_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "mdl_license_check": {
+      "name": "Mobile Driving License (mDL / ISO mdoc)",
+      "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "mdl_credential",
+            "format": "mso_mdoc",
+            "meta": { "doc_type": "org.iso.18013.5.1.mDL" },
+            "claims": [
+              { "path": [ "org.iso.18013.5.1", "family_name" ] },
+              { "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "path": [ "org.iso.18013.5.1", "driving_privileges" ] }
+            ]
+          }
+        ],
+        "credential_sets": {
+          "options": [
+            [ "mdl_credential" ]
+          ]
+        }
+      }
+    },
+    "custom_test_scenario": {
+      "name": "Custom Test / Sandbox Credential",
+      "description": "Test-Szenario für generische Identity Credentials in der Sandbox.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "my_identity_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "https://credentials.example.com/identity_credential" ]
+            },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "birthdate" ] },
+              { "path": [ "is_over_18" ] }
+            ]
+          }
+        ],
+        "credential_sets": {
+          "options": [
+            [ "my_identity_credential" ]
+          ]
+        }
+      }
+    },
+    "invalid_vct": {
+      "name": "Custom Test / Invalid VCT Name",
+      "description": "Fordert Attribute aus einem nichtexistenten VCT Type an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "https://credentials.example.com/identity_credential" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          }
+        ],
+        "credential_sets": {
+          "options": [
+            [ "pid_age_credential" ]
+          ]
+        }
+      }
+    },
+    "employee_id_scenario": {
+      "name": "Employee ID - Full",
+      "description": "Fordert Vorname, Nachname, Mitarbeiter-ID, Abteilung und Rolle aus dem Mitarbeiter-Ausweis an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_employee_id_pid.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "employee_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ]
+            },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "employee_id" ] },
+              { "path": [ "department" ] },
+              { "path": [ "role" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "employee_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "employee_id_single": {
+      "name": "Employee ID - Single",
+      "description": "Fordert Vorname aus dem Mitarbeiter-Ausweis an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_employee_id_pid.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "employee_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ]
+            },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "employee_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "mdl_full_check": { 
+      "name": "Mobile Driving License (mDL) - Vollständige Abfrage", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate.pem", 
+        "accessPrivateKey": "certs/access_certificate_key.pem", 
+        "registrationCertificate": "certs/registration_certificate.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }, 
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] }, 
+              { "id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"] }, 
+              { "id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"] }, 
+              { "id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"] }, 
+              { "id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"] }, 
+              { "id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"] }, 
+              { "id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"] }, 
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1", "driving_privileges"] }, 
+              { "id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"] }, 
+              { "id": "claim_administrative_number", "path": ["org.iso.18013.5.1", "administrative_number"] }, 
+              { "id": "claim_sex", "path": ["org.iso.18013.5.1", "sex"] }, 
+              { "id": "claim_height", "path": ["org.iso.18013.5.1", "height"] }, 
+              { "id": "claim_weight", "path": ["org.iso.18013.5.1", "weight"] }, 
+              { "id": "claim_eye_colour", "path": ["org.iso.18013.5.1", "eye_colour"] }, 
+              { "id": "claim_hair_colour", "path": ["org.iso.18013.5.1", "hair_colour"] }, 
+              { "id": "claim_place_of_birth", "path": ["org.iso.18013.5.1", "place_of_birth"] }, 
+              { "id": "claim_resident_address", "path": ["org.iso.18013.5.1", "resident_address"] }, 
+              { "id": "claim_resident_city", "path": ["org.iso.18013.5.1", "resident_city"] }, 
+              { "id": "claim_resident_postal_code", "path": ["org.iso.18013.5.1", "resident_postal_code"] }, 
+              { "id": "claim_resident_country", "path": ["org.iso.18013.5.1", "resident_country"] }, 
+              { "id": "claim_nationality", "path": ["org.iso.18013.5.1", "nationality"] }, 
+              { "id": "claim_issuing_jurisdiction", "path": ["org.iso.18013.5.1", "issuing_jurisdiction"] }, 
+              { "id": "claim_signature_usual_mark", "path": ["org.iso.18013.5.1", "signature_usual_mark"] }, 
+              { "id": "claim_age_in_years", "path": ["org.iso.18013.5.1", "age_in_years"] }, 
+              { "id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"] }, 
+              { "id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"] } 
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "malformed_missing_nonce": {
+      "name": "Negative Test: Fehlendes Nonce-Feld",
+      "description": "Testet die Ablehnung durch die Wallet, wenn das Pflichtfeld 'nonce' im Request Object fehlt.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "payloadOverrides": {
+        "nonce": null
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": ["urn:eudi:pid:de:1"] },
+            "claims": [ { "path": ["given_name"] } ]
+          }
+        ]
+      }
+    },
+    "malformed_scope_dcql_conflict": {
+      "name": "Negative Test: Konflikt scope & dcql_query",
+      "description": "Testet die Ablehnung (invalid_request), wenn sowohl 'dcql_query' als auch 'scope' im Request Object deklariert sind.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "payloadOverrides": {
+        "scope": "pid"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": ["urn:eudi:pid:de:1"] },
+            "claims": [ { "path": ["given_name"] } ]
+          }
+        ]
+      }
+    },
+    "malformed_invalid_header_typ": {
+      "name": "Negative Test: Ungültiger JOSE Header typ",
+      "description": "Testet die Wallet-Reaktion bei abweichendem/ungültigem 'typ'-Header im JWS (z. B. 'invalid-req-type').",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "headerOverrides": {
+        "typ": "invalid-req-type"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": ["urn:eudi:pid:de:1"] },
+            "claims": [ { "path": ["given_name"] } ]
+          }
+        ]
+      }
+    },
+    "malformed_invalid_response_mode": {
+      "name": "Negative Test: Ungültiger response_mode",
+      "description": "Testet die Ablehnung, wenn ein nicht-unterstützter response_mode (z. B. 'plain_post') gefordert wird.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate.pem",
+        "accessPrivateKey": "certs/access_certificate_key.pem",
+        "registrationCertificate": "certs/registration_certificate.jwt"
+      },
+      "payloadOverrides": {
+        "response_mode": "plain_post"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": ["urn:eudi:pid:de:1"] },
+            "claims": [ { "path": ["given_name"] } ]
+          }
+        ]
+      }
+    },
+    "pid_scope_presentation": { 
+      "name": "DE National PID - Scope-basierte Abfrage", 
+      "description": "Fordert die PID unter Verwendung des 'scope'-Parameters anstelle einer 'dcql_query' an.", 
+      "certs": { "accessCertificate": "certs/access_certificate.pem", 
+      "accessPrivateKey": "certs/access_certificate_key.pem", 
+      "registrationCertificate": "certs/registration_certificate.jwt" }, 
+      "payloadOverrides": { "dcql_query": null, "scope": "eu.europa.ec.eudi.pid.1" } }
+  }
+}
