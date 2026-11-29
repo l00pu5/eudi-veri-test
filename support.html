@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support & Helpdesk - EUDI Wallet Ecosystem</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --success-color: #10b981;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 32px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 860px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 36px 32px;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-banner h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        .header-banner p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .status-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .status-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .status-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #166534;
+        }
+
+        .status-sub {
+            font-size: 0.8rem;
+            color: #15803d;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .faq-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .faq-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .faq-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .faq-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background: #f8fafc;
+            transition: border-color 0.15s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: #ffffff;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-submit {
+            background: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-hover);
+        }
+
+        .ticket-alert {
+            display: none;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        .footer {
+            padding: 20px 32px;
+            background: #f1f5f9;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-banner">
+            <div class="header-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                EUDI Support Center
+            </div>
+            <h1>Technischer Support & Developer Helpdesk</h1>
+            <p>Unterstützung für Relying Parties (RP), Credential Issuer und EUDI-Wallet Anbindungen im deutschen Sandbox-Ökosystem.</p>
+        </div>
+
+        <div class="content">
+            <div class="status-card">
+                <div class="status-info">
+                    <div class="status-dot"></div>
+                    <div>
+                        <div class="status-text">Alle EUDI-Ecosystem Services betriebsbereit</div>
+                        <div class="status-sub">OpenID4VCI (Issuance) & OpenID4VP (Presentation) sind aktiv.</div>
+                    </div>
+                </div>
+                <div style="font-size: 0.8rem; color: #64748b; font-weight: 500;">
+                    Sandbox v84.0
+                </div>
+            </div>
+
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Häufige Anfragen & Troubleshooting Guides
+            </h2>
+
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <h3>Zertifikate & Trust Anchors (x5c)</h3>
+                    <p>Fehler wie <code>UNTRUSTED_ISSUER</code> oder fehlendes <code>x5c</code>-Header-Array: Stellen Sie sicher, dass Zertifikate mit der korrekten SAN-URI (z.&nbsp;B. ngrok URL) eingebettet sind.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Wallet App Kompatibilität</h3>
+                    <p>Unterschiede zwischen iOS (<code>EudiWalletKit</code>) und Android (<code>eudi-lib-jvm-sdjwt</code>): Android erfordert strikte SHA-256 <code>_sd</code>-Disclosures und <code>cnf.jwk</code> Holder Binding.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>DCQL Queries & Metadata</h3>
+                    <p>Prüfen Sie, dass <code>meta.vct_values</code> oder <code>doc_type</code> exakt mit dem ausgestellten Credential übereinstimmen und <code>credential_sets</code> in der Abfrage enthalten ist.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>DPoP & WIA Client Attestation</h3>
+                    <p>Fehler bei DPoP-Nachweisen werden durch explizites IEEE P1363 ECDSA Encoding (<code>dsaEncoding: 'ieee-p1363'</code>) für ES256 Signaturen behoben.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Support-Ticket erstellen
+            </h2>
+
+            <div class="form-card">
+                <form id="supportForm" onsubmit="handleSupportSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name / Ansprechpartner</label>
+                            <input type="text" id="name" class="form-control" placeholder="z. B. Sebastian Block" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail Adresse</label>
+                            <input type="email" id="email" class="form-control" placeholder="name@organisation.de" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Themenbereich / Kategorie</label>
+                        <select id="category" class="form-control" required>
+                            <option value="issuance">OpenID4VCI - Credential Ausstellung (Issuance)</option>
+                            <option value="presentation">OpenID4VP - Credential Präsentation (VP)</option>
+                            <option value="certs">Zertifikate, x5c & Trust Anchors (ETSI TS 119 475)</option>
+                            <option value="wallet">Wallet-App Kompatibilität (Android / iOS)</option>
+                            <option value="other">Sonstige Anfrage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Fehlerbeschreibung / Log-Snippet</label>
+                        <textarea id="message" class="form-control" placeholder="Beschreiben Sie den Fehler oder fügen Sie Auszüge aus den Server- oder Wallet-Logs ein..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Support-Anfrage absenden</button>
+                </form>
+
+                <div id="ticketAlert" class="ticket-alert">
+                    <strong>✅ Ticket erfolgreich erstellt!</strong><br>
+                    Ihre Anfrage wurde unter der Vorgangsnummer <strong id="ticketId">#EUDI-SUP-8821</strong> registriert. Unser Support-Team prüft Ihre Logdaten und meldet sich zeitnah per E-Mail.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>&copy; 2026 EUDI Wallet Sandbox Platform &bull; Sebastian Block Demo Org</div>
+            <div>
+                <a href="/privacy">Datenschutz</a> &bull; 
+                <a href="/.well-known/openid-credential-issuer">Metadata Endpoint</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleSupportSubmit(e) {
+            e.preventDefault();
+            const ticketNum = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('ticketId').innerText = '#EUDI-SUP-' + ticketNum;
+            document.getElementById('ticketAlert').style.display = 'block';
+            document.getElementById('supportForm').reset();
+        }
+    </script>
+</body>
+</html>
