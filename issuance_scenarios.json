@@ -5,9 +5,9 @@
       "name": "Employee Badge Card (EAA / SD-JWT VC)",
       "description": "Stellt einen digitalen Mitarbeiter-Ausweis (EAA) im SD-JWT VC Format aus",
       "certs": {
-        "accessCertificate": "certs/access_certificate_02.cer",
-        "accessPrivateKey": "certs/access_certificate_key_02.pem",
-        "registrationCertificate": "certs/registration_certificate_issuance_employee_card.jwt"
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_issuance_employee_card_02.jwt"
       },
       "credentialType": "employee_sd_jwt",
       "vct": "urn:company:employee_id:1",
@@ -25,9 +25,9 @@
       "description": "Legitimierung des Nutzers via Einmalpasswort (OTP) im In-App Browser vor der Nachweisausstellung (OpenID4VCI Authorization Code Flow)",
       "flow": "authorization_code",
       "certs": {
-        "accessCertificate": "certs/access_certificate_02.cer",
-        "accessPrivateKey": "certs/access_certificate_key_02.pem",
-        "registrationCertificate": "certs/registration_certificate_issuance_employee_card.jwt"
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_issuance_employee_card_02.jwt"
       },
       "credentialType": "employee_sd_jwt",
       "vct": "urn:company:employee_id:1",
@@ -45,9 +45,9 @@
       "description": "Verlangt zuerst eine PID-Präsentation (Vor- & Nachname), liest die verifizierten Namen aus dem staatlichen Ausweis aus und stellt darauf basierend den Mitarbeiter-Ausweis aus.",
       "flow": "presentation_required",
       "certs": {
-        "accessCertificate": "certs/issuer_access_certificate.pem",
-        "accessPrivateKey": "certs/issuer_access_certificate_key.pem",
-        "registrationCertificate": "certs/issuer_registration_certificate.jwt"
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_issuance_employee_card_02.jwt"
       },
       "credentialType": "employee_sd_jwt",
       "vct": "urn:company:employee_id:1",
@@ -57,6 +57,25 @@
         "employee_id": "EMP-2026-7788",
         "department": "Identity & Access Management",
         "role": "Lead Security Architect",
+        "country": "DE"
+      }
+    },
+    "eaa_employee_id_old": {
+      "name": "Employee Badge Card (EAA / SD-JWT VC); old certs",
+      "description": "Stellt einen digitalen Mitarbeiter-Ausweis (EAA) im SD-JWT VC Format aus (veraltete Zertifikate)",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_issuance_employee_card.jwt"
+      },
+      "credentialType": "employee_sd_jwt",
+      "vct": "urn:company:employee_id:1",
+      "defaultClaims": {
+        "given_name": "Sebastian",
+        "family_name": "Block",
+        "employee_id": "EMP-1234-5678",
+        "department": "Support Organization",
+        "role": "Master of Disaster",
         "country": "DE"
       }
     }
