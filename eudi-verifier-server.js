@@ -1656,12 +1656,32 @@ app.get('/assets/company_logo.png', (req, res) => {
 app.get([
   '/.well-known/openid-credential-issuer',
   '/.well-known/openid-credential-issuer/api/issuance',
-  '/api/issuance/.well-known/openid-credential-issuer'
+  '/api/issuance/.well-known/openid-credential-issuer',
+  '/.well-known/jwt-vc-issuer',
+  '/.well-known/jwt-vc-issuer/api/issuance',
+  '/api/issuance/.well-known/jwt-vc-issuer'
 ], (req, res) => {
   const issuerUrl = `${ISSUER_CONFIG.publicUrl}/api/issuance`;
   const metadata = {
     credential_issuer: issuerUrl,
-    authorization_servers: [`${ISSUER_CONFIG.publicUrl}/api/issuance`],
+    issuer: issuerUrl,
+    jwks: {
+      keys: [
+        {
+          ...demoIssuerKeys.publicKey.export({ format: 'jwk' }),
+          kid: 'issuer-key-1',
+          use: 'sig',
+          alg: 'ES256'
+        },
+        {
+          ...demoIssuerKeys.publicKey.export({ format: 'jwk' }),
+          kid: 'issuer-enc-key-1',
+          use: 'enc',
+          alg: 'ECDH-ES'
+        }
+      ]
+    },
+    authorization_servers: [issuerUrl],
     credential_endpoint: `${issuerUrl}/credential`,
     nonce_endpoint: `${issuerUrl}/nonce`,
     credential_response_encryption: {
