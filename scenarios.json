@@ -802,8 +802,8 @@
       }
     },
     "employee_id_scenario": {
-      "name": "Mitarbeiter-Ausweis (Employee ID)",
-      "description": "Fordert Vorname, Nachname, Mitarbeiter-ID, Abteilung und Rolle aus dem Mitarbeiter-Ausweis an.",
+      "name": "Employee ID - Full",
+      "description": "Fordert Vorname, Nachname, Mitarbeiter-ID, Abteilung und Rolle aus dem Mitarbeiter-Ausweis an",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
