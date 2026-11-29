@@ -415,14 +415,18 @@ class EUDIPIDIssuerVerifier {
   }
 
   issuePID(params = {}) {
-    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null } = params;
+    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null, x5c = null } = params;
     const now = Math.floor(Date.now() / 1000);
     const exp = now + (validityDays * 86400);
+    console.log("[ISSUER] format:", format);
+    console.log("[ISSUER] holderJwk:", holderJwk);
 
-    const isSdJwt = (format === 'dc+sd-jwt' || format === 'vc+sd-jwt' || !format || format === 'jwt_vc_json');
+    const isMdoc = format === "mso_mdoc" || format === "mDL_ISO_18013_5" || format === "MSO";
+    const normalizedFormat = isMdoc ? "mso_mdoc" : "dc+sd-jwt";
 
-    if (!isSdJwt) {
+    if (isMdoc) {
       // MSO / ISO mdoc fallback (simple token)
+      console.log("[ISSUER]", "mdoc fallback scenario");
       const payload = {
         iss: this.issuerId,
         sub: params.sub || ('sub_' + crypto.randomBytes(8).toString('hex')),
@@ -449,79 +453,84 @@ class EUDIPIDIssuerVerifier {
 
       return `${tokenInput}.${signature}`;
     }
+    else {
+      // SD-JWT
+      console.log("[ISSUER] SD-JWT issuance path");
+      const disclosures = [];
+      const sdHashes = [];
 
-    const reservedKeys = new Set(['iss', 'sub', 'iat', 'exp', 'nbf', 'vct', 'cnf', '_sd_alg', 'status', '_sd']);
+      const payload = {
+        iss: this.issuerId,
+        sub: params.sub || ('sub_' + crypto.randomBytes(8).toString('hex')),
+        iat: now,
+        exp: exp,
+        vct: params.vct || claims.vct || 'urn:company:employee_id:1'
+      };
 
-    const payload = {
-      iss: this.issuerId,
-      sub: params.sub || ('sub_' + crypto.randomBytes(8).toString('hex')),
-      iat: now,
-      exp: exp,
-      vct: params.vct || claims.vct || 'urn:company:employee_id:1'
-    };
-
-    const effectiveHolderJwk = holderJwk || (claims.cnf && claims.cnf.jwk) || null;
-    if (effectiveHolderJwk) {
-      payload.cnf = { jwk: effectiveHolderJwk };
-    } else if (claims.cnf) {
-      payload.cnf = claims.cnf;
-    }
-
-    const sdArray = [];
-    const disclosures = [];
-
-    for (const [key, val] of Object.entries(claims)) {
-      if (reservedKeys.has(key)) continue;
-
-      // random salt (16 bytes / 128 bit) for unlinkability
-      const salt = crypto.randomBytes(16).toString('base64url');
-      const disclosureTuple = [salt, key, val];
-
-      // Base64URL(JSON.stringify([salt, key, val]))
-      const disclosureB64 = Buffer.from(JSON.stringify(disclosureTuple), 'utf8').toString('base64url');
-
-      // SHA-256 hash of disclosure string
-      const digest = crypto.createHash('sha256').update(disclosureB64, 'ascii').digest('base64url');
-
-      sdArray.push(digest);
-      disclosures.push(disclosureB64);
-    }
-
-    if (sdArray.length > 0) {
-      payload._sd = sdArray;
-      payload._sd_alg = 'sha-256';
-    }
-
-    const header = {
-      alg: 'ES256',
-      typ: format === 'vc+sd-jwt' ? 'vc+sd-jwt' : 'dc+sd-jwt'
-    };
-
-    const tokenInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
-
-    let signature = 'demo_sig';
-    if (this.issuerPrivateKeyPem) {
-      try {
-        signature = crypto.sign('SHA256', Buffer.from(tokenInput), {
-          key: this.issuerPrivateKeyPem,
-          dsaEncoding: 'ieee-p1363'
-        }).toString('base64url');
-      } catch (e) {
-        console.warn('Signing error at the issuer:', e.message);
+      const effectiveHolderJwk = holderJwk || params.holderJwk || claims.cnf?.jwk;
+      if (effectiveHolderJwk) {
+        payload.cnf = { jwk: effectiveHolderJwk };
       }
+
+      Object.entries(claims).forEach(([key, val]) => {
+        if (['iss', 'sub', 'iat', 'exp', 'vct', 'cnf', '_sd', '_sd_alg'].includes(key)) {
+          payload[key] = val;
+        } else {
+          const salt = crypto.randomBytes(16).toString('base64url');
+          const disclosureTuple = [salt, key, val];
+          const disclosureB64Url = Buffer.from(JSON.stringify(disclosureTuple)).toString('base64url');
+
+          disclosures.push(disclosureB64Url);
+
+          const digest = crypto.createHash('sha256')
+            .update(disclosureB64Url)
+            .digest('base64url');
+          sdHashes.push(digest);
+        }
+      });
+
+      payload._sd = sdHashes;
+      payload._sd_alg = 'sha-256';
+
+      const header = {
+        alg: 'ES256',
+        typ: 'dc+sd-jwt'
+      };
+
+      const effectiveX5c = x5c || params.x5cHeaderArray || this.issuerX5cHeaderArray;
+      if (effectiveX5c && Array.isArray(effectiveX5c) && effectiveX5c.length > 0) {
+        console.log("[ISSUER] adding X5C to header");
+        header.x5c = effectiveX5c;
+      } else if (this.issuerPublicKeyPem) {
+        console.log("[ISSUER] adding JWK to header");
+        try {
+          header.jwk = crypto.createPublicKey(this.issuerPublicKeyPem).export({ format: "jwk" });
+        } catch (e) { }
+      }
+
+      const tokenInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
+
+      let signature = 'demo_sig';
+      if (this.issuerPrivateKeyPem) {
+        try {
+          signature = crypto.sign('SHA256', Buffer.from(tokenInput), {
+            key: this.issuerPrivateKeyPem,
+            dsaEncoding: 'ieee-p1363'
+          }).toString('base64url');
+        } catch (e) {
+          console.warn('[ISSUER] signing error:', e.message);
+        }
+      }
+
+      let sdJwtVc = `${tokenInput}.${signature}`;
+      disclosures.forEach(d => {
+        sdJwtVc += `~${d}`;
+      });
+      sdJwtVc += '~';
+
+      console.log("[ISSUER] SD-JWT output:", sdJwtVc);
+      return sdJwtVc;
     }
-
-    const issuerJwt = `${tokenInput}.${signature}`;
-
-    // SD-JWT format: issuer_jwt~disclosure1~disclosure2~...~
-    let sdJwtResult = issuerJwt;
-    if (disclosures.length > 0) {
-      sdJwtResult += '~' + disclosures.join('~') + '~';
-    } else {
-      sdJwtResult += '~';
-    }
-
-    return sdJwtResult;
   }
 
   ___issuePID(params = {}) {
