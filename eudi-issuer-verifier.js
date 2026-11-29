@@ -415,11 +415,13 @@ class EUDIPIDIssuerVerifier {
   }
 
   issuePID(params = {}) {
-    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null, x5c = null } = params;
+    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null, x5c = null, issuerPrivateKeyPem } = params;
     const now = Math.floor(Date.now() / 1000);
     const exp = now + (validityDays * 86400);
     console.log("[ISSUER] format:", format);
     console.log("[ISSUER] holderJwk:", holderJwk);
+
+    const keyToUse = issuerPrivateKeyPem || this.issuerPrivateKeyPem;
 
     const isMdoc = format === "mso_mdoc" || format === "mDL_ISO_18013_5" || format === "MSO";
     const normalizedFormat = isMdoc ? "mso_mdoc" : "dc+sd-jwt";
@@ -440,10 +442,10 @@ class EUDIPIDIssuerVerifier {
       const tokenInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
       let signature = 'demo_sig';
 
-      if (this.issuerPrivateKeyPem) {
+      if (keyToUse) {
         try {
           signature = crypto.sign('SHA256', Buffer.from(tokenInput), {
-            key: this.issuerPrivateKeyPem,
+            key: keyToUse,
             dsaEncoding: 'ieee-p1363'
           }).toString('base64url');
         } catch (e) {
@@ -511,10 +513,10 @@ class EUDIPIDIssuerVerifier {
       const tokenInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
 
       let signature = 'demo_sig';
-      if (this.issuerPrivateKeyPem) {
+      if (keyToUse) {
         try {
           signature = crypto.sign('SHA256', Buffer.from(tokenInput), {
-            key: this.issuerPrivateKeyPem,
+            key: keyToUse,
             dsaEncoding: 'ieee-p1363'
           }).toString('base64url');
         } catch (e) {

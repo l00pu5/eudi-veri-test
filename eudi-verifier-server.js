@@ -2373,11 +2373,14 @@ app.post('/api/issuance/credential', (req, res) => {
 
     console.log("🔎 claims:", finalClaims);
 
+    const signingKey = (typeof issuerAccessCertPrivateKeyPem !== "undefined" && issuerAccessCertPrivateKeyPem) ? issuerAccessCertPrivateKeyPem : demoIssuerKeys.privateKey;
+
     const issuedCredential = pidIssuer.issuePID({
       claims: finalClaims,
       holderJwk: holderJwk,
       validityDays: tokenData.validityDays || 90,
       format: format,
+      issuerPrivateKeyPem: signingKey,
       x5c: (typeof issuerX5cHeaderArray !== "undefined" && issuerX5cHeaderArray.length > 0) ? issuerX5cHeaderArray : x5cHeaderArray
     });
 
