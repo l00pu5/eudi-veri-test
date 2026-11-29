@@ -433,7 +433,7 @@ class EUDIPIDIssuerVerifier {
     }
 
     const isMdoc = format === "mso_doc" || format === "mDL_ISO_18013_5" || format === "MSO";
-    const headerTyp = isMdoc ? "MSO" : (format === "vc+sd-jwt" ? "vs+sd-jwt" : "dc-sd-jwt");
+    const headerTyp = isMdoc ? "MSO" : (format === "vc+sd-jwt" ? "vs+sd-jwt" : "dc+sd-jwt");
 
     const header = {
       alg: 'ES256',
