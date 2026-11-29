@@ -419,6 +419,116 @@ class EUDIPIDIssuerVerifier {
     const now = Math.floor(Date.now() / 1000);
     const exp = now + (validityDays * 86400);
 
+    const isSdJwt = (format === 'dc+sd-jwt' || format === 'vc+sd-jwt' || !format || format === 'jwt_vc_json');
+
+    if (!isSdJwt) {
+      // MSO / ISO mdoc fallback (simple token)
+      const payload = {
+        iss: this.issuerId,
+        sub: params.sub || ('sub_' + crypto.randomBytes(8).toString('hex')),
+        iat: now,
+        exp: exp,
+        vct: params.vct || claims.vct || 'org.iso.18013.5.1.mDL',
+        ...claims
+      };
+
+      const header = { alg: 'ES256', typ: 'MSO' };
+      const tokenInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
+      let signature = 'demo_sig';
+
+      if (this.issuerPrivateKeyPem) {
+        try {
+          signature = crypto.sign('SHA256', Buffer.from(tokenInput), {
+            key: this.issuerPrivateKeyPem,
+            dsaEncoding: 'ieee-p1363'
+          }).toString('base64url');
+        } catch (e) {
+          console.warn('Signing error at the issuer:', e.message);
+        }
+      }
+
+      return `${tokenInput}.${signature}`;
+    }
+
+    const reservedKeys = new Set(['iss', 'sub', 'iat', 'exp', 'nbf', 'vct', 'cnf', '_sd_alg', 'status', '_sd']);
+
+    const payload = {
+      iss: this.issuerId,
+      sub: params.sub || ('sub_' + crypto.randomBytes(8).toString('hex')),
+      iat: now,
+      exp: exp,
+      vct: params.vct || claims.vct || 'urn:company:employee_id:1'
+    };
+
+    const effectiveHolderJwk = holderJwk || (claims.cnf && claims.cnf.jwk) || null;
+    if (effectiveHolderJwk) {
+      payload.cnf = { jwk: effectiveHolderJwk };
+    } else if (claims.cnf) {
+      payload.cnf = claims.cnf;
+    }
+
+    const sdArray = [];
+    const disclosures = [];
+
+    for (const [key, val] of Object.entries(claims)) {
+      if (reservedKeys.has(key)) continue;
+
+      // random salt (16 bytes / 128 bit) for unlinkability
+      const salt = crypto.randomBytes(16).toString('base64url');
+      const disclosureTuple = [salt, key, val];
+
+      // Base64URL(JSON.stringify([salt, key, val]))
+      const disclosureB64 = Buffer.from(JSON.stringify(disclosureTuple), 'utf8').toString('base64url');
+
+      // SHA-256 hash of disclosure string
+      const digest = crypto.createHash('sha256').update(disclosureB64, 'ascii').digest('base64url');
+
+      sdArray.push(digest);
+      disclosures.push(disclosureB64);
+    }
+
+    if (sdArray.length > 0) {
+      payload._sd = sdArray;
+      payload._sd_alg = 'sha-256';
+    }
+
+    const header = {
+      alg: 'ES256',
+      typ: format === 'vc+sd-jwt' ? 'vc+sd-jwt' : 'dc+sd-jwt'
+    };
+
+    const tokenInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
+
+    let signature = 'demo_sig';
+    if (this.issuerPrivateKeyPem) {
+      try {
+        signature = crypto.sign('SHA256', Buffer.from(tokenInput), {
+          key: this.issuerPrivateKeyPem,
+          dsaEncoding: 'ieee-p1363'
+        }).toString('base64url');
+      } catch (e) {
+        console.warn('Signing error at the issuer:', e.message);
+      }
+    }
+
+    const issuerJwt = `${tokenInput}.${signature}`;
+
+    // SD-JWT format: issuer_jwt~disclosure1~disclosure2~...~
+    let sdJwtResult = issuerJwt;
+    if (disclosures.length > 0) {
+      sdJwtResult += '~' + disclosures.join('~') + '~';
+    } else {
+      sdJwtResult += '~';
+    }
+
+    return sdJwtResult;
+  }
+
+  ___issuePID(params = {}) {
+    const { claims = {}, validityDays = 90, format = 'dc+sd-jwt', holderJwk = null } = params;
+    const now = Math.floor(Date.now() / 1000);
+    const exp = now + (validityDays * 86400);
+
     const payload = {
       iss: this.issuerId,
       sub: 'sub_' + crypto.randomBytes(8).toString('hex'),
