@@ -57,6 +57,18 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// route for serving the test page
+app.get(['/test', '/test.html'], (req, res) => {
+  const errorFile = path.join(__dirname, 'test.html');
+  if (fs.existsSync(errorFile)) {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.sendFile(errorFile);
+  } else {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.sendFile(path.join(__dirname, 'index.html'));
+  }
+});
+
 // route for serving the error page
 app.get('/error.html', (req, res) => {
   const errorFile = path.join(__dirname, 'error.html');
@@ -70,7 +82,7 @@ app.get('/error.html', (req, res) => {
 });
 
 // route for serving support page
-app.get(['/support', 'support.html'], (req, res) => {
+app.get(['/support', '/support.html'], (req, res) => {
   const supportFile = path.join(__dirname, 'support.html');
   if (fs.existsSync(supportFile)) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
