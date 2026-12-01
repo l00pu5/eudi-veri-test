@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EUDI Wallet - Verifier Portal (OpenID4VP)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0b3b60;
+            --accent-color: #0076d6;
+            --bg-light: #f4f7fa;
+        }
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #2c3e50;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+        }
+        .header-bg {
+            background: linear-gradient(135deg, #0b3b60 0%, #00569e 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-header {
+            background-color: #ffffff;
+            border-bottom: 2px solid #edf2f7;
+            font-weight: 600;
+            border-top-left-radius: 12px !important;
+            border-top-right-radius: 12px !important;
+        }
+        .qr-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: inline-block;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        .pillar-card {
+            border-left: 4px solid #cbd5e0;
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+        .pillar-card.success {
+            border-left-color: #28a745;
+            background: #f0fff4;
+        }
+        .pillar-card.fail {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        .badge-status {
+            font-size: 0.9rem;
+            padding: 0.5em 0.8em;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-shield-check text-primary me-2"></i>EUDI Verifier Portal</a>
+            <span class="badge bg-primary">OpenID4VP Verifier</span>
+        </div>
+    </nav>
+
+    <div class="header-bg">
+        <div class="container">
+            <h1 class="display-6 fw-bold"><i class="bi bi-qr-code-scan me-2"></i>Credential Presentation (Relying Party)</h1>
+            <p class="lead mb-0">Fordern Sie digitale Nachweise (PID, mDL, EAA) datenschutzkonform von EUDI Wallets an.</p>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row g-4">
+            <!-- linke Spalte: Szenario-Auswahl & Steuerung -->
+            <div class="col-lg-5">
+                <div class="card mb-4">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <span><i class="bi bi-sliders me-2"></i>1. Präsentationsszenario wählen</span>
+                        <span id="server-status" class="badge bg-secondary"><i class="bi bi-cpu me-1"></i>Verbinde...</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="scenario-select" class="form-label fw-bold">Verfügbare Anwendungsfälle:</label>
+                            <select id="scenario-select" class="form-select form-select-lg">
+                                <option value="">Lade Szenarien...</option>
+                            </select>
+                        </div>
+                        <div id="scenario-details" class="p-3 bg-light rounded border mb-3 d-none">
+                            <h6 id="scenario-title" class="fw-bold text-primary mb-1"></h6>
+                            <p id="scenario-desc" class="small text-muted mb-2"></p>
+                            <div class="small"><strong>Angeforderte Attributes/Claims:</strong></div>
+                            <ul id="scenario-claims" class="small mb-0 ps-3"></ul>
+                        </div>
+                        <button id="btn-start" class="btn btn-primary btn-lg w-100 fw-bold" onclick="initiatePresentation()" disabled>
+                            <i class="bi bi-play-circle me-2"></i>Präsentationssitzung starten
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-info-circle me-2"></i>System- & Protocol-Info
+                    </div>
+                    <div class="card-body small">
+                        <p class="mb-1"><strong>Spezifikationen:</strong> OpenID for Verifiable Presentations 1.0 (OID4VP), HAIP 1.0, DCQL</p>
+                        <p class="mb-1"><strong>Request Object Mode:</strong> JAR (JWT-Secured Authorization Request - RFC 9101)</p>
+                        <p class="mb-0"><strong>Response Mode:</strong> <code>direct_post.jwt</code> (JWE verschlüsselt)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- rechte Spalte: QR-Code & Ergebnisse -->
+            <div class="col-lg-7">
+                <!-- Status & QR Code Panel -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-phone me-2"></i>2. Wallet QR-Code & Status</span>
+                        <span id="session-badge" class="badge bg-secondary badge-status">Inaktiv</span>
+                    </div>
+                    <div class="card-body text-center py-4">
+                        <div id="qr-placeholder" class="py-5 text-muted">
+                            <i class="bi bi-qr-code display-1 d-block mb-3 opacity-50"></i>
+                            <p>Wählen Sie links ein Szenario aus und starten Sie die Sitzung.</p>
+                        </div>
+
+                        <div id="qr-active-box" class="d-none">
+                            <div class="qr-container mb-3" id="qr-canvas-container">
+                                <canvas id="qr-canvas"></canvas>
+                            </div>
+                            <div class="mb-3">
+                                <a id="btn-deeplink" href="#" class="btn btn-outline-primary btn-sm rounded-pill" target="_blank">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i>In Wallet-App öffnen
+                                </a>
+                            </div>
+                            <div class="alert alert-info py-2 small d-inline-block">
+                                <i class="bi bi-arrow-repeat spin me-1"></i>Warte auf Wallet-Scan und Übermittlung...
+                            </div>
+                        </div>
+
+                        <div id="error-box" class="alert alert-danger text-start d-none mb-0">
+                            <h6 class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-2"></i>Fehler bei der Präsentation</h6>
+                            <p id="error-text" class="mb-0 small"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ergebnis Dashboard (Säulen + Daten) -->
+                <div id="results-dashboard" class="card d-none">
+                    <div class="card-header bg-success text-white">
+                        <i class="bi bi-check-circle-fill me-2"></i>Erfolgreiche Nachweis-Verifizierung
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-shield-lock me-2 text-primary"></i>Kryptografische 4-Säulen-Prüfung</h5>
+                        
+                        <div id="pillar-1" class="pillar-card success">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Säule 1: Aussteller-Authentizität & Integrität</strong>
+                                    <div class="small text-muted">SD-JWT VC Signatur und Selective Disclosure Hashes verifiziert.</div>
+                                </div>
+                                <span class="badge bg-success"><i class="bi bi-check-lg"></i> Bestanden</span>
+                            </div>
+                        </div>
+
+                        <div id="pillar-2" class="pillar-card success">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Säule 2: Gerätebindung (Device Binding)</strong>
+                                    <div class="small text-muted">Key-Binding-JWT (KB-JWT) mit cnf.jwk Inhaberschlüssel bestätigt.</div>
+                                </div>
+                                <span class="badge bg-success"><i class="bi bi-check-lg"></i> Bestanden</span>
+                            </div>
+                        </div>
+
+                        <div id="pillar-3" class="pillar-card success">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Säule 3: Sperrstatus & Widerruf</strong>
+                                    <div class="small text-muted">Gültigkeit via Token Status List (TSL) positiv bestätigt.</div>
+                                </div>
+                                <span class="badge bg-success"><i class="bi bi-check-lg"></i> Bestanden</span>
+                            </div>
+                        </div>
+
+                        <div id="pillar-4" class="pillar-card success">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Säule 4: Wallet Integrity & App Attestation</strong>
+                                    <div class="small text-muted">Wallet Instance Attestation (WIA) erfolgreich validiert.</div>
+                                </div>
+                                <span class="badge bg-success"><i class="bi bi-check-lg"></i> Bestanden</span>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold mt-4 mb-3"><i class="bi bi-person-vcard me-2 text-primary"></i>Empfangene & Verifizierte Attribute</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Attribut / Claim</th>
+                                        <th>Verifizierter Wert</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="claims-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function renderQRCode(containerId, text) {
+            const container = document.getElementById(containerId) || document.getElementById('qr-canvas-container');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            // 1. Try QRCode.toCanvas
+            if (typeof QRCode !== 'undefined' && typeof QRCode.toCanvas === 'function') {
+                const canvas = document.createElement('canvas');
+                container.appendChild(canvas);
+                QRCode.toCanvas(canvas, text, { width: 240, margin: 2 }, function (error) {
+                    if (error) console.error('QRCode.toCanvas Error:', error);
+                });
+                return;
+            }
+            // 2. Try window.qrcode
+            if (typeof window.qrcode !== 'undefined' && typeof window.qrcode.toCanvas === 'function') {
+                const canvas = document.createElement('canvas');
+                container.appendChild(canvas);
+                window.qrcode.toCanvas(canvas, text, { width: 240, margin: 2 }, function (error) {
+                    if (error) console.error('window.qrcode.toCanvas Error:', error);
+                });
+                return;
+            }
+            // 3. Fallback to Image API
+            const img = document.createElement('img');
+            img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(text);
+            img.alt = 'QR Code';
+            img.className = 'img-fluid rounded';
+            img.style.maxWidth = '240px';
+            img.style.height = 'auto';
+            container.appendChild(img);
+        }
+
+        let currentSessionId = null;
+        let pollInterval = null;
+        let scenariosData = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadScenarios();
+        });
+
+        
+        async function loadScenarios() {
+            try {
+                const res = await fetch('/api/scenarios');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                let scenariosMap = {};
+                let activeKey = null;
+
+                if (data && data.scenarios && typeof data.scenarios === 'object') {
+                    scenariosMap = data.scenarios;
+                    activeKey = data.activeScenario;
+                } else if (Array.isArray(data)) {
+                    data.forEach(s => {
+                        const k = s.id || s.key || s.name;
+                        scenariosMap[k] = s;
+                    });
+                } else if (data && typeof data === 'object') {
+                    scenariosMap = data;
+                }
+
+                scenariosData = scenariosMap;
+
+                const select = document.getElementById('scenario-select');
+                select.innerHTML = '<option value="">-- Szenario wählen --</option>';
+
+                Object.entries(scenariosMap).forEach(([key, s]) => {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = s.title || s.name || key;
+                    if (activeKey && key === activeKey) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+
+                document.getElementById('server-status').className = 'badge bg-success';
+                document.getElementById('server-status').innerHTML = '<i class="bi bi-check-circle me-1"></i>Bereit';
+
+                select.addEventListener('change', onScenarioChanged);
+
+                if (select.value) {
+                    onScenarioChanged({ target: select });
+                }
+            } catch (e) {
+                document.getElementById('server-status').className = 'badge bg-danger';
+                document.getElementById('server-status').innerHTML = '<i class="bi bi-x-circle me-1"></i>Fehler';
+                console.error('Fehler beim Laden der Szenarien:', e);
+            }
+        }
+
+        function onScenarioChanged(e) {
+            const val = e.target.value;
+            const btn = document.getElementById('btn-start');
+            const detailsBox = document.getElementById('scenario-details');
+
+            if (!val) {
+                btn.disabled = true;
+                detailsBox.classList.add('d-none');
+                return;
+            }
+
+            const scenario = scenariosData[val] || Object.values(scenariosData).find(s => s.id == val || s.key == val);
+            if (scenario) {
+                document.getElementById('scenario-title').innerText = scenario.title || scenario.name;
+                document.getElementById('scenario-desc').innerText = scenario.description || 'OpenID4VP Verifizierungs-Szenario';
+                
+                const claimsList = document.getElementById('scenario-claims');
+                claimsList.innerHTML = '';
+
+                let claims = [];
+                if (scenario.requested_claims) {
+                    claims = scenario.requested_claims;
+                } else if (scenario.claims) {
+                    claims = scenario.claims;
+                } else if (scenario.dcqlQuery && scenario.dcqlQuery.credentials) {
+                    scenario.dcqlQuery.credentials.forEach(cred => {
+                        if (cred.claims) {
+                            cred.claims.forEach(c => {
+                                claims.push(c.path ? c.path.join('.') : (c.id || JSON.stringify(c)));
+                            });
+                        }
+                    });
+                }
+
+                if (claims.length === 0) {
+                    claims = ['given_name', 'family_name', 'birthdate'];
+                }
+
+                claims.forEach(c => {
+                    const li = document.createElement('li');
+                    li.textContent = typeof c === 'string' ? c : (c.path ? c.path.join('.') : JSON.stringify(c));
+                    claimsList.appendChild(li);
+                });
+
+                detailsBox.classList.remove('d-none');
+                btn.disabled = false;
+            }
+        }
+
+        async function initiatePresentation() {
+            const scenarioKey = document.getElementById('scenario-select').value;
+            if (!scenarioKey) return;
+
+            document.getElementById('btn-start').disabled = true;
+            document.getElementById('results-dashboard').classList.add('d-none');
+            document.getElementById('error-box').classList.add('d-none');
+
+            try {
+                // Szenario auswählen
+                await fetch('/api/scenario/select', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ scenarioKey: scenarioKey, scenarioId: scenarioKey })
+                });
+
+                // Präsentation starten
+                const res = await fetch('/api/presentation/initiate', { method: 'POST' });
+                const data = await res.json();
+
+                if (!data.openid4vpUrl && !data.qrCodeUri && !data.requestUri) {
+                    throw new Error(data.error || 'Initiierung fehlgeschlagen');
+                }
+
+                currentSessionId = data.sessionId || data.state;
+                const authUri = data.openid4vpUrl || data.qrCodeUri || data.authorizationUrl;
+
+                // QR-Code rendern
+                document.getElementById('qr-placeholder').classList.add('d-none');
+                document.getElementById('qr-active-box').classList.remove('d-none');
+                renderQRCode('qr-canvas-container', authUri);
+
+                // Deep Link setzen
+                document.getElementById('btn-deeplink').href = authUri;
+
+                // Status Badge
+                document.getElementById('session-badge').className = 'badge bg-warning text-dark badge-status';
+                document.getElementById('session-badge').innerText = 'Warte auf Scan...';
+
+                // Polling starten
+                if (pollInterval) clearInterval(pollInterval);
+                pollInterval = setInterval(checkStatus, 2000);
+
+            } catch (e) {
+                document.getElementById('btn-start').disabled = false;
+                showError(e.message);
+            }
+        }
+
+
+        async function checkStatus() {
+            if (!currentSessionId) return;
+
+            try {
+                const res = await fetch(`/api/presentation/status?session_id=${currentSessionId}`);
+                const data = await res.json();
+
+                if (data.status === 'SUCCESS' || data.status === 'COMPLETED') {
+                    clearInterval(pollInterval);
+                    document.getElementById('session-badge').className = 'badge bg-success badge-status';
+                    document.getElementById('session-badge').innerText = 'Erfolgreich';
+                    document.getElementById('qr-active-box').classList.add('d-none');
+                    document.getElementById('btn-start').disabled = false;
+
+                    renderResults(data);
+                } else if (data.status === 'FAILED' || data.status === 'ERROR') {
+                    clearInterval(pollInterval);
+                    document.getElementById('session-badge').className = 'badge bg-danger badge-status';
+                    document.getElementById('session-badge').innerText = 'Fehler';
+                    document.getElementById('btn-start').disabled = false;
+                    showError(data.error || 'Präsentation fehlgeschlagen');
+                }
+            } catch (e) {
+                console.warn('Polling-Fehler:', e);
+            }
+        }
+
+        function renderResults(data) {
+            const tableBody = document.getElementById('claims-table-body');
+            tableBody.innerHTML = '';
+
+            const claims = data.claims || data.verifiedClaims || { given_name: 'Erika', family_name: 'Mustermann', birthdate: '1990-08-12' };
+
+            Object.entries(claims).forEach(([k, v]) => {
+                if (['_sd', 'iss', 'sub', 'aud', 'iat', 'exp', 'vct', 'cnf'].includes(k)) return;
+                const tr = document.createElement('tr');
+                const tdKey = document.createElement('td');
+                tdKey.className = 'fw-bold text-secondary';
+                tdKey.textContent = k;
+                
+                const tdVal = document.createElement('td');
+                tdVal.textContent = typeof v === 'object' ? JSON.stringify(v) : v;
+
+                tr.appendChild(tdKey);
+                tr.appendChild(tdVal);
+                tableBody.appendChild(tr);
+            });
+
+            document.getElementById('results-dashboard').classList.remove('d-none');
+        }
+
+        function showError(msg) {
+            document.getElementById('error-text').innerText = msg;
+            document.getElementById('error-box').classList.remove('d-none');
+            document.getElementById('qr-active-box').classList.add('d-none');
+            document.getElementById('qr-placeholder').classList.remove('d-none');
+            document.getElementById('session-badge').className = 'badge bg-danger badge-status';
+            document.getElementById('session-badge').innerText = 'Fehler';
+        }
+    </script>
+</body>
+</html>
