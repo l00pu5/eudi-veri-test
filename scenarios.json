@@ -1002,7 +1002,7 @@
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
-        "registrationCertificate": "certs/registration_certificate_invaölid_claim.jwt"
+        "registrationCertificate": "certs/registration_certificate_invalid_claim.jwt"
       },
       "dcqlQuery": {
         "credentials": [
@@ -1022,6 +1022,29 @@
             "purpose": "Identification",
             "options": [
               [ "pid_age_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_invalid_claim_no_cs": {
+      "name": "DE PID - invalid claim (no credential_sets)",
+      "description": "Fordert Angaben aus der deutschen PID an; Claim ist invalide, aber im WRPRC deklariert",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_02.cer",
+        "accessPrivateKey": "certs/access_certificate_key_02.pem",
+        "registrationCertificate": "certs/registration_certificate_invalid_claim.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "bla_bla_bla" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "age_equal_or_over", "18" ] }
             ]
           }
         ]
