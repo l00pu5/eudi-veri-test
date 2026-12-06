@@ -379,9 +379,11 @@ function switchScenario(scenarioId) {
   activeScenarioId = scenarioId;
   activeScenario = allScenariosMap[scenarioId];
   activeDcqlQuery = activeScenario.dcqlQuery;
+  console.log("🔎 active scenaario ID:", activeScenarioId);
   loadCertificatesForScenario(activeScenario.certs);
   if (typeof RP_CONFIG !== 'undefined') {
     RP_CONFIG.clientId = clientIdX509Hash || 'x509_hash:demo';
+    console.log("🔎 set client ID:", RP_CONFIG.clientId);
   }
   console.log(`[SCEN] dynamic switch to scenario: "${activeScenarioId}" (${activeScenario.name || ''})`);
   return true;
@@ -432,6 +434,10 @@ function loadIssuanceScenarioAndCertificates() {
     console.warn('[ISS] issuance_scenarios.json not found; using fallback');
   }
 
+  if (!scenariosData?.scenarios) {
+    console.log("🔎 no scenario data defined; falling back to default scenarios (hard-coded)...");
+  }
+
   const scenarios = scenariosData?.scenarios || {
     "eaa_employee_id": {
       "name": "Mitarbeiter-Ausweis (EAA / SD-JWT VC)",
@@ -461,7 +467,7 @@ function loadIssuanceScenarioAndCertificates() {
     console.log(`[ISS] selected scenario via CLI/ENV: "${activeIssuanceScenarioId}"`);
   } else {
     if (requestedId) {
-      console.warn(`[ISS] scenario ID "${requestedId}" noz found issuance_scenarios.json gefunden; using default`);
+      console.warn(`[ISS] scenario ID "${requestedId}" not found issuance_scenarios.json; using default`);
     }
     activeIssuanceScenarioId = defaultId;
     console.log(`[ISS] selected default scenario: "${activeIssuanceScenarioId}"`);
@@ -486,13 +492,19 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
     ? path.resolve(__dirname, certsConfig.accessCertificate)
     : path.join(certsDir, 'issuer_access_certificate.pem');
 
+  console.log("🔎 [ISS] access cert path:", accessCertPath);
+
   const accessKeyPath = certsConfig.accessPrivateKey
     ? path.resolve(__dirname, certsConfig.accessPrivateKey)
     : path.join(certsDir, 'issuer_access_certificate_key.pem');
 
+  console.log("🔎 [ISS] access cert key path:", accessKeyPath);
+
   const regCertPath = certsConfig.registrationCertificate
     ? path.resolve(__dirname, certsConfig.registrationCertificate)
     : path.join(certsDir, 'issuer_registration_certificate.jwt');
+
+  console.log("🔎 [ISS] reg cert path:", regCertPath);
 
   let loadedAccess = false;
 
@@ -510,6 +522,7 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
       const x509 = new crypto.X509Certificate(rawContent);
       issuerAccessCertDerBuffer = x509.raw;
       loadedAccess = true;
+      console.log("🔎 isseer access cert:", issuerAccessCertDerBuffer);
       console.log('[ISS CERT] access certificate loaded from:', path.basename(accessCertPath));
     }
     else {
@@ -526,9 +539,11 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
       if (content.startsWith('eyJ')) {
         issuerRegistrationJwtString = content;
         console.log('[ISS CERT] isser reg cert (JWT) loaded from:', path.basename(regCertPath));
+        console.log("🔎 [ISS] reg cert (JWT) content:", issuerRegistrationJwtString);
       } else {
         issuerRegistrationCertDerBuffer = fs.readFileSync(regCertPath);
         console.log('[ISS CERT] issuer reg cert (DER) loaded from:', path.basename(regCertPath));
+        console.log("🔎 [ISS] reg cert (DER) content:", issuerRegistrationCertDerBuffer);
       }
     }
   } catch (e) {
@@ -545,10 +560,13 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
   const sha256Hash = crypto.createHash('sha256').update(issuerAccessCertDerBuffer).digest();
   issuerClientIdX509Hash = 'x509_hash:' + sha256Hash.toString('base64url');
   console.log('[ISS CERT] HAIP issuer_client_id:', issuerClientIdX509Hash);
+  console.log("🔎 [ISS] WRPAC SHA256 hash:", sha256Hash);
 
   issuerX5cHeaderArray = [issuerAccessCertDerBuffer.toString('base64')];
+  console.log("🔎 [ISS] x5c:", issuerX5cHeaderArray);
 
   if (issuerRegistrationJwtString) {
+    console.log("⚠️ [ISS] populating reg cert as JWT");
     issuerInfoArray = [
       {
         format: 'registration_cert',
@@ -556,6 +574,7 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
       }
     ];
   } else {
+    console.log("⚠️ [ISS] populating reg cert as DER");
     if (!issuerRegistrationCertDerBuffer) {
       issuerRegistrationCertDerBuffer = Buffer.concat([Buffer.from([0x30, 0x82, 0x01, 0x20]), crypto.randomBytes(284)]);
     }
@@ -590,12 +609,16 @@ const RP_CONFIG = {
   trustedWalletKeys: []
 };
 
+console.log("🔎 RP_CONFIG:", RP_CONFIG);
+
 // issuer configuration
 const ISSUER_CONFIG = {
   issuerId: process.env.ISSUER_ID || `http://localhost:${PORT}/api/issuance`, // dynamic IssuerId matching the server host
   publicUrl: process.env.PUBLIC_URL || `http://localhost:${PORT}`,
   trustedWalletKeys: []
 };
+
+console.log("🔎 ISSUER_CONFIG:", ISSUER_CONFIG);
 
 // generate crypto keys for demo purposes (simulated trust store / PKI)
 let demoIssuerKeys, demoWalletKeys, rpSigningKeys;
@@ -620,7 +643,7 @@ try {
     .replace(/[\r\n]/g, '');
   console.log('[SERV] RP signing certificate loaded + extracted x5c');
 } catch (err) {
-  console.error('Error whie loading RP cert/key:', err);
+  console.error('Error while loading RP cert/key:', err);
   rpSigningKeys = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
 }
 
