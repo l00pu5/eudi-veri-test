@@ -59,11 +59,13 @@ app.get('/', (req, res) => {
 
 // route for serving the test page
 app.get(['/test', '/test.html'], (req, res) => {
-  const errorFile = path.join(__dirname, 'test.html');
-  if (fs.existsSync(errorFile)) {
+  const testFile = path.join(__dirname, 'test.html');
+  if (fs.existsSync(testFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.sendFile(errorFile);
+    res.sendFile(testFile);
   } else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -73,9 +75,11 @@ app.get(['/test', '/test.html'], (req, res) => {
 app.get('/error.html', (req, res) => {
   const errorFile = path.join(__dirname, 'error.html');
   if (fs.existsSync(errorFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(errorFile);
   } else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -85,10 +89,12 @@ app.get('/error.html', (req, res) => {
 app.get(['/support', '/support.html'], (req, res) => {
   const supportFile = path.join(__dirname, 'support.html');
   if (fs.existsSync(supportFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'support.html'));
   }
   else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -96,12 +102,14 @@ app.get(['/support', '/support.html'], (req, res) => {
 
 // route for serving privacy page
 app.get(['/privacy', '/privacy.html'], (req, res) => {
-  const supportFile = path.join(__dirname, 'privacy.html');
-  if (fs.existsSync(supportFile)) {
+  const privacyFile = path.join(__dirname, 'privacy.html');
+  if (fs.existsSync(privacyFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'privacy.html'));
   }
   else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -148,11 +156,10 @@ if (process.argv && process.argv.length > 2) {
 }
 
 console.log("ℹ️ DEBUG LOGGING: ", debugLogging);
-console.log("ℹ️ instantiating logger");
 const logger = new Logger(debugLogging, logLevel);
 
 // =============================================================================
-// SCENARIO & CERTIFICATE MANAGEMENT (scenarios.json & CLI PARAMS)
+// SCENARIO & CERTIFICATE MANAGEMENT (scenarios.json & CLI params)
 // =============================================================================
 
 let allScenariosMap = {};
@@ -231,6 +238,8 @@ function loadScenarioAndCertificates() {
     }
   };
 
+  // console.log("🔎 scenario definition:", scenarios); // <-- skipping due to very long output
+
   const requestedId = getRequestedScenarioId();
   const defaultId = scenariosData?.defaultScenario || Object.keys(scenarios)[0];
 
@@ -250,7 +259,7 @@ function loadScenarioAndCertificates() {
   activeDcqlQuery = activeScenario.dcqlQuery;
 
   console.log(`================================================================`);
-  console.log(`  ACTIVE SCENARIO: [ ${activeScenarioId} ]`);
+  console.log(`  ACTIVE SCENARIO: ${activeScenarioId}`);
   console.log(`  Name           : ${activeScenario.name || 'Unknown'}`);
   console.log(`  Description    : ${activeScenario.description || 'None'}`);
   console.log(`================================================================`);
@@ -281,6 +290,10 @@ function loadCertificatesForScenario(certsConfig = {}) {
     ? path.resolve(__dirname, certsConfig.registrationCertificate)
     : path.join(certsDir, 'registration_certificate.jwt');
 
+  console.log("🔎 access cert path:", accessCertPath);
+  console.log("🔎 access key path:", accessKeyPath);
+  console.log("🔎 reg cert path:", regCertPath);
+
   let loadedAccess = false;
 
   try {
@@ -309,6 +322,7 @@ function loadCertificatesForScenario(certsConfig = {}) {
   let registrationJwtString = null;
   try {
     if (fs.existsSync(regCertPath)) {
+      console.log("🔎 attempting to parse reg cert data...");
       const content = fs.readFileSync(regCertPath, 'utf8').trim();
       if (content.startsWith('eyJ')) {
         registrationJwtString = content;
@@ -323,7 +337,7 @@ function loadCertificatesForScenario(certsConfig = {}) {
   }
 
   if (!loadedAccess) {
-    console.log('[CERT] synthesizing access cert & key (fallback)...');
+    console.log('[CERT] access cert could not be loaded; synthesizing access cert & key (fallback)...');
     const keyPair = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
     accessCertPrivateKeyPem = keyPair.privateKey.export({ type: 'sec1', format: 'pem' });
     accessCertDerBuffer = Buffer.concat([Buffer.from([0x30, 0x82, 0x01, 0x20]), crypto.randomBytes(284)]);
@@ -331,9 +345,11 @@ function loadCertificatesForScenario(certsConfig = {}) {
 
   const sha256Hash = crypto.createHash('sha256').update(accessCertDerBuffer).digest();
   clientIdX509Hash = 'x509_hash:' + sha256Hash.toString('base64url');
+  console.log("[CERT] access cert SHA256 hash:", sha256Hash);
   console.log('[CERT] HAIP / x509 client_id:', clientIdX509Hash);
 
   x5cHeaderArray = [accessCertDerBuffer.toString('base64')];
+  console.log("X5C:", x5cHeaderArray);
 
   if (registrationJwtString) {
     verifierInfoArray = [
@@ -2533,7 +2549,7 @@ app.post('/api/issuance/link-pid-presentation', (req, res) => {
 // launching the API REST server
 app.listen(PORT, () => {
   console.log(`=== EUDI WALLET REST API SERVER (PRESENTATION & ISSUANCE) ===`);
-  console.log(`Server is running at: http://localhost:${PORT}`);
+  console.log(`🔗 Server is running at: http://localhost:${PORT}`);
   if (isRfc9101StrictModeEnabled()) {
     console.log(`[RP] 🔒 RFC 9101 Strict Mode ACTIVE`);
   } else {
