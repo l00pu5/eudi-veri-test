@@ -715,6 +715,7 @@ function deriveConcatKDF(sharedSecret, keyLengBytes, encAlg, apuB64 = "", apvB64
   return crypto.createHash("sha256").update(hashInput).digest().subarray(0, keyLengBytes);
 }
 
+/*
 function encryptPayloadToJWE(payloadString, recipientJwk, encAlg = 'A128GCM') {
   const recipientPubKey = crypto.createPublicKey({ key: recipientJwk, format: 'jwk' });
   const ephemeralKeyPair = crypto.generateKeyPairSync('ec', { namedCurve: recipientJwk.crv || 'P-256' });
@@ -744,6 +745,7 @@ function encryptPayloadToJWE(payloadString, recipientJwk, encAlg = 'A128GCM') {
 
   return `${headerB64}..${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${tag.toString('base64url')}`;
 }
+*/
 
 function encryptCredentialResponseJWE(responseDataObj, recipientJwkOrObj, options = {}) {
   console.log("!!!", options);
