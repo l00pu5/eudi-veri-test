@@ -1262,7 +1262,9 @@ app.get('/api/presentation/request-jwt', (req, res) => {
           "kb-jwt_alg_values": ["ES256", "Ed25519"]
         },
         "mso_mdoc": {
-          "alg": ["ES256", "Ed25519"]
+          // "alg": ["ES256", "Ed25519"]
+          "issuerauth_alg_values": [-7, -9, -50],
+          "deviceauth_alg_values": [-7, -9, -50]
         }
       },
       encrypted_response_enc_values_supported: ["A128GCM", "A256GCM"]
@@ -1323,6 +1325,7 @@ app.get('/api/presentation/request-jwt', (req, res) => {
     const signedJwt = `${tokenInput}.${signature.toString('base64url')}`;
 
     console.log(`[RP] JAR request for session ${sessionId} has been delivered to wallet`);
+    console.log(signedJwt);
 
     res.setHeader('Content-Type', 'application/oauth-authz-req+jwt');
     //res.setHeader('Content-Type', 'application/json');

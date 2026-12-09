@@ -1466,12 +1466,103 @@
       }
     },
     "mdl_license_check": {
-      "name": "Mobile Driving License (mDL / ISO mdoc)",
+      "name": "mdl (mdoc) - name + driving_privileges (non-domestic)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
       "certs": {
-        "accessCertificate": "certs/access_certificate.pem",
-        "accessPrivateKey": "certs/access_certificate_key.pem",
-        "registrationCertificate": "certs/registration_certificate.jwt"
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "mdl_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
+            "claims": [
+              { "path": [ "org.iso.18013.5.1", "family_name" ] },
+              { "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "path": [ "org.iso.18013.5.1", "driving_privileges" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "mdl_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "mdl_license_check2": {
+      "name": "mdl (mdoc) - name + driving_privileges (domestic)",
+      "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "mdl_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
+            "claims": [
+              { "path": [ "org.iso.18013.5.1", "family_name" ] },
+              { "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "path": [ "org.iso.18013.5.1.DE", "driving_privileges" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "mdl_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "mdl_license_check3": {
+      "name": "mdl (mdoc) - name + driving_privileges (domestic & non-domestic)",
+      "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "mdl_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
+            "claims": [
+              { "path": [ "org.iso.18013.5.1", "family_name" ] },
+              { "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "path": [ "org.iso.18013.5.1", "driving_privileges" ] },
+              { "path": [ "org.iso.18013.5.1.DE", "driving_privileges" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "mdl_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "mdl_license_check_incorrect": {
+      "name": "mdl (mdoc) - name + driving_privileges (non-domestic) (wrong meta)",
+      "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc.jwt"
       },
       "dcqlQuery": {
         "credentials": [
