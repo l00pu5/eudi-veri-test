@@ -1213,10 +1213,14 @@ app.get('/api/presentation/request-jwt', (req, res) => {
     // 2. One-Time Retrieval Check
     if (tx.requestJwtFetched) {
       console.error(`[RP] ❌ JAR request object for session ${sessionId} already consumed`);
-      return res.status(410).json({
+      /*return res.status(410).json({
         error: 'invalid_request',
         error_description: 'Request object (JAR) has been consumed already'
-      });
+      });*/
+      const error = "invalid_request";
+      const error_description = "Request object (JAR) has been consumed already";
+      const errRedirectUrl = `${RP_CONFIG.publicUrl}/error.html?sid=${encodeURIComponent(sessionId || '')}&error=${encodeURIComponent(error)}&error_description=${encodeURIComponent(error_description || 'Test')}`;
+      return res.status(200).json({ redirect_uri: errRedirectUrl, error: error, error_description: error_description });
     }
 
     // mark as consumed
