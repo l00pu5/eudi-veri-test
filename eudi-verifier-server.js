@@ -59,11 +59,13 @@ app.get('/', (req, res) => {
 
 // route for serving the test page
 app.get(['/test', '/test.html'], (req, res) => {
-  const errorFile = path.join(__dirname, 'test.html');
-  if (fs.existsSync(errorFile)) {
+  const testFile = path.join(__dirname, 'test.html');
+  if (fs.existsSync(testFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.sendFile(errorFile);
+    res.sendFile(testFile);
   } else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -73,9 +75,11 @@ app.get(['/test', '/test.html'], (req, res) => {
 app.get('/error.html', (req, res) => {
   const errorFile = path.join(__dirname, 'error.html');
   if (fs.existsSync(errorFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(errorFile);
   } else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -85,10 +89,12 @@ app.get('/error.html', (req, res) => {
 app.get(['/support', '/support.html'], (req, res) => {
   const supportFile = path.join(__dirname, 'support.html');
   if (fs.existsSync(supportFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'support.html'));
   }
   else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -96,12 +102,14 @@ app.get(['/support', '/support.html'], (req, res) => {
 
 // route for serving privacy page
 app.get(['/privacy', '/privacy.html'], (req, res) => {
-  const supportFile = path.join(__dirname, 'privacy.html');
-  if (fs.existsSync(supportFile)) {
+  const privacyFile = path.join(__dirname, 'privacy.html');
+  if (fs.existsSync(privacyFile)) {
+    console.log("[SRV] desired page file found");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'privacy.html'));
   }
   else {
+    console.log("[SRV] desired page file not found; sending index instead");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.sendFile(path.join(__dirname, 'index.html'));
   }
@@ -148,11 +156,10 @@ if (process.argv && process.argv.length > 2) {
 }
 
 console.log("ℹ️ DEBUG LOGGING: ", debugLogging);
-console.log("ℹ️ instantiating logger");
 const logger = new Logger(debugLogging, logLevel);
 
 // =============================================================================
-// SCENARIO & CERTIFICATE MANAGEMENT (scenarios.json & CLI PARAMS)
+// SCENARIO & CERTIFICATE MANAGEMENT (scenarios.json & CLI params)
 // =============================================================================
 
 let allScenariosMap = {};
@@ -231,6 +238,8 @@ function loadScenarioAndCertificates() {
     }
   };
 
+  // console.log("🔎 scenario definition:", scenarios); // <-- skipping due to very long output
+
   const requestedId = getRequestedScenarioId();
   const defaultId = scenariosData?.defaultScenario || Object.keys(scenarios)[0];
 
@@ -250,7 +259,7 @@ function loadScenarioAndCertificates() {
   activeDcqlQuery = activeScenario.dcqlQuery;
 
   console.log(`================================================================`);
-  console.log(`  ACTIVE SCENARIO: [ ${activeScenarioId} ]`);
+  console.log(`  ACTIVE SCENARIO: ${activeScenarioId}`);
   console.log(`  Name           : ${activeScenario.name || 'Unknown'}`);
   console.log(`  Description    : ${activeScenario.description || 'None'}`);
   console.log(`================================================================`);
@@ -281,6 +290,10 @@ function loadCertificatesForScenario(certsConfig = {}) {
     ? path.resolve(__dirname, certsConfig.registrationCertificate)
     : path.join(certsDir, 'registration_certificate.jwt');
 
+  console.log("🔎 access cert path:", accessCertPath);
+  console.log("🔎 access key path:", accessKeyPath);
+  console.log("🔎 reg cert path:", regCertPath);
+
   let loadedAccess = false;
 
   try {
@@ -309,6 +322,7 @@ function loadCertificatesForScenario(certsConfig = {}) {
   let registrationJwtString = null;
   try {
     if (fs.existsSync(regCertPath)) {
+      console.log("🔎 attempting to parse reg cert data...");
       const content = fs.readFileSync(regCertPath, 'utf8').trim();
       if (content.startsWith('eyJ')) {
         registrationJwtString = content;
@@ -323,7 +337,7 @@ function loadCertificatesForScenario(certsConfig = {}) {
   }
 
   if (!loadedAccess) {
-    console.log('[CERT] synthesizing access cert & key (fallback)...');
+    console.log('[CERT] access cert could not be loaded; synthesizing access cert & key (fallback)...');
     const keyPair = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
     accessCertPrivateKeyPem = keyPair.privateKey.export({ type: 'sec1', format: 'pem' });
     accessCertDerBuffer = Buffer.concat([Buffer.from([0x30, 0x82, 0x01, 0x20]), crypto.randomBytes(284)]);
@@ -331,9 +345,11 @@ function loadCertificatesForScenario(certsConfig = {}) {
 
   const sha256Hash = crypto.createHash('sha256').update(accessCertDerBuffer).digest();
   clientIdX509Hash = 'x509_hash:' + sha256Hash.toString('base64url');
+  console.log("[CERT] access cert SHA256 hash:", sha256Hash);
   console.log('[CERT] HAIP / x509 client_id:', clientIdX509Hash);
 
   x5cHeaderArray = [accessCertDerBuffer.toString('base64')];
+  console.log("X5C:", x5cHeaderArray);
 
   if (registrationJwtString) {
     verifierInfoArray = [
@@ -363,9 +379,11 @@ function switchScenario(scenarioId) {
   activeScenarioId = scenarioId;
   activeScenario = allScenariosMap[scenarioId];
   activeDcqlQuery = activeScenario.dcqlQuery;
+  console.log("🔎 active scenaario ID:", activeScenarioId);
   loadCertificatesForScenario(activeScenario.certs);
   if (typeof RP_CONFIG !== 'undefined') {
     RP_CONFIG.clientId = clientIdX509Hash || 'x509_hash:demo';
+    console.log("🔎 set client ID:", RP_CONFIG.clientId);
   }
   console.log(`[SCEN] dynamic switch to scenario: "${activeScenarioId}" (${activeScenario.name || ''})`);
   return true;
@@ -416,6 +434,10 @@ function loadIssuanceScenarioAndCertificates() {
     console.warn('[ISS] issuance_scenarios.json not found; using fallback');
   }
 
+  if (!scenariosData?.scenarios) {
+    console.log("🔎 no scenario data defined; falling back to default scenarios (hard-coded)...");
+  }
+
   const scenarios = scenariosData?.scenarios || {
     "eaa_employee_id": {
       "name": "Mitarbeiter-Ausweis (EAA / SD-JWT VC)",
@@ -445,7 +467,7 @@ function loadIssuanceScenarioAndCertificates() {
     console.log(`[ISS] selected scenario via CLI/ENV: "${activeIssuanceScenarioId}"`);
   } else {
     if (requestedId) {
-      console.warn(`[ISS] scenario ID "${requestedId}" noz found issuance_scenarios.json gefunden; using default`);
+      console.warn(`[ISS] scenario ID "${requestedId}" not found issuance_scenarios.json; using default`);
     }
     activeIssuanceScenarioId = defaultId;
     console.log(`[ISS] selected default scenario: "${activeIssuanceScenarioId}"`);
@@ -470,13 +492,19 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
     ? path.resolve(__dirname, certsConfig.accessCertificate)
     : path.join(certsDir, 'issuer_access_certificate.pem');
 
+  console.log("🔎 [ISS] access cert path:", accessCertPath);
+
   const accessKeyPath = certsConfig.accessPrivateKey
     ? path.resolve(__dirname, certsConfig.accessPrivateKey)
     : path.join(certsDir, 'issuer_access_certificate_key.pem');
 
+  console.log("🔎 [ISS] access cert key path:", accessKeyPath);
+
   const regCertPath = certsConfig.registrationCertificate
     ? path.resolve(__dirname, certsConfig.registrationCertificate)
     : path.join(certsDir, 'issuer_registration_certificate.jwt');
+
+  console.log("🔎 [ISS] reg cert path:", regCertPath);
 
   let loadedAccess = false;
 
@@ -494,6 +522,7 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
       const x509 = new crypto.X509Certificate(rawContent);
       issuerAccessCertDerBuffer = x509.raw;
       loadedAccess = true;
+      console.log("🔎 isseer access cert:", issuerAccessCertDerBuffer);
       console.log('[ISS CERT] access certificate loaded from:', path.basename(accessCertPath));
     }
     else {
@@ -510,9 +539,11 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
       if (content.startsWith('eyJ')) {
         issuerRegistrationJwtString = content;
         console.log('[ISS CERT] isser reg cert (JWT) loaded from:', path.basename(regCertPath));
+        console.log("🔎 [ISS] reg cert (JWT) content:", issuerRegistrationJwtString);
       } else {
         issuerRegistrationCertDerBuffer = fs.readFileSync(regCertPath);
         console.log('[ISS CERT] issuer reg cert (DER) loaded from:', path.basename(regCertPath));
+        console.log("🔎 [ISS] reg cert (DER) content:", issuerRegistrationCertDerBuffer);
       }
     }
   } catch (e) {
@@ -529,10 +560,13 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
   const sha256Hash = crypto.createHash('sha256').update(issuerAccessCertDerBuffer).digest();
   issuerClientIdX509Hash = 'x509_hash:' + sha256Hash.toString('base64url');
   console.log('[ISS CERT] HAIP issuer_client_id:', issuerClientIdX509Hash);
+  console.log("🔎 [ISS] WRPAC SHA256 hash:", sha256Hash);
 
   issuerX5cHeaderArray = [issuerAccessCertDerBuffer.toString('base64')];
+  console.log("🔎 [ISS] x5c:", issuerX5cHeaderArray);
 
   if (issuerRegistrationJwtString) {
+    console.log("⚠️ [ISS] populating reg cert as JWT");
     issuerInfoArray = [
       {
         format: 'registration_cert',
@@ -540,6 +574,7 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
       }
     ];
   } else {
+    console.log("⚠️ [ISS] populating reg cert as DER");
     if (!issuerRegistrationCertDerBuffer) {
       issuerRegistrationCertDerBuffer = Buffer.concat([Buffer.from([0x30, 0x82, 0x01, 0x20]), crypto.randomBytes(284)]);
     }
@@ -574,12 +609,16 @@ const RP_CONFIG = {
   trustedWalletKeys: []
 };
 
+console.log("🔎 RP_CONFIG:", RP_CONFIG);
+
 // issuer configuration
 const ISSUER_CONFIG = {
   issuerId: process.env.ISSUER_ID || `http://localhost:${PORT}/api/issuance`, // dynamic IssuerId matching the server host
   publicUrl: process.env.PUBLIC_URL || `http://localhost:${PORT}`,
   trustedWalletKeys: []
 };
+
+console.log("🔎 ISSUER_CONFIG:", ISSUER_CONFIG);
 
 // generate crypto keys for demo purposes (simulated trust store / PKI)
 let demoIssuerKeys, demoWalletKeys, rpSigningKeys;
@@ -604,7 +643,7 @@ try {
     .replace(/[\r\n]/g, '');
   console.log('[SERV] RP signing certificate loaded + extracted x5c');
 } catch (err) {
-  console.error('Error whie loading RP cert/key:', err);
+  console.error('Error while loading RP cert/key:', err);
   rpSigningKeys = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
 }
 
@@ -676,6 +715,7 @@ function deriveConcatKDF(sharedSecret, keyLengBytes, encAlg, apuB64 = "", apvB64
   return crypto.createHash("sha256").update(hashInput).digest().subarray(0, keyLengBytes);
 }
 
+/*
 function encryptPayloadToJWE(payloadString, recipientJwk, encAlg = 'A128GCM') {
   const recipientPubKey = crypto.createPublicKey({ key: recipientJwk, format: 'jwk' });
   const ephemeralKeyPair = crypto.generateKeyPairSync('ec', { namedCurve: recipientJwk.crv || 'P-256' });
@@ -705,6 +745,7 @@ function encryptPayloadToJWE(payloadString, recipientJwk, encAlg = 'A128GCM') {
 
   return `${headerB64}..${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${tag.toString('base64url')}`;
 }
+*/
 
 function encryptCredentialResponseJWE(responseDataObj, recipientJwkOrObj, options = {}) {
   console.log("!!!", options);
@@ -1172,10 +1213,14 @@ app.get('/api/presentation/request-jwt', (req, res) => {
     // 2. One-Time Retrieval Check
     if (tx.requestJwtFetched) {
       console.error(`[RP] ❌ JAR request object for session ${sessionId} already consumed`);
-      return res.status(410).json({
+      /*return res.status(410).json({
         error: 'invalid_request',
         error_description: 'Request object (JAR) has been consumed already'
-      });
+      });*/
+      const error = "invalid_request";
+      const error_description = "Request object (JAR) has been consumed already";
+      const errRedirectUrl = `${RP_CONFIG.publicUrl}/error.html?sid=${encodeURIComponent(sessionId || '')}&error=${encodeURIComponent(error)}&error_description=${encodeURIComponent(error_description || 'Test')}`;
+      return res.status(200).json({ redirect_uri: errRedirectUrl, error: error, error_description: error_description });
     }
 
     // mark as consumed
@@ -1217,7 +1262,9 @@ app.get('/api/presentation/request-jwt', (req, res) => {
           "kb-jwt_alg_values": ["ES256", "Ed25519"]
         },
         "mso_mdoc": {
-          "alg": ["ES256", "Ed25519"]
+          // "alg": ["ES256", "Ed25519"]
+          "issuerauth_alg_values": [-7, -9, -50],
+          "deviceauth_alg_values": [-7, -9, -50]
         }
       },
       encrypted_response_enc_values_supported: ["A128GCM", "A256GCM"]
@@ -1278,6 +1325,7 @@ app.get('/api/presentation/request-jwt', (req, res) => {
     const signedJwt = `${tokenInput}.${signature.toString('base64url')}`;
 
     console.log(`[RP] JAR request for session ${sessionId} has been delivered to wallet`);
+    console.log(signedJwt);
 
     res.setHeader('Content-Type', 'application/oauth-authz-req+jwt');
     //res.setHeader('Content-Type', 'application/json');
@@ -2533,7 +2581,7 @@ app.post('/api/issuance/link-pid-presentation', (req, res) => {
 // launching the API REST server
 app.listen(PORT, () => {
   console.log(`=== EUDI WALLET REST API SERVER (PRESENTATION & ISSUANCE) ===`);
-  console.log(`Server is running at: http://localhost:${PORT}`);
+  console.log(`🔗 Server is running at: http://localhost:${PORT}`);
   if (isRfc9101StrictModeEnabled()) {
     console.log(`[RP] 🔒 RFC 9101 Strict Mode ACTIVE`);
   } else {

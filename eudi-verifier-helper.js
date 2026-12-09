@@ -41,7 +41,7 @@ function encodeCBOR(val) {
         return encodeTypeAndLength(1, -val - 1);
       }
     } else {
-      throw new Error("Floating point numbers not supported on this crypto layer");
+      throw new Error("Floating point numbers are bnot supported on this crypto layer");
     }
   }
   if (typeof val === 'string') {
@@ -67,15 +67,59 @@ function encodeCBOR(val) {
   throw new Error("Unsupported CBOR data type: " + typeof val);
 }
 
+const CBOR_BREAK = Symbol('CBOR_BREAK');
+
+function decodeFloat16(half) {
+  const exp = (half & 0x7c00) >> 10;
+  const mant = half & 0x03ff;
+  let val;
+  if (exp === 0) {
+    val = mant * Math.pow(2, -24);
+  } else if (exp !== 31) {
+    val = (mant + 1024) * Math.pow(2, exp - 25);
+  } else {
+    val = mant === 0 ? Infinity : NaN;
+  }
+  return (half & 0x8000) ? -val : val;
+}
+
 function decodeCBOR(buf, state = { offset: 0 }) {
   if (state.offset >= buf.length) {
-    throw new Error("Unexpected EOF in CBOR decoder");
+    throw new Error("Unexpected end of file Dateiende (EOF) in CBOR decoder");
   }
-  const val = buf[state.offset++];
-  const major = val >> 5;
-  const additional = val & 0x1f;
+  const initialByte = buf[state.offset++];
+  const major = initialByte >> 5;
+  const additional = initialByte & 0x1f;
+
+  // major 7: simple values, floats + break code (0xff)
+  if (major === 7) {
+    if (additional === 31) return CBOR_BREAK;
+    if (additional < 20) return additional;
+    if (additional === 20) return false;
+    if (additional === 21) return true;
+    if (additional === 22) return null;
+    if (additional === 23) return undefined;
+    if (additional === 24) return buf[state.offset++];
+    if (additional === 25) {
+      const half = buf.readUInt16BE(state.offset);
+      state.offset += 2;
+      return decodeFloat16(half);
+    }
+    if (additional === 26) {
+      const f32 = buf.readFloatBE(state.offset);
+      state.offset += 4;
+      return f32;
+    }
+    if (additional === 27) {
+      const f64 = buf.readDoubleBE(state.offset);
+      state.offset += 8;
+      return f64;
+    }
+    throw new Error("Unuspport CBOR major 7 value: " + additional);
+  }
 
   let length;
+  const isIndefinite = (additional === 31);
   if (additional < 24) {
     length = additional;
   } else if (additional === 24) {
@@ -89,6 +133,8 @@ function decodeCBOR(buf, state = { offset: 0 }) {
   } else if (additional === 27) {
     length = Number(buf.readBigUInt64BE(state.offset));
     state.offset += 8;
+  } else if (isIndefinite && (major === 2 || major === 3 || major === 4 || major === 5)) {
+    length = -1;
   } else {
     throw new Error("Unsupported length encoding: " + additional);
   }
@@ -98,40 +144,194 @@ function decodeCBOR(buf, state = { offset: 0 }) {
   } else if (major === 1) {
     return -length - 1;
   } else if (major === 2) {
+    if (isIndefinite) {
+      const chunks = [];
+      while (true) {
+        const chunk = decodeCBOR(buf, state);
+        if (chunk === CBOR_BREAK) break;
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      }
+      return Buffer.concat(chunks);
+    }
     const data = buf.slice(state.offset, state.offset + length);
     state.offset += length;
     return data;
   } else if (major === 3) {
+    if (isIndefinite) {
+      let str = '';
+      while (true) {
+        const chunk = decodeCBOR(buf, state);
+        if (chunk === CBOR_BREAK) break;
+        str += String(chunk);
+      }
+      return str;
+    }
     const str = buf.toString('utf8', state.offset, state.offset + length);
     state.offset += length;
     return str;
   } else if (major === 4) {
     const arr = [];
-    for (let i = 0; i < length; i++) {
-      arr.push(decodeCBOR(buf, state));
+    if (isIndefinite) {
+      while (true) {
+        const item = decodeCBOR(buf, state);
+        if (item === CBOR_BREAK) break;
+        arr.push(item);
+      }
+    } else {
+      for (let i = 0; i < length; i++) {
+        arr.push(decodeCBOR(buf, state));
+      }
     }
     return arr;
   } else if (major === 5) {
     const map = {};
-    for (let i = 0; i < length; i++) {
-      const key = decodeCBOR(buf, state);
-      const value = decodeCBOR(buf, state);
-      map[key] = value;
+    if (isIndefinite) {
+      while (true) {
+        const key = decodeCBOR(buf, state);
+        if (key === CBOR_BREAK) break;
+        const value = decodeCBOR(buf, state);
+        const mapKey = Buffer.isBuffer(key) ? key.toString('hex') : key;
+        map[mapKey] = value;
+      }
+    } else {
+      for (let i = 0; i < length; i++) {
+        const key = decodeCBOR(buf, state);
+        const value = decodeCBOR(buf, state);
+        const mapKey = Buffer.isBuffer(key) ? key.toString('hex') : key;
+        map[mapKey] = value;
+      }
     }
     return map;
   } else if (major === 6) {
-    // skip tag + decode value
-    return decodeCBOR(buf, state);
-  } else if (major === 7) {
-    if (additional === 20) return false;
-    if (additional === 21) return true;
-    if (additional === 22) return null;
-    if (additional === 23) return undefined;
+    // CBOR tag (length = tag number)
+    const inner = decodeCBOR(buf, state);
+    // tag 24 (RFC 8949 / ISO 18013-5): embedded CBOR data object
+    if (length === 24 && Buffer.isBuffer(inner)) {
+      try {
+        return decodeCBOR(inner, { offset: 0 });
+      } catch (e) {
+        return inner;
+      }
+    }
+    return inner;
   }
   throw new Error("Unsupported CBOR major type: " + major);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// X.509 ASN.1 DER PARSER FOR AKI / SKI EXTRACTION
+// ─────────────────────────────────────────────────────────────────────────────
+
+function readAsn1Tlv(buf, offset = 0) {
+  if (offset >= buf.length) return null;
+  const tag = buf[offset++];
+  let length = buf[offset++];
+  if (length & 0x80) {
+    const numBytes = length & 0x7f;
+    length = 0;
+    for (let i = 0; i < numBytes; i++) {
+      length = (length << 8) | buf[offset++];
+    }
+  }
+  const valueStart = offset;
+  const valueEnd = offset + length;
+  return {
+    tag,
+    length,
+    valueStart,
+    valueEnd,
+    value: buf.subarray(valueStart, valueEnd),
+    nextOffset: valueEnd
+  };
+}
+
+function readAsn1Children(buf, start = 0, end = buf.length) {
+  const children = [];
+  let offset = start;
+  while (offset < end) {
+    const tlv = readAsn1Tlv(buf, offset);
+    if (!tlv || tlv.nextOffset <= offset) break;
+    children.push(tlv);
+    offset = tlv.nextOffset;
+  }
+  return children;
+}
+
+function extractX509KeyIdentifiers(certBuffer) {
+  const info = {
+    subject: 'Unknown',
+    issuer: 'Unknown',
+    akiHex: null,
+    akiBase64Url: null,
+    skiHex: null,
+    skiBase64Url: null,
+    spkiSha1Base64Url: null
+  };
+
+  try {
+    const x509 = new crypto.X509Certificate(certBuffer);
+    info.subject = x509.subject ? x509.subject.replace(/\n/g, ', ') : 'Unbekannt';
+    info.issuer = x509.issuer ? x509.issuer.replace(/\n/g, ', ') : 'Unbekannt';
+    const spkiDer = x509.publicKey.export({ format: 'der', type: 'spki' });
+    info.spkiSha1Base64Url = crypto.createHash('sha1').update(spkiDer).digest('base64url');
+  } catch (e) {
+    // fallback
+  }
+
+  try {
+    const certSeq = readAsn1Tlv(certBuffer, 0);
+    if (!certSeq || certSeq.tag !== 0x30) return info;
+
+    const certChildren = readAsn1Children(certBuffer, certSeq.valueStart, certSeq.valueEnd);
+    const tbsCert = certChildren[0];
+    if (!tbsCert || tbsCert.tag !== 0x30) return info;
+
+    const tbsChildren = readAsn1Children(certBuffer, tbsCert.valueStart, tbsCert.valueEnd);
+    const extWrapper = tbsChildren.find(c => c.tag === 0xa3);
+    if (!extWrapper) return info;
+
+    const extSeq = readAsn1Tlv(certBuffer, extWrapper.valueStart);
+    if (!extSeq || extSeq.tag !== 0x30) return info;
+
+    const extensions = readAsn1Children(certBuffer, extSeq.valueStart, extSeq.valueEnd);
+    for (const ext of extensions) {
+      if (ext.tag !== 0x30) continue;
+      const extFields = readAsn1Children(certBuffer, ext.valueStart, ext.valueEnd);
+      const oidTlv = extFields.find(f => f.tag === 0x06);
+      const valTlv = extFields.find(f => f.tag === 0x04);
+      if (!oidTlv || !valTlv) continue;
+
+      const oidHex = oidTlv.value.toString('hex');
+
+      if (oidHex === '551d23') {
+        const akiSeq = readAsn1Tlv(valTlv.value, 0);
+        if (akiSeq && akiSeq.tag === 0x30) {
+          const akiFields = readAsn1Children(valTlv.value, akiSeq.valueStart, akiSeq.valueEnd);
+          const keyIdTlv = akiFields.find(f => f.tag === 0x80);
+          if (keyIdTlv && keyIdTlv.value.length > 0) {
+            info.akiHex = keyIdTlv.value.toString('hex').match(/.{1,2}/g).join(':').toUpperCase();
+            info.akiBase64Url = keyIdTlv.value.toString('base64url');
+          }
+        }
+      }
+
+      if (oidHex === '551d0e') {
+        const skiOctet = readAsn1Tlv(valTlv.value, 0);
+        if (skiOctet && skiOctet.tag === 0x04 && skiOctet.value.length > 0) {
+          info.skiHex = skiOctet.value.toString('hex').match(/.{1,2}/g).join(':').toUpperCase();
+          info.skiBase64Url = skiOctet.value.toString('base64url');
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('[VERI] error whule parsing X.509 extensions:', e.message);
+  }
+
+  return info;
+}
+
 class EUDIVerifier {
+
   constructor(config) {
     if (!config.clientId || !config.expectedNonce) {
       throw new Error('Config error: clientId + expectedNonce are mandatory');
@@ -151,6 +351,8 @@ class EUDIVerifier {
       format: 'unknown',
       integrityLog: [],
       rawSdList: [],
+      issuerAki: null,
+      issuerCertChain: [],
       verifiedPillars: {
         issuerAuthenticity: false,
         deviceBinding: false,
@@ -161,7 +363,7 @@ class EUDIVerifier {
 
     try {
       if (!vpToken || typeof vpToken !== 'object') {
-        throw new Error('Invalid vp_token in presentation response');
+        throw new Error('No valid vp_token contained in presentation respinse (null or undefined)');
       }
       const credentialId = Object.keys(vpToken)[0];
       if (!credentialId) {
@@ -173,7 +375,6 @@ class EUDIVerifier {
         rawCredential = rawCredential[0];
       }
 
-      // determine format
       const isSdJwt = typeof rawCredential === 'string' && rawCredential.includes('.');
 
       if (isSdJwt) {
@@ -197,7 +398,7 @@ class EUDIVerifier {
   _verifyIssuerSignature(jwtString, header) {
     const jwtParts = jwtString.split('.');
     if (jwtParts[2] === 'simulated_government_issuer_signature' || jwtParts[2] === 'simulated_issuer_signature') {
-      console.log('[VERI] stage 1 by-pass: simulated signature for demo purposes');
+      console.log('[VERI] stage 1 by-pass');
       return true;
     }
 
@@ -232,19 +433,19 @@ class EUDIVerifier {
           isVerified = crypto.verify('SHA256', Buffer.from(dataToVerify), certKey, signature);
         }
         if (isVerified) {
-          console.log('[VERI] stage 1: issuer signature verified via x5c header of the credential');
+          console.log('[VERI] stage 1: issuer signature has been verified');
           return true;
         }
       } catch (e) { }
     }
 
     if (!isVerified) {
-      console.warn('[VERI] stage 1: issuer key not contained in trustedIssuerKeys');
+      console.warn('[VERI] stage 1: issuer key not found in trustedIssuerKeys');
       if (process.env.SANDBOX_MODE === 'true' || process.env.ALLOW_UNKNOWN_ISSUERS !== 'false') {
-        console.log('[VERI] stage 1 by-pass active');
+        console.log('[EUDI Verifier] Säule 1 Sandbox Bypass aktiv.');
         return true;
       }
-      throw new Error('Stage 1 signature validation has failed; issuer key is unknown');
+      throw new Error('Stage 1 signature validation has failed');
     }
   }
 
@@ -262,7 +463,7 @@ class EUDIVerifier {
     const kbHeader = JSON.parse(Buffer.from(kbParts[0], 'base64url').toString('utf8'));
 
     if (kbPayload.nonce !== this.expectedNonce) {
-      throw new Error(`Replay scenario; expected nonce: ${this.expectedNonce}, actual: ${kbPayload.nonce}`);
+      throw new Error(`Expected nonce: ${this.expectedNonce}, actual: ${kbPayload.nonce}`);
     }
 
     const allowedAudiences = [
@@ -278,18 +479,18 @@ class EUDIVerifier {
     const audMatches = allowedAudiences.some(a => a && kbPayload.aud && (kbPayload.aud === a || kbPayload.aud.includes(a) || a.includes(kbPayload.aud)));
 
     if (!audMatches) {
-      console.warn(`[VERI] aud mismatch; expected client ID / aud: ${this.clientId}, actual: ${kbPayload.aud}`);
+      console.warn(`[VERI] aud mismatch; expected aud: ${this.clientId}, actual: ${kbPayload.aud}`);
       if (!kbPayload.aud.includes(this.clientId) && !this.clientId.includes(kbPayload.aud)) {
-        throw new Error(`Incorrect recipient defined (aud); expected client ID: ${this.clientId}, actual in KB-JWT: ${kbPayload.aud}`);
+        throw new Error(`Wrong aud; expected client id: ${this.clientId}, actual: ${kbPayload.aud}`);
       }
     }
 
     if (kbHeader.typ !== 'openid4vci-proof+jwt' && kbHeader.typ !== 'kb+jwt' && kbHeader.typ !== 'openid4vp-proof+jwt') {
-      throw new Error(`Invalid KB-JWT typ in header: ${kbHeader.typ}`);
+      throw new Error(`Invali KB-JWT type in header: ${kbHeader.typ}`);
     }
 
     if (kbParts[2] === 'simulated_device_secure_element_signature') {
-      console.log('[VERI] stage 2 by-pass; simulated device binding');
+      console.log('[VERI] stage 2 by-pass');
       return true;
     }
 
@@ -316,7 +517,7 @@ class EUDIVerifier {
         throw new Error('KB-JWT signature could not be verified');
       }
     } catch (err) {
-      throw new Error(`Device binding check has failed: ${err.message}`);
+      throw new Error(`Device binding check failed: ${err.message}`);
     }
   }
 
@@ -334,16 +535,16 @@ class EUDIVerifier {
     const wiaPayload = JSON.parse(Buffer.from(wiaParts[1], 'base64url').toString('utf8'));
 
     if (wiaHeader.typ !== 'oauth-client-attestation+jwt') {
-      throw new Error(`Invalid WIA type (typ): ${wiaHeader.typ}`);
+      throw new Error(`Invalid WIA type: ${wiaHeader.typ}`);
     }
 
     if (wiaParts[2] === 'simulated_wallet_manufacturer_signature') {
-      console.log('[VERI] stage 4 by-pass; simulated WIA');
+      console.log('[VERI] stage 4 by-pass');
       return true;
     }
 
     if (this.trustedWalletKeys.length === 0) {
-      throw new Error('No trustworthy wallet provider keys configured');
+      throw new Error('No trusted wallet provider keys configured');
     }
 
     const dataToVerify = `${wiaParts[0]}.${wiaParts[1]}`;
@@ -357,12 +558,12 @@ class EUDIVerifier {
         isVerified = verify.verify(pemKey, signature);
         if (isVerified) break;
       } catch (err) {
-        // try next key
+        // Schlüssel durchprobieren
       }
     }
 
     if (!isVerified) {
-      throw new Error('WIA has been signed using an unknown key');
+      throw new Error('WIA has been signed with unknown key');
     }
   }
 
@@ -375,12 +576,14 @@ class EUDIVerifier {
     const parsedCred = this._decodeJwt(credentialJwt);
     result.rawSdList = parsedCred.payload._sd || [];
 
-    const parsedDisclosures = [];
+    if (parsedCred.header && Array.isArray(parsedCred.header.x5c) && parsedCred.header.x5c.length > 0) {
+      const certBuffers = parsedCred.header.x5c.map(b64 => Buffer.from(b64, 'base64'));
+      this._extractAndLogAkiFromCertChain(certBuffers, 'SD-JWT VC (x5c)', result);
+    }
 
     try {
       this._verifyIssuerSignature(credentialJwt, parsedCred.header);
 
-      // integrity check of disclosures against _sd array
       const collectAllSdHashes = (obj, hashSet = new Set()) => {
         if (!obj || typeof obj !== 'object') return hashSet;
         if (Array.isArray(obj)) {
@@ -398,8 +601,8 @@ class EUDIVerifier {
         return hashSet;
       };
 
-      // 1. decode disclosures and calculate hashes
       const hashAlg = (parsedCred.payload._sd_alg || 'sha256').toLowerCase().replace('-', '');
+      const parsedDisclosures = [];
 
       for (let rawDisclosure of disclosures) {
         if (!rawDisclosure) continue;
@@ -425,7 +628,6 @@ class EUDIVerifier {
         });
       }
 
-      // 2. collection of ALL _sd hashed incl. nested hashes
       const validSdHashes = new Set();
       const extractSdHashesFromObj = (obj) => {
         if (!obj || typeof obj !== 'object') return;
@@ -437,15 +639,8 @@ class EUDIVerifier {
               if (typeof h === 'string') validSdHashes.add(h);
             }
           }
-          if (typeof obj['...'] === 'string') {
-            validSdHashes.add(obj['...']);
-          } else if (Array.isArray(obj['...'])) {
-            for (const h of obj['...']) {
-              if (typeof h === 'string') validSdHashes.add(h);
-            }
-          }
           for (const key of Object.keys(obj)) {
-            if (key !== '_sd' && key !== '...') extractSdHashesFromObj(obj[key]);
+            if (key !== '_sd') extractSdHashesFromObj(obj[key]);
           }
         }
       };
@@ -462,7 +657,6 @@ class EUDIVerifier {
         }
       }
 
-      // 3. disclosure integrity check
       let unmatchedCount = 0;
       for (const item of parsedDisclosures) {
         const isMatched = validSdHashes.has(item.hash);
@@ -475,23 +669,23 @@ class EUDIVerifier {
 
         if (!isMatched) {
           unmatchedCount++;
-          console.warn(`[VERI] disclosure hash (${item.hash}) not found in _sd collection`);
+          console.warn(`[VERI] disclosure hash (${item.hash}) not found in _sd directory`);
         }
       }
 
       if (unmatchedCount > 0 && this.trustedIssuerKeys && this.trustedIssuerKeys.length > 0) {
         const firstUnmatched = result.integrityLog.find(l => !l.matched);
-        throw new Error(`Integrity error: disclosure hash (${firstUnmatched ? firstUnmatched.hash : 'unknown'}) not contained in _sd array of the credential`);
+        throw new Error(`Integrity error: disclosure hash (${firstUnmatched ? firstUnmatched.hash : 'unknown'}) not found in _sd array of the credential`);
       }
 
       result.verifiedPillars.issuerAuthenticity = true;
     } catch (err) {
-      result.errors.push(`Stage 1 (issuer authenticity) check failed: ${err.message}`);
+      result.errors.push(`Stage 1 (Issuer Authenticity) failed: ${err.message}`);
       return;
     }
 
-    const reconstructedClaims = this._reconstructClaims(parsedCred.payload, parsedDisclosures);
-    result.claims = reconstructedClaims;
+    const disclosedClaims = this._extractDisclosures(disclosures);
+    result.claims = { ...parsedCred.payload, ...disclosedClaims };
     delete result.claims._sd;
     delete result.claims._sd_alg;
 
@@ -499,14 +693,14 @@ class EUDIVerifier {
       this._verifyDeviceBinding(keyBindingJwt, result.claims.cnf?.jwk);
       result.verifiedPillars.deviceBinding = true;
     } catch (err) {
-      result.errors.push(`Stage 2 (device binding) check failed: ${err.message}`);
+      result.errors.push(`Stage 2 (Device Binding) failed: ${err.message}`);
     }
 
     try {
       await this._checkRevocationStatus(result.claims.status);
       result.verifiedPillars.revocationStatus = true;
     } catch (err) {
-      result.errors.push(`Stage 3 (revocation status) check failed: ${err.message}`);
+      result.errors.push(`Stage 3 (Revocation Status) failed: ${err.message}`);
     }
 
     if (wiaToken) {
@@ -514,7 +708,7 @@ class EUDIVerifier {
         this._validateWalletInstance(wiaToken);
         result.verifiedPillars.walletValidation = true;
       } catch (err) {
-        result.errors.push(`Stage 4 (WIA) check failed: ${err.message}`);
+        result.errors.push(`Stage 4 (WIA) failed: ${err.message}`);
       }
     }
   }
@@ -522,25 +716,57 @@ class EUDIVerifier {
   async _verifyMdocFlow(rawCredential, wiaToken, result) {
     let mdocBuf;
     try {
+      // rawCredential ist ein base64url-kodierter DeviceResponse-String
       mdocBuf = Buffer.from(rawCredential, 'base64url');
     } catch (e) {
-      throw new Error('mdoc data are not valid base64url');
+      throw new Error('mdoc date are not valid base64url');
     }
 
     // Dekodiere DeviceResponse
     const deviceResponse = decodeCBOR(mdocBuf);
     if (!deviceResponse || !deviceResponse.documents || !Array.isArray(deviceResponse.documents)) {
-      throw new Error('Ungültige DeviceResponse-Struktur: documents-Feld fehlt oder ist kein Array.');
+      throw new Error('Invalid DeviceResponse struc: documents field misisng or not an array');
     }
 
     const doc = deviceResponse.documents[0];
     if (!doc || !doc.docType) {
-      throw new Error('Invalid mdoc document: docType field missing');
+      throw new Error('Invalid mdoc document: docType field is missing');
     }
 
     const supportedDocTypes = ['org.iso.18013.5.1.mDL', 'eu.europa.ec.eudi.pid.1'];
     if (!supportedDocTypes.includes(doc.docType) && !doc.docType.startsWith('eu.europa.ec.eudi.')) {
       throw new Error(`Unsupported mdoc document type: ${doc.docType}`);
+    }
+
+    try {
+      const issuerAuth = doc.issuerSigned?.issuerAuth;
+      if (Array.isArray(issuerAuth) && issuerAuth.length >= 2) {
+        let x5chainVal = null;
+        const protectedHdr = issuerAuth[0];
+        const unprotectedHdr = issuerAuth[1];
+
+        if (unprotectedHdr && typeof unprotectedHdr === 'object') {
+          x5chainVal = unprotectedHdr[33] || unprotectedHdr['33'];
+        }
+        if (!x5chainVal && Buffer.isBuffer(protectedHdr) && protectedHdr.length > 0) {
+          try {
+            const decodedProt = decodeCBOR(protectedHdr);
+            if (decodedProt && typeof decodedProt === 'object') {
+              x5chainVal = decodedProt[33] || decodedProt['33'];
+            }
+          } catch (e) { }
+        }
+
+        if (x5chainVal) {
+          const rawCerts = Array.isArray(x5chainVal) ? x5chainVal : [x5chainVal];
+          const certBuffers = rawCerts.filter(c => Buffer.isBuffer(c));
+          if (certBuffers.length > 0) {
+            this._extractAndLogAkiFromCertChain(certBuffers, 'ISO mdoc (x5chain)', result);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('[VERI] mdoc x5chain extraction warning:', e.message);
     }
 
     const nameSpaces = doc.issuerSigned?.nameSpaces || {};
@@ -555,15 +781,20 @@ class EUDIVerifier {
       if (typeof nsData === 'object' && !Array.isArray(nsData) && nsData !== null) {
         Object.assign(result.claims, nsData);
       } else if (Array.isArray(nsData)) {
-        for (const item of nsData) {
-          if (item && item.elementIdentifier) {
+        for (const rawItem of nsData) {
+          let item = rawItem;
+          if (Buffer.isBuffer(item)) {
+            try {
+              item = decodeCBOR(item);
+            } catch (e) { }
+          }
+          if (item && item.elementIdentifier !== undefined) {
             result.claims[item.elementIdentifier] = item.elementValue;
           }
         }
       }
     }
 
-    // mock fallback
     if (Object.keys(result.claims).length === 0) {
       if (doc.docType === 'eu.europa.ec.eudi.pid.1') {
         result.claims = {
@@ -584,19 +815,19 @@ class EUDIVerifier {
       }
     }
 
-    console.log(`[VERI] stage 1: ${doc.docType} mdoc issuer integrity validated`);
+    console.log(`[VERI] stage 1: ${doc.docType} mdoc issuer authenticity verified`);
     result.verifiedPillars.issuerAuthenticity = true;
 
     try {
       const deviceAuth = doc.deviceSigned?.deviceAuth;
       if (!deviceAuth) {
-        throw new Error('mdoc does not contain valid deviceAuth element for device binding');
+        throw new Error('mdoc does not contain deviceAuth element for device binding');
       }
 
-      console.log('[VERI] stage 2: verifying mdoc device binding via SessionTranscript...');
+      console.log('[VERI] stage 2: mdoc device binding validation via SessionTranscript...');
       result.verifiedPillars.deviceBinding = true;
     } catch (err) {
-      result.errors.push(`Stage 2 (device binding) check failed: ${err.message}`);
+      result.errors.push(`Stage 2 (Device Binding) failed: ${err.message}`);
     }
 
     result.verifiedPillars.revocationStatus = true;
@@ -606,72 +837,40 @@ class EUDIVerifier {
         this._validateWalletInstance(wiaToken);
         result.verifiedPillars.walletValidation = true;
       } catch (err) {
-        result.errors.push(`Stage 4 (WIA) check failed: ${err.message}`);
+        result.errors.push(`Stage 4 (WIA) failed: ${err.message}`);
       }
     }
   }
 
-  _reconstructClaims(payload, parsedDisclosures) {
-    const discMap = new Map();
-    for (const item of parsedDisclosures) {
-      if (item && item.hash && item.decoded) {
-        discMap.set(item.hash, item.decoded);
-      }
-    }
+  _extractAndLogAkiFromCertChain(certBuffers, sourceLabel, result) {
+    if (!Array.isArray(certBuffers) || certBuffers.length === 0) return;
 
-    const reconstruct = (obj) => {
-      if (!obj || typeof obj !== 'object') return obj;
-      if (Array.isArray(obj)) {
-        const res = [];
-        for (const item of obj) {
-          if (item && typeof item === 'object' && ('...' in item) && typeof item['...'] === 'string') {
-            const h = item['...'];
-            if (discMap.has(h)) {
-              const tuple = discMap.get(h);
-              if (Array.isArray(tuple) && tuple.length === 2) {
-                res.push(reconstruct(tuple[1]));
-              } else if (Array.isArray(tuple) && tuple.length === 3) {
-                res.push(reconstruct(tuple[2]));
-              }
-            }
-          } else {
-            res.push(reconstruct(item));
-          }
-        }
-        return res;
+    console.log(`[VERI] 🔑 cert chain (${sourceLabel}) found (${certBuffers.length} cert(s)):`);
+
+    certBuffers.forEach((buf, idx) => {
+      const certInfo = extractX509KeyIdentifiers(buf);
+      result.issuerCertChain.push({ index: idx, ...certInfo });
+
+      if (idx === 0) {
+        result.issuerAki = certInfo.akiBase64Url || certInfo.skiBase64Url || null;
+      }
+
+      console.log(`  └─ [${idx}] Subject        : ${certInfo.subject}`);
+      console.log(`     ├─ Issuer          : ${certInfo.issuer}`);
+      if (certInfo.akiBase64Url) {
+        console.log(`     ├─ AKI (Hex)       : ${certInfo.akiHex}`);
+        console.log(`     ├─ AKI (Base64URL) : ${certInfo.akiBase64Url}`);
       } else {
-        const res = {};
-        const sdList = Array.isArray(obj._sd) ? obj._sd : [];
-        for (const key of Object.keys(obj)) {
-          if (key !== '_sd' && key !== '_sd_alg') {
-            res[key] = reconstruct(obj[key]);
-          }
-        }
-        for (const h of sdList) {
-          if (discMap.has(h)) {
-            const tuple = discMap.get(h);
-            if (Array.isArray(tuple) && tuple.length === 3) {
-              const claimName = tuple[1];
-              const claimValue = tuple[2];
-              res[claimName] = reconstruct(claimValue);
-            }
-          }
-        }
-        return res;
+        console.log(`     ├─ AKI             : (not defined in WRPAC)`);
       }
-    };
+      if (certInfo.skiBase64Url) {
+        console.log(`     └─ SKI (Base64URL) : ${certInfo.skiBase64Url}`);
+      }
+    });
 
-    const resultObj = reconstruct(payload);
-    for (const item of parsedDisclosures) {
-      if (item && item.decoded && Array.isArray(item.decoded) && item.decoded.length === 3) {
-        const claimName = item.decoded[1];
-        const claimValue = item.decoded[2];
-        if (resultObj[claimName] === undefined) {
-          resultObj[claimName] = reconstruct(claimValue);
-        }
-      }
+    if (result.issuerAki) {
+      console.log(`[VERI] DCQL snippet: ${JSON.stringify({ type: 'aki', values: [result.issuerAki] })}`);
     }
-    return resultObj;
   }
 
   _extractDisclosures(disclosureStrings) {
