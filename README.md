@@ -1,3 +1,3 @@
-# EUDI Wallet - VerFire 🔥
+# EUDI Wallet - VeriFire 🔥
 
 Content coming soon
