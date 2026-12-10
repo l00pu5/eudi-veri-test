@@ -1,459 +1,667 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EUDI Wallet - VeriFire 🔥</title>
+    <title>EUDI Wallet – Relying Party &amp; Issuer Sandbox</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-    <!-- Header -->
+<div class="container">
     <header>
-        <div class="header-container">
-            <div class="header-logo">
-                <span class="status-dot-container">
-                    <span class="status-ping"></span>
-                    <span class="status-dot"></span>
-                </span>
-                <span class="header-title">EUDI Wallet - VeriFire 🔥</span>
-            </div>
-            <div>
-                <span class="header-badge">eIDAS 2.0 Reference</span>
-            </div>
-        </div>
+        <h1>EUDI Wallet Sandbox</h1>
+        <span class="badge">OpenID4VP &amp; OpenID4VCI</span>
     </header>
 
-    <!-- Main Content Grid -->
-    <main>
-        <!-- QR code & control panel -->
-        <section class="col-span-5 space-y-6">
-            <div class="card">
-                <div class="card-glow"></div>
-                <div class="tab-container">
-                    <button class="tab-btn active" id="tab-btn-presentation" onclick="switchTab('presentation')">Presentation (RP)</button>
-                    <button class="tab-btn" id="tab-btn-issuance" onclick="switchTab('issuance')">Issuance</button>
+    <div class="grid">
+        <!-- left panel: control & QR code dispölay -->
+        <section class="panel">
+            <div class="tabs">
+                <button class="tab-btn active" id="tab-btn-presentation" onclick="switchTab('presentation')">Prresentation</button>
+                <button class="tab-btn" id="tab-btn-issuance" onclick="switchTab('issuance')">Issuance</button>
+            </div>
+
+            <!-- TAB 1: PRESENTATION -->
+            <div id="tab-content-presentation" class="tab-content active">
+                <h2>Credentual Presentation</h2>
+                <div class="form-group">
+                    <label for="rp-scenario-select">Presentation Scenario</label>
+                    <select id="rp-scenario-select" onchange="onScenarioChange()">
+                        <option value="">Loading scenarios...</option>
+                    </select>
+                    <p class="desc" id="rp-scenario-desc"></p>
+                </div>
+                <button id="btn-initiate" class="btn" onclick="startOnboarding()">Init Presentation</button>
+            </div>
+
+            <!-- TAB 2: ISSUANCE -->
+            <div id="tab-content-issuance" class="tab-content">
+                <h2>EAA Issuance</h2>
+                <div class="form-group">
+                    <label for="iss-scenario-select">Issuance Scenario</label>
+                    <select id="iss-scenario-select" onchange="onIssuanceScenarioChange()">
+                        <option value="">Loading scenarios...</option>
+                    </select>
+                    <p class="desc" id="iss-scenario-desc"></p>
                 </div>
 
-                <!-- TAB: PRESENTATION CONTENT -->
-                <div id="tab-content-presentation" class="tab-content active">
-                    <h2 class="card-title">Verify identity</h2>
-                    <p class="card-desc">Select a presentation scenario and click on the button to initiate the onboarding session. Scan the QR code with the wallet app.</p>
+                <div class="form-group">
+                    <label for="iss-credential-type">Creedential Type</label>
+                    <select id="iss-credential-type" onchange="toggleIssuanceFields()">
+                        <option value="employee_sd_jwt" selected>Digital Employee Badge (SD-JWT VC)</option>
+                    </select>
+                </div>
 
-                    <!-- scenario switcher dropdown -->
-                    <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label class="form-label" for="rp-scenario-select" style="color: var(--brand-color); font-weight: 700;">Presentation scenario (scenarios.json)</label>
-                        <select class="form-input" id="rp-scenario-select" onchange="onScenarioChange()" style="border: 2px solid var(--brand-color); font-weight: bold; background-color: #f8fafc;">
-                            <option value="">Loading scenarios...</option>
-                        </select>
-                        <p class="card-desc" id="rp-scenario-desc" style="font-size: 0.75rem; margin-top: 0.4rem; margin-bottom: 0; color: var(--text-secondary); font-style: italic;"></p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="iss-given-name">First Name</label>
+                        <input type="text" id="iss-given-name" value="Erika">
                     </div>
-
-                    <div class="trigger-group">
-                        <button id="btn-initiate" onclick="startOnboarding()" class="btn-primary">
-                            <svg class="btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                            </svg>
-                            Start Authentication
-                        </button>
+                    <div class="form-group">
+                        <label for="iss-family-name">Last Name</label>
+                        <input type="text" id="iss-family-name" value="Mustermann">
                     </div>
                 </div>
 
-                <!-- TAB 2: ISSUANCE CONTENT -->
-                <div id="tab-content-issuance" class="tab-content">
-                    <h2 class="card-title" id="issuance-title">Credential issuance (OpenID4VCI issuer)</h2>
-                    <p class="card-desc" id="issuance-desc">Generate an EAA offer via OpenID4VCI</p>
-
-                    <!-- issuance scenario dropdown -->
-                    <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label class="form-label" for="iss-scenario-select" style="color: var(--indigo-color); font-weight: 700;">Issuance Scenario (issuance_scenarios.json)</label>
-                        <select class="form-input" id="iss-scenario-select" onchange="onIssuanceScenarioChange()" style="border: 2px solid var(--indigo-color); font-weight: bold; background-color: #f8fafc;">
-                            <option value="">Loading scenarios...</option>
-                        </select>
-                        <p class="card-desc" id="iss-scenario-desc" style="font-size: 0.75rem; margin-top: 0.4rem; margin-bottom: 0; color: var(--text-secondary); font-style: italic;"></p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="iss-birthdate">Birth Date</label>
+                        <input type="date" id="iss-birthdate" value="1998-08-12">
                     </div>
-
-                    <!-- credential dropdown -->
-                    <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label class="form-label" for="iss-credential-type">Credential Type</label>
-                        <select class="form-input" id="iss-credential-type" onchange="toggleIssuanceFields()" style="border: 2px solid var(--indigo-color); font-weight: bold;">
-                            <option value="employee_sd_jwt" selected>Digital Employee Badge (Employee ID / SD-JWT VC)</option>
-                        </select>
+                    <div class="form-group">
+                        <label for="iss-country">Country</label>
+                        <input type="text" id="iss-country" value="DE">
                     </div>
-                    
-                    <div class="form-row grid-2">
+                </div>
+
+                <!-- PID-Only -->
+                <div id="iss-pid-only-fields" style="display: none;">
+                    <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="iss-given-name">First Name</label>
-                            <input class="form-input" type="text" id="iss-given-name" value="Erika">
+                            <label for="iss-nationalities">Nationality</label>
+                            <input type="text" id="iss-nationalities" value="DE">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="iss-family-name">Last Name</label>
-                            <input class="form-input" type="text" id="iss-family-name" value="Mustermann">
+                            <label for="iss-street">Street &amp; House No.</label>
+                            <input type="text" id="iss-street" value="Heidestraße 17">
                         </div>
                     </div>
-
-                    <div class="form-row grid-2">
+                    <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label" for="iss-birthdate">Date of Birth</label>
-                            <input class="form-input" type="date" id="iss-birthdate" value="1998-08-12">
+                            <label for="iss-zip">ZIP</label>
+                            <input type="text" id="iss-zip" value="50667">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="iss-country">Issuing Country</label>
-                            <input class="form-input" type="text" id="iss-country" value="DE">
-                        </div>
-                    </div>
-
-                    <!-- PID-only fields -->
-                    <div id="iss-pid-only-fields" style="display: none;">
-                        <div class="form-row grid-2">
-                            <div class="form-group">
-                                <label class="form-label" for="iss-nationalities">Nationality</label>
-                                <input class="form-input" type="text" id="iss-nationalities" value="DE">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="iss-street">Street &amp; House No.</label>
-                                <input class="form-input" type="text" id="iss-street" value="Heidestraße 17">
-                            </div>
-                        </div>
-
-                        <div class="form-row grid-3">
-                            <div class="form-group">
-                                <label class="form-label" for="iss-zip">ZIP</label>
-                                <input class="form-input" type="text" id="iss-zip" value="50667">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="iss-locality">City</label>
-                                <input class="form-input" type="text" id="iss-locality" value="Köln">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Employee-only fields -->
-                    <div id="iss-employee-only-fields" style="display: block; margin-bottom: 1.25rem; background-color: #f1f5f9; padding: 1rem; border-radius: 0.75rem; border: 1px dashed var(--indigo-color);">
-                        <div class="form-row grid-3">
-                            <div class="form-group">
-                                <label class="form-label" for="iss-employee-id" style="color: var(--indigo-color);">Employee ID</label>
-                                <input class="form-input" type="text" id="iss-employee-id" value="EMP-2026-8942">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="iss-department" style="color: var(--indigo-color);">Department</label>
-                                <input class="form-input" type="text" id="iss-department" value="IT-Infrastruktur & Sicherheit">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="iss-role" style="color: var(--indigo-color);">User Role / Position</label>
-                                <input class="form-input" type="text" id="iss-role" value="Senior Security Architect">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- mDL-only fields -->
-                    <div id="iss-mdl-only-fields" style="display: none; margin-bottom: 1.25rem; background-color: var(--brand-light); padding: 1rem; border-radius: 0.75rem; border: 1px dashed var(--brand-color);">
-                        <div class="form-group">
-                            <label class="form-label" for="iss-privileges" style="color: var(--brand-color);">Vehicle Classes (z.B. A, B, C, CE)</label>
-                            <input class="form-input" type="text" id="iss-privileges" value="B">
-                        </div>
-                    </div>
-
-                    <div class="form-row grid-2" style="margin-top: 0.5rem; align-items: end;">
-                        <div class="form-group">
-                            <label class="form-label" for="iss-validity">Validity (Days)</label>
-                            <input class="form-input" type="number" id="iss-validity" value="365">
-                        </div>
-                        <div class="form-group" style="justify-content: flex-end;">
-                            <button id="btn-initiate-issuance" onclick="startIssuance()" class="btn-primary">
-                                Generate Offer
-                            </button>
+                            <label for="iss-locality">City</label>
+                            <input type="text" id="iss-locality" value="Köln">
                         </div>
                     </div>
                 </div>
 
-                <!-- SHARED QR & STATUS AREA -->
-                <div class="trigger-group" style="margin-top: 1.5rem;">
-                    <!-- QR code area -->
-                    <div id="qr-container" class="qr-wrapper hidden">
-                        <img id="qr-image" src="" alt="EUDI QR Code" class="qr-code-img">
-                        <span class="qr-code-text" id="qr-text"></span>
-
-                        <!-- Same Device Flow Button -->
-                        <a id="same-device-btn" href="#" target="_self" class="btn-same-device" style="display: none;">
-                            <svg class="btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="height: 1.25rem; width: 1.25rem;">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 002-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                            </svg>
-                            Open in Wallet
-                        </a>
-                        
-                        <!-- Session ID & Copy Widget -->
-                        <div class="session-widget">
-                            <span class="session-widget-title" id="session-title-label">Onboarding Session ID</span>
-                            <div class="session-id-container">
-                                <span class="session-id-text" id="session-id-display">N/A</span>
-                                <button onclick="copySessionId()" class="btn-copy" title="Session-ID kopieren">
-                                    <svg class="btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" id="copy-icon">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                                    </svg>
-                                    <svg class="btn-icon success-text hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" id="check-icon">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </button>
-                            </div>
+                <!-- Employee-Only -->
+                <div id="iss-employee-only-fields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="iss-employee-id">Employee ID</label>
+                            <input type="text" id="iss-employee-id" value="EMP-2026-8942">
+                        </div>
+                        <div class="form-group">
+                            <label for="iss-department">Department</label>
+                            <input type="text" id="iss-department" value="IT-Infrastruktur &amp; Sicherheit">
                         </div>
                     </div>
-
-                    <!-- Loader / Polling Status -->
-                    <div id="status-container" class="status-widget hidden">
-                        <svg class="spinner" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" style="opacity: 0.25;"></circle>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" style="opacity: 0.75;"></path>
-                        </svg>
-                        <span class="status-text" id="status-text">Awaiting wallet callback...</span>
+                    <div class="form-group">
+                        <label for="iss-role">Role / Position</label>
+                        <input type="text" id="iss-role" value="Senior Security Architect">
                     </div>
                 </div>
+
+                <!-- mDL-Only -->
+                <div id="iss-mdl-only-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="iss-privileges">DL Class (z.B. B)</label>
+                        <input type="text" id="iss-privileges" value="B">
+                    </div>
+                </div>
+
+                <div class="form-row" style="align-items: end;">
+                    <div class="form-group">
+                        <label for="iss-validity">Validity (d)</label>
+                        <input type="number" id="iss-validity" value="365">
+                    </div>
+                    <div class="form-group">
+                        <button id="btn-initiate-issuance" class="btn" onclick="startIssuance()">Credential Offer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR & Session -->
+            <div id="qr-container" class="qr-box hidden">
+                <img id="qr-image" src="" alt="EUDI QR Code">
+                <div class="mono-small" id="qr-text"></div>
+                <div style="margin-top: 10px;">
+                    <a id="same-device-btn" href="#" target="_self" class="btn" style="display: none;">Open in Wallet</a>
+                </div>
+                <div style="margin-top: 10px; font-size: 12px;">
+                    <span id="session-title-label">Session ID</span>:
+                    <code id="session-id-display">N/A</code>
+                    <button class="btn-secondary" onclick="copySessionId()" id="copy-btn">Copy</button>
+                </div>
+            </div>
+
+            <div id="status-container" class="status-box hidden">
+                <span id="status-text">Awaiting Wallet Callback...</span>
             </div>
         </section>
 
-        <!-- results & audit panel -->
-        <section class="col-span-7 space-y-6">
-            
-            <!-- Default Placeholder -->
-            <div id="placeholder" class="placeholder">
-                <div class="placeholder-icon">
-                    <svg class="btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="height: 2rem; width: 2rem;">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                </div>
-                <h3 class="placeholder-title">No active onboarding date</h3>
-                <p class="placeholder-desc">Start the autnegtication; the verified data will be shown here once transmission is complete
-                </p>
+        <!-- result panel -->
+        <section class="panel">
+            <div id="placeholder">
+                <h2>Result</h2>
+                <p class="desc">Presentation not completed yet</p>
             </div>
 
-            <!-- profile view & audit panel (SUCCESS) -->
-            <div id="success-view" class="success-view hidden">
-                
-                <!-- transport channel & encryption panel -->
-                <div id="transport-security-card" class="transport-security-card">
-                    <div id="transport-icon-container" class="transport-icon-wrapper">
-                        <!-- SVG to be filled dynamically -->
-                    </div>
-                    <div class="transport-info">
-                        <h3 class="transport-title">
-                            Transport Security (Channel)
-                            <span id="transport-badge" class="transport-badge"></span>
-                        </h3>
-                        <p id="transport-desc" class="transport-desc"></p>
+            <div id="success-view" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5e5; padding-bottom: 8px;">
+                    <h2 style="margin: 0; border: none; padding: 0;">Verified Presentation</h2>
+                    <div>
+                        <span class="badge" id="result-format">-</span>
+                        <span class="badge" id="transport-badge">-</span>
                     </div>
                 </div>
+                <p class="desc" id="transport-desc" style="margin-top: 8px;"></p>
 
-                <!-- dynamic document profile (PID or mDL) -->
-                <div class="credential-card">
-                    <div id="credential-header" class="credential-header">
-                        <div class="credential-header-left">
-                            <div id="credential-icon-container" class="credential-icon-container">
-                                <!-- dynamic SVG icon -->
-                            </div>
-                            <div>
-                                <p id="credential-type" class="credential-type-label">EUDI Personal Identification Data (PID)</p>
-                                <h3 id="credential-title" class="credential-title-text">Mock Identity</h3>
-                            </div>
-                        </div>
-                        <span class="credential-badge">Status: verified</span>
+                <h3 style="font-size: 14px; margin: 16px 0 6px 0;">Transmitted Claims</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Attribute / Path</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dynamic-claims-body"></tbody>
+                </table>
+
+                <details>
+                    <summary>Verification &amp; Raw Data</summary>
+                    <div id="sd-jwt-audit" class="hidden" style="margin-top: 10px;">
+                        <strong style="font-size: 13px;">Disclosures (SD-JWT)</strong>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Attribute</th>
+                                    <th>Value</th>
+                                    <th>Salt</th>
+                                    <th>SHA-256 Hash</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sd-disclosure-table-body"></tbody>
+                        </table>
+                        <p class="desc" id="sd-hidden-summary" style="margin-top: 8px;"></p>
                     </div>
-
-                    <div class="credential-body">
-                        <!-- PID grid (SD-JWT VC) -->
-                        <div id="claims-pid-container" class="claims-grid">
-                            <div class="space-y-6">
-                                <div class="claim-group">
-                                    <label class="claim-label">First Name</label>
-                                    <p class="claim-value" id="claim-given_name">-</p>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Last Name</label>
-                                    <p class="claim-value" id="claim-family_name">-</p>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Date of Birth</label>
-                                    <p class="claim-value" id="claim-birthdate">-</p>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Age Verification</label>
-                                    <p class="claim-value" id="claim-is_over_18">-</p>
-                                </div>
-                            </div>
-
-                            <div class="claims-right-col space-y-6">
-                                <div class="claim-group">
-                                    <label class="claim-label">Nationality</label>
-                                    <p class="claim-value" id="claim-nationalities">-</p>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Residence</label>
-                                    <div class="claim-value" id="claim-address" style="font-weight: normal; color: var(--text-secondary);">-</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- mDL grid (ISO mdoc) -->
-                        <div id="claims-mdl-container" class="claims-grid hidden">
-                            <div class="space-y-6">
-                                <div class="claim-group">
-                                    <label class="claim-label">First Name</label>
-                                    <p class="claim-value" id="mdl-given_name">-</p>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Last Name</label>
-                                    <p class="claim-value" id="mdl-family_name">-</p>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Date of Birth</label>
-                                    <p class="claim-value" id="mdl-birthdate">-</p>
-                                </div>
-                            </div>
-
-                            <div class="claims-right-col space-y-6">
-                                <div class="claim-group">
-                                    <label class="claim-label">Vehicle Classes</label>
-                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
-                                        <span id="mdl-privileges" style="padding: 0.25rem 0.5rem; background-color: rgba(236, 72, 153, 0.1); color: var(--pink-color); border: 1px solid rgba(236, 72, 153, 0.2); font-weight: bold; border-radius: 0.375rem; font-size: 0.75rem;">B</span>
-                                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Kraftwagen bis 3,5t (Klasse B)</span>
-                                    </div>
-                                </div>
-                                <div class="claim-group">
-                                    <label class="claim-label">Issuing Country</label>
-                                    <p class="claim-value" id="mdl-country">-</p>
-                                </div>
-                            </div>
-                        </div>
+                    <div id="mdoc-audit" class="hidden" style="margin-top: 10px;">
+                        <p class="desc">ISO/IEC 18013-5 mdoc presentation (IssuerAuth &amp; DeviceAuth / SessionTranscript).</p>
                     </div>
-                </div>
-
-                <!-- audit log -->
-                <div class="pillars-card">
-                    <h3 class="pillars-header">
-                        <svg class="btn-icon" style="color: var(--brand-color);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                        KCryptographic Verification
-                    </h3>
-                    
-                    <div class="pillars-list">
-                        <!-- stage 1 -->
-                        <div class="pillar-row">
-                            <div class="pillar-icon-wrapper">
-                                <svg class="btn-icon" fill="currentColor" viewBox="0 0 20 20" style="height: 1.25rem; width: 1.25rem;">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="pillar-title">Stage 1: Issuer Authenticity</p>
-                                <p class="pillar-desc" id="pillar1-desc">Digital ECDSA-P256 issuer signature has been verified</p>
-                            </div>
-                        </div>
-
-                        <!-- stage 2 -->
-                        <div class="pillar-row">
-                            <div class="pillar-icon-wrapper">
-                                <svg class="btn-icon" fill="currentColor" viewBox="0 0 20 20" style="height: 1.25rem; width: 1.25rem;">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="pillar-title" id="pillar2-title">Stage 2: Device / Holder Key Binding</p>
-                                <p class="pillar-desc" id="pillar2-desc">Cryptographic device binding has been verified</p>
-                            </div>
-                        </div>
-
-                        <!-- stage 3 -->
-                        <div class="pillar-row">
-                            <div class="pillar-icon-wrapper">
-                                <svg class="btn-icon" fill="currentColor" viewBox="0 0 20 20" style="height: 1.25rem; width: 1.25rem;">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="pillar-title">Stage 3: Revocation Checks</p>
-                                <p class="pillar-desc">Revocation Status (Token Status List for SD-JWT / CRL for mdoc) has been verified</p>
-                            </div>
-                        </div>
-
-                        <!-- stage 4 -->
-                        <div class="pillar-row">
-                            <div class="pillar-icon-wrapper">
-                                <svg class="btn-icon" fill="currentColor" viewBox="0 0 20 20" style="height: 1.25rem; width: 1.25rem;">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <div class="pillar-content">
-                                <p class="pillar-title">Stage 4: Wallet Integrity Validation</p>
-                                <p class="pillar-desc">Wallet Instance Attestation (WIA) has been verified</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- cryptographic audit trail -->
-                <div class="audit-panel">
-                    <div class="audit-panel-header" onclick="toggleCryptoAudit()">
-                        <h3 class="audit-panel-title">
-                            <svg class="btn-icon" style="color: var(--brand-color);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            Cryptographic Audit Trail
-                        </h3>
-                        <span class="audit-panel-arrow" id="crypto-arrow">▼</span>
-                    </div>
-                    <div class="audit-panel-content hidden" id="crypto-audit-content">
-                        <!-- SD-JWT Audit View -->
-                        <div id="sd-jwt-audit" class="hidden">
-                            <h4 class="audit-section-title">Disclosed Attributes (Disclosures) & Hash Matching</h4>
-                            <div class="table-responsive">
-                                <table class="disclosure-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Attribute</th>
-                                            <th>Value</th>
-                                            <th>Salt</th>
-                                            <th>SHA-256 Hash</th>
-                                            <th style="text-align:right">Integrity</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="sd-disclosure-table-body">
-                                        <!-- to be filled dynamically -->
-                                    </tbody>
-                                </table>
-                            </div>
-                            
-                            <h4 class="audit-section-title" style="margin-top: 1.5rem;">Non-disclosed Attributes</h4>
-                            <div id="sd-hidden-list" class="hidden-hash-container">
-                                <!-- to be filled dynamically -->
-                            </div>
-                        </div>
-                        
-                        <!-- mdoc audit view -->
-                        <div id="mdoc-audit" class="hidden">
-                            <h4 class="audit-section-title">ISO/IEC 18013-5 SessionTranscript & Handover</h4>
-                            <div style="background-color: #f1f5f9; padding: 1rem; border-radius: 0.5rem; font-family: monospace; font-size: 0.75rem; border: 1px solid var(--border-color); line-height: 1.5; color: var(--text-secondary);">
-                                <p style="margin: 0 0 0.5rem 0; font-weight: bold; color: var(--brand-color);">✔ SessionTranscript Handshake verified successfully</p>
-                                <p style="margin: 0 0 0.5rem 0;">HandoverInfo: ["x509_san_dns:client.example.org", nonce, jwkThumbprint, responseUri]</p>
-                                <p style="margin: 0;">Cryptographic device binding haa been validated via DeviceSignature</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    <strong style="font-size: 13px; display: block; margin-top: 12px;">JSON Response</strong>
+                    <pre id="raw-json-output">{}</pre>
+                </details>
             </div>
         </section>
-    </main>
+    </div>
 
-    <!-- Footer -->
     <footer>
-        <div class="footer-container">
-            <p>EUDI Wallet VeriFire 🔥 © 2026 | Creative Commons Attribution 4.0 International</p>
-        </div>
+        Sebastian Block | EUDI Wallet Sandbox, 2026
     </footer>
+</div>
 
-    <!-- Frontend Scripting -->
-    <script src="./script.js"></script>
+<script>
+    let pollInterval = null;
+    let activeSessionId = null;
+    let availableScenarios = {};
+    let availableIssuanceScenarios = {};
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function flattenClaims(obj, prefix = '') {
+        let rows = [];
+        if (obj === null || obj === undefined) {
+            return rows;
+        }
+        if (Array.isArray(obj)) {
+            if (obj.length === 0) {
+                rows.push({ key: prefix || '[]', value: '[]' });
+                return rows;
+            }
+            const allPrimitive = obj.every(item => item === null || typeof item !== 'object');
+            if (allPrimitive) {
+                rows.push({ key: prefix, value: obj.join(', ') });
+                return rows;
+            }
+            obj.forEach((item, idx) => {
+                const nextPrefix = prefix ? `${prefix}[${idx}]` : `[${idx}]`;
+                rows = rows.concat(flattenClaims(item, nextPrefix));
+            });
+            return rows;
+        }
+        if (typeof obj === 'object') {
+            for (const key of Object.keys(obj)) {
+                const nextPrefix = prefix ? `${prefix}.${key}` : key;
+                const val = obj[key];
+                if (val !== null && typeof val === 'object') {
+                    rows = rows.concat(flattenClaims(val, nextPrefix));
+                } else {
+                    rows.push({ key: nextPrefix, value: val });
+                }
+            }
+            return rows;
+        }
+        rows.push({ key: prefix, value: obj });
+        return rows;
+    }
+
+    function renderDynamicClaims(claims) {
+        const tbody = document.getElementById('dynamic-claims-body');
+        tbody.innerHTML = '';
+        const rows = flattenClaims(claims || {});
+
+        if (rows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="2">No claims transmitted</td></tr>';
+            return;
+        }
+
+        rows.forEach(r => {
+            const tr = document.createElement('tr');
+            const tdKey = document.createElement('td');
+            tdKey.className = 'claim-key';
+            tdKey.textContent = r.key;
+
+            const tdVal = document.createElement('td');
+            if (r.value === true) {
+                tdVal.innerHTML = '<span class="badge badge-ok">true</span>';
+            } else if (r.value === false) {
+                tdVal.innerHTML = '<span class="badge badge-warn">false</span>';
+            } else if (r.value === null || r.value === undefined) {
+                tdVal.textContent = 'null';
+            } else {
+                tdVal.textContent = String(r.value);
+            }
+
+            tr.appendChild(tdKey);
+            tr.appendChild(tdVal);
+            tbody.appendChild(tr);
+        });
+    }
+
+    function loadScenarios() {
+        fetch('/api/scenarios')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.scenarios) {
+                    availableScenarios = data.scenarios;
+                    const select = document.getElementById('rp-scenario-select');
+                    select.innerHTML = '';
+                    Object.keys(availableScenarios).forEach(id => {
+                        const sc = availableScenarios[id];
+                        const opt = document.createElement('option');
+                        opt.value = id;
+                        opt.textContent = `${sc.name || id} (${id})`;
+                        if (id === data.activeScenarioId) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                    updateScenarioDescription();
+                }
+            })
+            .catch(err => console.warn('Unable to load scenarios:', err));
+    }
+
+    function updateScenarioDescription() {
+        const select = document.getElementById('rp-scenario-select');
+        const sc = availableScenarios[select.value];
+        document.getElementById('rp-scenario-desc').textContent = sc?.description || '';
+    }
+
+    function onScenarioChange() {
+        const scenarioId = document.getElementById('rp-scenario-select').value;
+        updateScenarioDescription();
+        fetch('/api/scenario/select', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scenarioId })
+        }).catch(err => console.error('Scenario switching failed:', err));
+    }
+
+    function loadIssuanceScenarios() {
+        fetch('/api/issuance/scenarios')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.scenarios) {
+                    availableIssuanceScenarios = data.scenarios;
+                    const select = document.getElementById('iss-scenario-select');
+                    select.innerHTML = '';
+                    Object.keys(availableIssuanceScenarios).forEach(id => {
+                        const sc = availableIssuanceScenarios[id];
+                        const opt = document.createElement('option');
+                        opt.value = id;
+                        opt.textContent = `${sc.name || id} (${id})`;
+                        if (id === data.activeScenarioId) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                    updateIssuanceScenarioDescription();
+                    applyActiveIssuanceScenarioFields();
+                }
+            })
+            .catch(err => console.warn('Issuance scnearios could not be loaded:', err));
+    }
+
+    function updateIssuanceScenarioDescription() {
+        const select = document.getElementById('iss-scenario-select');
+        const sc = availableIssuanceScenarios[select.value];
+        document.getElementById('iss-scenario-desc').textContent = sc?.description || '';
+    }
+
+    function applyActiveIssuanceScenarioFields() {
+        const sc = availableIssuanceScenarios[document.getElementById('iss-scenario-select').value];
+        if (!sc) return;
+        if (sc.credentialType) {
+            document.getElementById('iss-credential-type').value = sc.credentialType;
+            toggleIssuanceFields();
+        }
+        const c = sc.defaultClaims || {};
+        if (c.given_name) document.getElementById('iss-given-name').value = c.given_name;
+        if (c.family_name) document.getElementById('iss-family-name').value = c.family_name;
+        if (c.birthdate || c.birth_date) document.getElementById('iss-birthdate').value = c.birthdate || c.birth_date;
+        if (c.employee_id) document.getElementById('iss-employee-id').value = c.employee_id;
+        if (c.department) document.getElementById('iss-department').value = c.department;
+        if (c.role) document.getElementById('iss-role').value = c.role;
+        if (c.driving_privileges) document.getElementById('iss-privileges').value = c.driving_privileges;
+        if (c.street) document.getElementById('iss-street').value = c.street;
+        if (c.locality) document.getElementById('iss-locality').value = c.locality;
+        if (c.zip) document.getElementById('iss-zip').value = c.zip;
+        if (c.country) document.getElementById('iss-country').value = c.country;
+    }
+
+    function onIssuanceScenarioChange() {
+        const scenarioId = document.getElementById('iss-scenario-select').value;
+        updateIssuanceScenarioDescription();
+        applyActiveIssuanceScenarioFields();
+        fetch('/api/issuance/scenario/select', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scenarioId })
+        }).catch(err => console.error('Issuance scenario switching has failed:', err));
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-btn-' + tabId).classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('tab-content-' + tabId).classList.add('active');
+        document.getElementById('qr-container').classList.add('hidden');
+        document.getElementById('status-container').classList.add('hidden');
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+        activeSessionId = null;
+        resetUI();
+        if (tabId === 'issuance') loadIssuanceScenarios();
+    }
+
+    function toggleIssuanceFields() {
+        const type = document.getElementById('iss-credential-type').value;
+        document.getElementById('iss-pid-only-fields').style.display = type === 'pid_sd_jwt' ? 'block' : 'none';
+        document.getElementById('iss-mdl-only-fields').style.display = type === 'mso_mdoc' ? 'block' : 'none';
+        document.getElementById('iss-employee-only-fields').style.display = type === 'employee_sd_jwt' ? 'block' : 'none';
+        document.getElementById('iss-validity').value = type === 'mso_mdoc' ? '3650' : (type === 'employee_sd_jwt' ? '365' : '90');
+    }
+
+    function startOnboarding() {
+        document.getElementById('session-title-label').textContent = 'Onboarding Session ID';
+        document.getElementById('btn-initiate').disabled = true;
+        document.getElementById('status-container').classList.remove('hidden');
+        document.getElementById('status-text').textContent = 'Warte auf Wallet-Callback...';
+        document.getElementById('qr-container').classList.add('hidden');
+
+        const selectedScenario = document.getElementById('rp-scenario-select').value;
+        const url = selectedScenario ? `/api/presentation/initiate?scenario=${encodeURIComponent(selectedScenario)}` : '/api/presentation/initiate';
+
+        fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                if (!data.success) {
+                    alert('Unable to initiate session');
+                    resetUI();
+                    return;
+                }
+                activeSessionId = data.sessionId;
+                document.getElementById('qr-image').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(data.qrCodeUrl);
+                document.getElementById('qr-text').textContent = data.qrCodeUrl;
+
+                const sameDevBtn = document.getElementById('same-device-btn');
+                sameDevBtn.href = data.qrCodeUrl;
+                sameDevBtn.style.display = 'inline-block';
+
+                document.getElementById('session-id-display').textContent = data.sessionId;
+                document.getElementById('qr-container').classList.remove('hidden');
+
+                if (pollInterval) clearInterval(pollInterval);
+                pollInterval = setInterval(() => pollSession(data.pollEndpoint), 2000);
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Connection to server failed');
+                resetUI();
+            });
+    }
+
+    function pollSession(endpoint) {
+        fetch(endpoint)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'SUCCESS') {
+                    clearInterval(pollInterval);
+                    displaySuccess(data);
+                } else if (data.status === 'FAILED') {
+                    clearInterval(pollInterval);
+                    alert('Validation failed: ' + (data.errors || []).join(', '));
+                    resetUI();
+                }
+            })
+            .catch(err => console.error('Polling error:', err));
+    }
+
+    function displaySuccess(data) {
+        document.getElementById('placeholder').classList.add('hidden');
+        document.getElementById('success-view').classList.remove('hidden');
+        document.getElementById('status-container').classList.add('hidden');
+        document.getElementById('btn-initiate').disabled = false;
+
+        document.getElementById('result-format').textContent = data.format || 'Unknown Format';
+
+        const transportBadge = document.getElementById('transport-badge');
+        const transportDesc = document.getElementById('transport-desc');
+        if (data.isEncrypted) {
+            transportBadge.className = 'badge badge-ok';
+            transportBadge.textContent = 'JWE (direct_post.jwt)';
+            transportDesc.textContent = 'Response was transmitted as JWE';
+        } else {
+            transportBadge.className = 'badge badge-warn';
+            transportBadge.textContent = 'Unencrypted (direct_post)';
+            transportDesc.textContent = 'Response was transmitted as plain text (unencrypted)';
+        }
+
+        renderDynamicClaims(data.claims || {});
+
+        const isMdoc = data.format === 'ISO mdoc';
+        if (isMdoc) {
+            document.getElementById('sd-jwt-audit').classList.add('hidden');
+            document.getElementById('mdoc-audit').classList.remove('hidden');
+        } else {
+            document.getElementById('sd-jwt-audit').classList.remove('hidden');
+            document.getElementById('mdoc-audit').classList.add('hidden');
+
+            const tbody = document.getElementById('sd-disclosure-table-body');
+            tbody.innerHTML = '';
+            const revealedHashes = new Set();
+            (data.integrityLog || []).forEach(item => {
+                const decoded = item.decoded || [];
+                revealedHashes.add(item.hash);
+                const tr = document.createElement('tr');
+                const salt = decoded[0] || 'N/A';
+                const key = decoded[1] || 'N/A';
+                const rawVal = decoded[2];
+                const valStr = typeof rawVal === 'object' ? JSON.stringify(rawVal) : (rawVal ?? 'N/A');
+                tr.innerHTML = `
+                    <td>${escapeHtml(key)}</td>
+                    <td>${escapeHtml(valStr)}</td>
+                    <td class="mono-small">${escapeHtml(salt)}</td>
+                    <td class="mono-small">${escapeHtml(item.hash || '')}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const hiddenCount = (data.rawSdList || []).filter(h => !revealedHashes.has(h)).length;
+            document.getElementById('sd-hidden-summary').textContent =
+                hiddenCount > 0 ? `${hiddenCount} additional hashes hidden by wallet` : 'No undisclosed hashes';
+        }
+
+        document.getElementById('raw-json-output').textContent = JSON.stringify(data, null, 2);
+    }
+
+    function startIssuance() {
+        document.getElementById('btn-initiate-issuance').disabled = true;
+        document.getElementById('status-container').classList.remove('hidden');
+        document.getElementById('status-text').textContent = 'Generating Credential Offer...';
+        document.getElementById('qr-container').classList.add('hidden');
+
+        const type = document.getElementById('iss-credential-type').value;
+        const validityDays = parseInt(document.getElementById('iss-validity').value, 10) || 90;
+        let claims = {};
+
+        if (type === 'mso_mdoc') {
+            claims = {
+                given_name: document.getElementById('iss-given-name').value,
+                family_name: document.getElementById('iss-family-name').value,
+                birth_date: document.getElementById('iss-birthdate').value,
+                driving_privileges: document.getElementById('iss-privileges').value,
+                issuing_country: document.getElementById('iss-country').value
+            };
+        } else if (type === 'employee_sd_jwt') {
+            claims = {
+                given_name: document.getElementById('iss-given-name').value,
+                family_name: document.getElementById('iss-family-name').value,
+                employee_id: document.getElementById('iss-employee-id').value,
+                department: document.getElementById('iss-department').value,
+                role: document.getElementById('iss-role').value,
+                vct: 'urn:company:employee_id:1'
+            };
+        } else {
+            claims = {
+                given_name: document.getElementById('iss-given-name').value,
+                family_name: document.getElementById('iss-family-name').value,
+                birthdate: document.getElementById('iss-birthdate').value,
+                is_over_18: true,
+                nationalities: [document.getElementById('iss-nationalities').value],
+                address: {
+                    street_address: document.getElementById('iss-street').value,
+                    locality: document.getElementById('iss-locality').value,
+                    postal_code: document.getElementById('iss-zip').value,
+                    country: document.getElementById('iss-country').value
+                }
+            };
+        }
+
+        fetch('/api/issuance/initiate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ claims, validityDays, format: type })
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (!data.success) {
+                    alert('Unable to initiate session');
+                    resetUI();
+                    return;
+                }
+                activeSessionId = data.sessionId;
+                document.getElementById('qr-image').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(data.credentialOfferUrl);
+                document.getElementById('qr-text').textContent = data.credentialOfferUrl;
+
+                const sameDevBtn = document.getElementById('same-device-btn');
+                sameDevBtn.href = data.credentialOfferUrl;
+                sameDevBtn.style.display = 'inline-block';
+
+                document.getElementById('session-title-label').textContent = 'Issuance Session ID';
+                document.getElementById('session-id-display').textContent = data.sessionId;
+                document.getElementById('qr-container').classList.remove('hidden');
+                document.getElementById('status-text').textContent = 'Awaiting wallet coupling...';
+
+                if (pollInterval) clearInterval(pollInterval);
+                pollInterval = setInterval(() => {
+                    const pollUrl = data.pollEndpoint || `/api/issuance/status?sid=${data.sessionId}`;
+                    fetch(pollUrl)
+                        .then(r => r.json())
+                        .then(statusData => {
+                            if (statusData.status === 'READY_FOR_ISSUANCE') {
+                                if (statusData.credentialOfferUrl) {
+                                    document.getElementById('qr-image').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(statusData.credentialOfferUrl);
+                                    document.getElementById('qr-text').textContent = statusData.credentialOfferUrl;
+                                    sameDevBtn.href = statusData.credentialOfferUrl;
+                                }
+                                const gName = statusData.claims?.given_name || '';
+                                const fName = statusData.claims?.family_name || '';
+                                document.getElementById('status-text').textContent = `PID verified (${gName} ${fName}). Importing credential in wallet...`;
+                            } else if (statusData.status === 'SUCCESS') {
+                                clearInterval(pollInterval);
+                                document.getElementById('status-container').classList.add('hidden');
+                                alert('Credential issued to wallet successfully');
+                                resetUI();
+                            } else if (statusData.status === 'FAILED') {
+                                clearInterval(pollInterval);
+                                alert('Issuance has failed: ' + (statusData.errors ? statusData.errors.join(', ') : 'Error'));
+                                resetUI();
+                            }
+                        })
+                        .catch(err => console.error('Issuance polling error:', err));
+                }, 2000);
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Connection to server failed');
+                resetUI();
+            });
+    }
+
+    function resetUI() {
+        document.getElementById('btn-initiate').disabled = false;
+        const issBtn = document.getElementById('btn-initiate-issuance');
+        if (issBtn) issBtn.disabled = false;
+        document.getElementById('status-container').classList.add('hidden');
+    }
+
+    function copySessionId() {
+        if (!activeSessionId) return;
+        const btn = document.getElementById('copy-btn');
+        const markCopied = () => {
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(activeSessionId).then(markCopied).catch(() => {});
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadScenarios();
+        toggleIssuanceFields();
+    });
+</script>
 </body>
 </html>
