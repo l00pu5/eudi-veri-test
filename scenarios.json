@@ -1870,7 +1870,7 @@
       }
     },
     "identity_or_employee_or_mdl": { 
-      "name": "Multi-credemtial ID (PID, Employee ID orr mDL)", 
+      "name": "Multi-credential ID (PID, Employee ID or mDL)", 
       "description": "Fordert Vor- und Nachname wahlweise aus der deutschen PID, der Employee ID oder dem digitalen Führerschein (mDL) an.", 
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
@@ -1919,7 +1919,7 @@
       } 
     },
     "identity_and_employee_and_mdl": {
-      "name": "PID + Employee ID + mDL (UND-Verknüpfung)",
+      "name": "Multi-credential ID (PID + Employee ID + mDL)",
       "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
