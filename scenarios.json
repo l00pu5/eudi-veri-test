@@ -1869,6 +1869,109 @@
         ]
       }
     },
+    "identity_or_employee_or_mdl": { 
+      "name": "Multi-credemtial ID (PID, Employee ID orr mDL)", 
+      "description": "Fordert Vor- und Nachname wahlweise aus der deutschen PID, der Employee ID oder dem digitalen Führerschein (mDL) an.", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_multi.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_sd_jwt", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": [ "given_name" ] }, 
+              { "path": [ "family_name" ] } 
+            ] 
+          }, 
+          { 
+            "id": "employee_id_sd_jwt", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] }, 
+            "claims": [ 
+              { "path": [ "given_name" ] }, 
+              { "path": [ "family_name" ] } 
+            ] 
+          }, 
+          { 
+            "id": "mdl_mdoc", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "path": [ "org.iso.18013.5.1", "given_name" ] }, 
+              { "path": [ "org.iso.18013.5.1", "family_name" ] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { 
+            "options": [ 
+              [ "pid_sd_jwt" ], 
+              [ "employee_id_sd_jwt" ], 
+              [ "mdl_mdoc" ] 
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "identity_and_employee_and_mdl": {
+      "name": "PID + Employee ID + mDL (UND-Verknüpfung)",
+      "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_multi.jwt" 
+      }, 
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_sd_jwt",
+            "format": "dc+sd-jwt",
+            "meta": {
+              "vct_values": [ "urn:eudi:pid:de:1" ]
+            },
+            "claims": [
+              { "path": ["given_name"] },
+              { "path": ["family_name"] }
+            ]
+          },
+          {
+            "id": "employee_id_sd_jwt",
+            "format": "dc+sd-jwt",
+            "meta": {
+              "vct_values": [ "urn:company:employee_id:1" ]
+            },
+            "claims": [
+              { "path": ["given_name"] },
+              { "path": ["family_name"] }
+            ]
+          },
+          {
+            "id": "mdl_mdoc",
+            "format": "mso_mdoc",
+            "meta": {
+              "doctype_value": "org.iso.18013.5.1.mDL"
+            },
+            "claims": [
+              { "path": ["org.iso.18013.5.1", "given_name"] },
+              { "path": ["org.iso.18013.5.1", "family_name"] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "required": true,
+            "options": [
+              [ "pid_sd_jwt", "employee_id_sd_jwt", "mdl_mdoc" ]
+            ]
+          }
+        ]
+      }
+    },
     "pid_scope_presentation": { 
       "name": "DE National PID - Scope-basierte Abfrage", 
       "description": "Fordert die PID unter Verwendung des 'scope'-Parameters anstelle einer 'dcql_query' an.", 
