@@ -567,6 +567,96 @@ class EUDIVerifier {
     }
   }
 
+  _reconstructSdJwtClaims(payload, parsedDisclosures) {
+    const disclosureMap = new Map();
+    for (const item of parsedDisclosures) {
+      if (item && item.hash && Array.isArray(item.decoded)) {
+        disclosureMap.set(item.hash, item.decoded);
+      }
+    }
+
+    const resolveNode = (node) => {
+      if (node === null || typeof node !== 'object') {
+        return node;
+      }
+
+      if (Array.isArray(node)) {
+        const resolvedArr = [];
+        for (const item of node) {
+          if (
+            item &&
+            typeof item === 'object' &&
+            !Array.isArray(item) &&
+            typeof item['...'] === 'string' &&
+            Object.keys(item).length === 1
+          ) {
+            const disc = disclosureMap.get(item['...']);
+            if (Array.isArray(disc) && disc.length === 2) {
+              resolvedArr.push(resolveNode(disc[1]));
+            }
+          } else {
+            resolvedArr.push(resolveNode(item));
+          }
+        }
+        return resolvedArr;
+      }
+
+      const out = {};
+      for (const key of Object.keys(node)) {
+        if (key === '_sd' || key === '_sd_alg') continue;
+        const origVal = node[key];
+        const resolvedVal = resolveNode(origVal);
+        if (
+          origVal &&
+          typeof origVal === 'object' &&
+          !Array.isArray(origVal) &&
+          Array.isArray(origVal._sd) &&
+          resolvedVal &&
+          typeof resolvedVal === 'object' &&
+          !Array.isArray(resolvedVal) &&
+          Object.keys(resolvedVal).length === 0
+        ) {
+          continue;
+        }
+
+        out[key] = resolvedVal;
+      }
+
+      if (Array.isArray(node._sd)) {
+        for (const hash of node._sd) {
+          if (typeof hash !== 'string') continue;
+          const disc = disclosureMap.get(hash);
+          if (Array.isArray(disc) && disc.length === 3) {
+            const claimName = disc[1];
+            const claimValue = disc[2];
+            if (claimName === '_sd' || claimName === '...') continue;
+
+            const resolvedClaimVal = resolveNode(claimValue);
+            if (
+              claimValue &&
+              typeof claimValue === 'object' &&
+              !Array.isArray(claimValue) &&
+              Array.isArray(claimValue._sd) &&
+              resolvedClaimVal &&
+              typeof resolvedClaimVal === 'object' &&
+              !Array.isArray(resolvedClaimVal) &&
+              Object.keys(resolvedClaimVal).length === 0
+            ) {
+              continue;
+            }
+
+            out[claimName] = resolvedClaimVal;
+          }
+        }
+      }
+
+      return out;
+    };
+
+    return resolveNode(payload);
+  }
+
+  /*
   async _verifySdJwtFlow(sdJwtString, wiaToken, result) {
     const parts = sdJwtString.split('~');
     const credentialJwt = parts[0];
@@ -712,17 +802,139 @@ class EUDIVerifier {
       }
     }
   }
+  */
+  async _verifySdJwtFlow(sdJwtString, wiaToken, result) {
+    const parts = sdJwtString.split('~');
+    const credentialJwt = parts[0];
+    const keyBindingJwt = parts[parts.length - 1];
+    const disclosures = parts.slice(1, parts.length - 1);
+
+    const parsedCred = this._decodeJwt(credentialJwt);
+    result.rawSdList = parsedCred.payload._sd || [];
+
+    const hashAlg = (parsedCred.payload._sd_alg || 'sha256').toLowerCase().replace('-', '');
+    const parsedDisclosures = [];
+
+    for (let rawDisclosure of disclosures) {
+      if (!rawDisclosure) continue;
+      const disclosure = rawDisclosure.trim();
+      if (!disclosure) continue;
+
+      let calculatedHash;
+      try {
+        calculatedHash = crypto.createHash(hashAlg).update(disclosure).digest('base64url');
+      } catch (e) {
+        calculatedHash = crypto.createHash('sha256').update(disclosure).digest('base64url');
+      }
+
+      let decoded = null;
+      try {
+        decoded = JSON.parse(Buffer.from(disclosure, 'base64url').toString('utf8'));
+      } catch (e) { }
+
+      parsedDisclosures.push({
+        raw: disclosure,
+        hash: calculatedHash,
+        decoded: decoded
+      });
+    }
+
+    try {
+      this._verifyIssuerSignature(credentialJwt, parsedCred.header);
+
+      const validSdHashes = new Set();
+      const extractSdHashesFromObj = (obj) => {
+        if (!obj || typeof obj !== 'object') return;
+        if (Array.isArray(obj)) {
+          for (const item of obj) extractSdHashesFromObj(item);
+        } else {
+          if (Array.isArray(obj._sd)) {
+            for (const h of obj._sd) {
+              if (typeof h === 'string') validSdHashes.add(h);
+            }
+          }
+          if (typeof obj['...'] === 'string') {
+            validSdHashes.add(obj['...']);
+          }
+          for (const key of Object.keys(obj)) {
+            if (key !== '_sd' && key !== '...') extractSdHashesFromObj(obj[key]);
+          }
+        }
+      };
+
+      extractSdHashesFromObj(parsedCred.payload);
+
+      let prevSize = -1;
+      while (validSdHashes.size > prevSize) {
+        prevSize = validSdHashes.size;
+        for (const item of parsedDisclosures) {
+          if (item.decoded) {
+            extractSdHashesFromObj(item.decoded);
+          }
+        }
+      }
+
+      let unmatchedCount = 0;
+      for (const item of parsedDisclosures) {
+        const isMatched = validSdHashes.has(item.hash);
+        result.integrityLog.push({
+          disclosure: item.raw,
+          hash: item.hash,
+          decoded: item.decoded,
+          matched: isMatched
+        });
+
+        if (!isMatched) {
+          unmatchedCount++;
+          console.warn(`[VERI] disclosure hash (${item.hash}) not found in _sd directory`);
+        }
+      }
+
+      if (unmatchedCount > 0 && this.trustedIssuerKeys && this.trustedIssuerKeys.length > 0) {
+        const firstUnmatched = result.integrityLog.find(l => !l.matched);
+        throw new Error(`Integrity issue: disclosure hash (${firstUnmatched ? firstUnmatched.hash : 'unknown'}) not found in _sd array of credential`);
+      }
+
+      result.verifiedPillars.issuerAuthenticity = true;
+    } catch (err) {
+      result.errors.push(`Stage 1 (Issuer Authenticity) failed: ${err.message}`);
+      return;
+    }
+
+    result.claims = this._reconstructSdJwtClaims(parsedCred.payload, parsedDisclosures);
+
+    try {
+      this._verifyDeviceBinding(keyBindingJwt, result.claims.cnf?.jwk);
+      result.verifiedPillars.deviceBinding = true;
+    } catch (err) {
+      result.errors.push(`Stage 2 (Device Binding) failed: ${err.message}`);
+    }
+
+    try {
+      await this._checkRevocationStatus(result.claims.status);
+      result.verifiedPillars.revocationStatus = true;
+    } catch (err) {
+      result.errors.push(`Stage 3 (Revocation Status) failed: ${err.message}`);
+    }
+
+    if (wiaToken) {
+      try {
+        this._validateWalletInstance(wiaToken);
+        result.verifiedPillars.walletValidation = true;
+      } catch (err) {
+        result.errors.push(`Stage 4 (WIA) failed: ${err.message}`);
+      }
+    }
+  }
 
   async _verifyMdocFlow(rawCredential, wiaToken, result) {
     let mdocBuf;
     try {
-      // rawCredential ist ein base64url-kodierter DeviceResponse-String
       mdocBuf = Buffer.from(rawCredential, 'base64url');
     } catch (e) {
       throw new Error('mdoc date are not valid base64url');
     }
 
-    // Dekodiere DeviceResponse
     const deviceResponse = decodeCBOR(mdocBuf);
     if (!deviceResponse || !deviceResponse.documents || !Array.isArray(deviceResponse.documents)) {
       throw new Error('Invalid DeviceResponse struc: documents field misisng or not an array');
