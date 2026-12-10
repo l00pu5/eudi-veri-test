@@ -1704,6 +1704,36 @@
         ]
       }
     },
+    "employee_id_name": {
+      "name": "Employee ID - Name",
+      "description": "Fordert Vorname + Nachname aus dem Mitarbeiter-Ausweis an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_employee_id_pid_new.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "employee_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ]
+            },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "employee_credential" ]
+            ]
+          }
+        ]
+      }
+    },
     "mdl_full_check": { 
       "name": "Mobile Driving License (mDL) - Vollständige Abfrage", 
       "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.", 
