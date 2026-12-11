@@ -563,6 +563,10 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
   console.log("🔎 [ISS] WRPAC SHA256 hash:", sha256Hash);
 
   issuerX5cHeaderArray = [issuerAccessCertDerBuffer.toString('base64')];
+  if (typeof pidIssuer !== 'undefined' && pidIssuer) {
+    if (issuerAccessCertPrivateKeyPem) pidIssuer.issuerPrivateKeyPem = issuerAccessCertPrivateKeyPem;
+    if (issuerX5cHeaderArray) pidIssuer.issuerX5cHeaderArray = issuerX5cHeaderArray;
+  }
   console.log("🔎 [ISS] x5c:", issuerX5cHeaderArray);
 
   if (issuerRegistrationJwtString) {
@@ -1458,6 +1462,10 @@ app.post('/api/presentation/callback', async (req, res) => {
     console.log(`[RP] starting session validation for session ID: ${state}...`);
     const verificationResult = await verifier.verifyPresentation(parsedVpToken, wia_token);
 
+    if (verificationResult.issuerAki) {
+      console.log("[RP] 🔑 issuer AKI:", verificationResult.issuerAki);
+    }
+
     if (verificationResult.success) {
       console.log(`[RP] ✅ verification successful; ${verificationResult.format} format processed for session ${state}.`);
 
@@ -1469,6 +1477,8 @@ app.post('/api/presentation/callback', async (req, res) => {
       tx.format = verificationResult.format; // format (SD-JWT VC or ISO mdoc)
       tx.integrityLog = verificationResult.integrityLog || [];
       tx.rawSdList = verificationResult.rawSdList || [];
+      tx.issuerAki = verificationResult.issuerAki || null;
+      tx.issuerCertChain = verificationResult.issuerCertChain || [];
       transactionStore.set(state, tx);
 
       // check if presentatuion is linked to EAA issuance session
@@ -2434,6 +2444,7 @@ app.post('/api/issuance/credential', (req, res) => {
     console.log("🔎 claims:", finalClaims);
 
     const signingKey = (typeof issuerAccessCertPrivateKeyPem !== "undefined" && issuerAccessCertPrivateKeyPem) ? issuerAccessCertPrivateKeyPem : demoIssuerKeys.privateKey;
+    const x5cToUse = (typeof issuerX5cHeaderArray !== 'undefined' && issuerX5cHeaderArray.length > 0) ? issuerX5cHeaderArray : ((typeof x5cHeaderArray !== 'undefined' && x5cHeaderArray.length > 0) ? x5cHeaderArray : null);
 
     const issuedCredential = pidIssuer.issuePID({
       claims: finalClaims,
@@ -2441,7 +2452,7 @@ app.post('/api/issuance/credential', (req, res) => {
       validityDays: tokenData.validityDays || 90,
       format: format,
       issuerPrivateKeyPem: signingKey,
-      x5c: (typeof issuerX5cHeaderArray !== "undefined" && issuerX5cHeaderArray.length > 0) ? issuerX5cHeaderArray : x5cHeaderArray
+      x5c: x5cToUse
     });
 
     const nonceResponse = pidIssuer.generateNonceResponse();
