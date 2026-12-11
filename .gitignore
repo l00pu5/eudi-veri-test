@@ -9,3 +9,4 @@ rp-private-key.pem
 certs.zip
 certs/
 debug.txt
+.env.example
