@@ -46,6 +46,11 @@ Build and run the Docker image via the following command:
 docker compose up -d --build
 ```
 
+Or alternatively via Podman:
+```bash
+podman compuse up -d --build
+```
+
 **ATTENTION**: it's still required to provide an HTTPS tunnel to the localhost container to allow the app to follow URIs, e.g. via ngrok:
 
 If a user-defined URL shall be provided:
