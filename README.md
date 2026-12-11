@@ -62,6 +62,16 @@ ngrok http 3000
 WIP
 
 ## APPENDIX A - RP Scenarios
-WIP
+| ID | Description | Credentials | Attributes | Remarks |
+| --- | --- | --- | --- | --- |
+| pid_age_18 | Requests name and age from the DE PID (SD-JWT) | PID (SD) | given_name, family_name, age_equal_or_over.18 | N/A |
+| pid_mdoc_name_age | Requests name and age from the DE PID (mdoc) | PID (mdoc) | given_name, family_name, age_over_18 | N/A |
+| pid_sdjwt_empty_claims | Requests an empty claims set from the DE PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
 
 ## APPENDIX B - Issuance Scenarios
+WIP
+
+## APPENDIX C - Open Todos
+- review scenarios & add relevant test cases
+  - pid_age_18 -> add scenario that includes both SD-JWT & mdoc PID as options
+  - pid_age_18 -> add scenario that includes both SD-JWT & mdoc PID as non-options
