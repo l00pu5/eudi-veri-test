@@ -563,10 +563,12 @@ function loadCertificatesForIssuanceScenario(certsConfig = {}) {
   console.log("🔎 [ISS] WRPAC SHA256 hash:", sha256Hash);
 
   issuerX5cHeaderArray = [issuerAccessCertDerBuffer.toString('base64')];
-  if (typeof pidIssuer !== 'undefined' && pidIssuer) {
+  /*
+  if (pidIssuer && typeof pidIssuer !== 'undefined') {
     if (issuerAccessCertPrivateKeyPem) pidIssuer.issuerPrivateKeyPem = issuerAccessCertPrivateKeyPem;
     if (issuerX5cHeaderArray) pidIssuer.issuerX5cHeaderArray = issuerX5cHeaderArray;
   }
+  */
   console.log("🔎 [ISS] x5c:", issuerX5cHeaderArray);
 
   if (issuerRegistrationJwtString) {
