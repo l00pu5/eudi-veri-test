@@ -23,7 +23,7 @@
 
             <!-- TAB: PRESENTATION -->
             <div id="tab-content-presentation" class="tab-content active">
-                <h2>Credential Presentation</h2>
+                <h2>Authorization</h2>
                 <div class="form-group">
                     <label>Active Presentation Scenario</label>
                     <div class="active-scenario-box" id="active-scenario-box">
@@ -43,7 +43,7 @@
 
             <!-- TAB: ISSUANCE -->
             <div id="tab-content-issuance" class="tab-content">
-                <h2>EAA Issuance</h2>
+                <h2>Issue EAA</h2>
                 <div class="form-group">
                     <label for="iss-scenario-select">Issuance Scenario</label>
                     <select id="iss-scenario-select" onchange="onIssuanceScenarioChange()">
@@ -161,10 +161,10 @@
             </div>
         </section>
 
-        <!-- result panel -->
+        <!-- dynamic results panel -->
         <section class="panel">
             <div id="placeholder">
-                <h2>Ergebnis</h2>
+                <h2>Result</h2>
                 <p class="desc">Presentation not completed</p>
             </div>
 
@@ -190,7 +190,7 @@
                 </table>
 
                 <details>
-                    <summary>Verification &amp; Raw Data</summary>
+                    <summary>Validation &amp; Raw Data</summary>
                     <div id="sd-jwt-audit" class="hidden" style="margin-top: 10px;">
                         <strong style="font-size: 13px;">Disclosures (SD-JWT)</strong>
                         <table>
@@ -221,7 +221,7 @@
     </footer>
 </div>
 
-<!-- scneario selector -->
+<!-- scenario selector grid -->
 <div id="scenario-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scenario-modal-title" onclick="if (event.target === this) closeScenarioModal()">
     <div class="modal-dialog">
         <div class="modal-header">
@@ -549,7 +549,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ scenarioId })
-        }).catch(err => console.error('Error during scenario switching:', err));
+        }).catch(err => console.error('Error while switching scenario:', err));
     }
 
     document.addEventListener('keydown', (e) => {
@@ -619,7 +619,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ scenarioId })
-        }).catch(err => console.error('Issuance scenario switching failed:', err));
+        }).catch(err => console.error('Error while switching issuance scenario:', err));
     }
 
     function switchTab(tabId) {
@@ -875,7 +875,7 @@
         if (!activeSessionId) return;
         const btn = document.getElementById('copy-btn');
         const markCopied = () => {
-            btn.textContent = 'Copied';
+            btn.textContent = 'Kopiert';
             setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
