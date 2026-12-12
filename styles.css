@@ -52,6 +52,12 @@
             color: #8a5300;
         }
 
+        .badge-active {
+            background: #004494;
+            border-color: #004494;
+            color: #fff;
+        }
+
         .grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -167,6 +173,212 @@
             width: auto;
             padding: 4px 10px;
             font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 7px 12px;
+            border: 1px solid #004494;
+            background: #fff;
+            color: #004494;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background: #f0f6ff;
+        }
+
+        /* Active Scenario Summary Box */
+        .active-scenario-box {
+            border: 1px solid #d4d4d4;
+            background: #fafafa;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .active-scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .active-scenario-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #111;
+        }
+
+        .active-scenario-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .scenario-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        /* Modal Dialog */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-dialog {
+            background: #fff;
+            border: 1px solid #bbb;
+            width: 100%;
+            max-width: 920px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .modal-close {
+            background: #fff;
+            border: 1px solid #bbb;
+            color: #222;
+            padding: 4px 10px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .modal-toolbar {
+            padding: 12px 18px;
+            border-bottom: 1px solid #e5e5e5;
+            background: #fafafa;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .modal-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-btn {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            background: #fff;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #004494;
+            color: #fff;
+            border-color: #004494;
+        }
+
+        .modal-body {
+            padding: 16px 18px;
+            overflow-y: auto;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .scenario-card {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            background: #fff;
+            border: 1px solid #d4d4d4;
+            padding: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            color: inherit;
+            width: 100%;
+        }
+
+        .scenario-card:hover {
+            border-color: #004494;
+            background: #f8fbff;
+        }
+
+        .scenario-card.active {
+            border: 2px solid #004494;
+            background: #eef4fc;
+            padding: 11px;
+        }
+
+        .scenario-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .scenario-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .scenario-card-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+            word-break: break-all;
+        }
+
+        .scenario-card-desc {
+            font-size: 12px;
+            color: #444;
+            margin: 8px 0 0 0;
+        }
+
+        .scenario-card-claims {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #eee;
+            font-size: 11px;
+            color: #555;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            word-break: break-word;
         }
 
         .qr-box {

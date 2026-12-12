@@ -2,7 +2,7 @@
   "defaultScenario": "pid_age_18",
   "scenarios": {
     "pid_age_18": {
-      "name": "DE PID - age verification",
+      "name": "PID (SD-JWT) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -33,7 +33,7 @@
       }
     },
     "pid_mdoc_name_age": {
-      "name": "DE PID - age verification (mdoc)",
+      "name": "PID (mdoc) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an (mdoc)",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -63,7 +63,7 @@
         ]
       }
     },
-    "pid_sdjwt_no_claims": {
+    "pid_sdjwt_empty_claims": {
       "name": "DE PID - empty claims",
       "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
       "certs": {
@@ -82,7 +82,7 @@
         ] 
       }
     },
-    "pid_mdoc_no_claims": {
+    "pid_mdoc_empty_claims": {
       "name": "DE PID (mdoc) - empty claims",
       "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
       "certs": {
@@ -97,6 +97,42 @@
             "format": "mso_mdoc",
             "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [ ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_no_claims": {
+      "name": "DE PID - empty claims",
+      "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }
+          }
+        ] 
+      }
+    },
+    "pid_mdoc_no_claims": {
+      "name": "DE PID (mdoc) - empty claims",
+      "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" }
           }
         ]
       }
