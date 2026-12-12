@@ -58,6 +58,12 @@
             color: #fff;
         }
 
+        .badge-error {
+            background: #fce8e6;
+            border-color: #f2b8b5;
+            color: #b3261e;
+        }
+
         .grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -201,6 +207,16 @@
             margin-bottom: 10px;
         }
 
+        .active-scenario-box.outcome-success {
+            background: #f2fbf4;
+            border-color: #a8dab5;
+        }
+
+        .active-scenario-box.outcome-error {
+            background: #fdf3f2;
+            border-color: #f2b8b5;
+        }
+
         .active-scenario-header {
             display: flex;
             justify-content: space-between;
@@ -340,6 +356,38 @@
         .scenario-card.active {
             border: 2px solid #004494;
             background: #eef4fc;
+            padding: 11px;
+        }
+
+        .scenario-card.outcome-success {
+            background: #f2fbf4;
+            border-color: #a8dab5;
+        }
+
+        .scenario-card.outcome-success:hover {
+            background: #e6f7ea;
+            border-color: #1e8e3e;
+        }
+
+        .scenario-card.outcome-success.active {
+            border: 2px solid #137333;
+            background: #e6f4ea;
+            padding: 11px;
+        }
+
+        .scenario-card.outcome-error {
+            background: #fdf3f2;
+            border-color: #f2b8b5;
+        }
+
+        .scenario-card.outcome-error:hover {
+            background: #fce8e6;
+            border-color: #c5221f;
+        }
+
+        .scenario-card.outcome-error.active {
+            border: 2px solid #b3261e;
+            background: #fce8e6;
             padding: 11px;
         }
 

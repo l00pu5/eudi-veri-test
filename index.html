@@ -10,26 +10,26 @@
 <div class="container">
     <header>
         <h1>EUDI Wallet VeriFire 🔥</h1>
-        <span class="badge">eIDAS 2.0 / OpenID4VP &amp; OpenID4VCI</span>
+        <span class="badge">OpenID4VP &amp; OpenID4VCI</span>
     </header>
 
     <div class="grid">
-        <!-- left panel: control & QR code display -->
+        <!-- panel: controls & QR code display -->
         <section class="panel">
             <div class="tabs">
                 <button class="tab-btn active" id="tab-btn-presentation" onclick="switchTab('presentation')">Presentation</button>
-                <button class="tab-btn" id="tab-btn-issuance" onclick="switchTab('issuance')">Issuance</button>
+                <button class="tab-btn" id="tab-btn-issuance" onclick="switchTab('issuance')">EAA Issuance</button>
             </div>
 
             <!-- TAB: PRESENTATION -->
             <div id="tab-content-presentation" class="tab-content active">
                 <h2>Authorization</h2>
                 <div class="form-group">
-                    <label>Active Scenario</label>
+                    <label>Active Presentation Scenario</label>
                     <div class="active-scenario-box" id="active-scenario-box">
                         <div class="active-scenario-header">
                             <div>
-                                <div class="active-scenario-title" id="active-scenario-name">Loading scenarios...</div>
+                                <div class="active-scenario-title" id="active-scenario-name">Loading Scenarios...</div>
                                 <div class="active-scenario-id" id="active-scenario-id">-</div>
                             </div>
                         </div>
@@ -105,7 +105,7 @@
                     </div>
                 </div>
 
-                <!-- Employee -->
+                <!-- Employee ID -->
                 <div id="iss-employee-only-fields">
                     <div class="form-row">
                         <div class="form-group">
@@ -142,7 +142,7 @@
                 </div>
             </div>
 
-            <!-- QR & Session Area -->
+            <!-- QR Code & Session -->
             <div id="qr-container" class="qr-box hidden">
                 <img id="qr-image" src="" alt="EUDI QR Code">
                 <div class="mono-small" id="qr-text"></div>
@@ -234,15 +234,17 @@
         <div class="modal-toolbar">
             <input type="text" id="scenario-search-input" placeholder="Suchen nach Name, ID, Format oder Claim..." oninput="renderScenarioGrid()">
             <div class="filter-group" id="scenario-filter-group">
-                <button type="button" class="filter-btn active" data-filter="all" onclick="setScenarioFilter('all')">Alle</button>
+                <button type="button" class="filter-btn active" data-filter="all" onclick="setScenarioFilter('all')">All</button>
                 <button type="button" class="filter-btn" data-filter="dc+sd-jwt" onclick="setScenarioFilter('dc+sd-jwt')">SD-JWT</button>
                 <button type="button" class="filter-btn" data-filter="mso_mdoc" onclick="setScenarioFilter('mso_mdoc')">ISO mdoc</button>
                 <button type="button" class="filter-btn" data-filter="multi" onclick="setScenarioFilter('multi')">Multi-Credential</button>
+                <button type="button" class="filter-btn" data-filter="success" onclick="setScenarioFilter('success')">Success Test</button>
+                <button type="button" class="filter-btn" data-filter="error" onclick="setScenarioFilter('error')">Error Test</button>
             </div>
         </div>
         <div class="modal-body">
             <div id="scenario-card-grid" class="scenario-grid"></div>
-            <p id="scenario-empty-state" class="desc hidden" style="text-align: center; padding: 24px 0;">Keine passenden Szenarien gefunden.</p>
+            <p id="scenario-empty-state" class="desc hidden" style="text-align: center; padding: 24px 0;">No suitable scenarios found</p>
         </div>
     </div>
 </div>
@@ -284,7 +286,16 @@
             logicBadge = isOr ? `${creds.length} Credentials (OR)` : `${creds.length} Credentials (AND)`;
         }
 
-        return { formats, claimNames, logicBadge, credCount: creds.length };
+        let expectedOutcome = null;
+        if (typeof sc?.expectedOutcome === 'string') {
+            const val = sc.expectedOutcome.trim().toLowerCase();
+            if (val === 'error' || val === 'fail' || val === 'failure') expectedOutcome = 'error';
+            else if (val === 'success' || val === 'ok' || val === 'pass') expectedOutcome = 'success';
+        } else if (typeof sc?.expectError === 'boolean') {
+            expectedOutcome = sc.expectError ? 'error' : 'success';
+        }
+
+        return { formats, claimNames, logicBadge, credCount: creds.length, expectedOutcome };
     }
 
     function flattenClaims(obj, prefix = '') {
@@ -378,10 +389,13 @@
 
     function updateActiveScenarioUI() {
         const sc = availableScenarios[selectedScenarioId];
+        const boxEl = document.getElementById('active-scenario-box');
         const nameEl = document.getElementById('active-scenario-name');
         const idEl = document.getElementById('active-scenario-id');
         const badgesEl = document.getElementById('active-scenario-badges');
         const descEl = document.getElementById('rp-scenario-desc');
+
+        boxEl.classList.remove('outcome-success', 'outcome-error');
 
         if (!sc) {
             nameEl.textContent = 'No scenario selected';
@@ -396,7 +410,21 @@
         descEl.textContent = sc.description || '';
 
         const meta = getScenarioMeta(sc);
+        if (meta.expectedOutcome === 'success') boxEl.classList.add('outcome-success');
+        if (meta.expectedOutcome === 'error') boxEl.classList.add('outcome-error');
+
         badgesEl.innerHTML = '';
+        if (meta.expectedOutcome === 'success') {
+            const b = document.createElement('span');
+            b.className = 'badge badge-ok';
+            b.textContent = 'Expected: Success';
+            badgesEl.appendChild(b);
+        } else if (meta.expectedOutcome === 'error') {
+            const b = document.createElement('span');
+            b.className = 'badge badge-error';
+            b.textContent = 'Expected: Error';
+            badgesEl.appendChild(b);
+        }
         meta.formats.forEach(fmt => {
             const b = document.createElement('span');
             b.className = 'badge';
@@ -445,6 +473,8 @@
 
             if (scenarioFilter === 'multi' && meta.credCount <= 1) return false;
             if ((scenarioFilter === 'dc+sd-jwt' || scenarioFilter === 'mso_mdoc') && !meta.formats.includes(scenarioFilter)) return false;
+            if (scenarioFilter === 'success' && meta.expectedOutcome !== 'success') return false;
+            if (scenarioFilter === 'error' && meta.expectedOutcome !== 'error') return false;
 
             if (!query) return true;
             const haystack = [
@@ -472,7 +502,8 @@
 
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = 'scenario-card' + (isActive ? ' active' : '');
+            const outcomeClass = meta.expectedOutcome ? ` outcome-${meta.expectedOutcome}` : '';
+            card.className = 'scenario-card' + outcomeClass + (isActive ? ' active' : '');
             card.onclick = () => selectScenario(id);
 
             const maxClaims = 5;
@@ -482,10 +513,15 @@
                 ? visibleClaims.join(', ') + (extraCount > 0 ? ` (+${extraCount})` : '')
                 : 'No specific claims';
 
+            const outcomeBadge = meta.expectedOutcome === 'success'
+                ? '<span class="badge badge-ok">Expected: Success</span>'
+                : (meta.expectedOutcome === 'error' ? '<span class="badge badge-error">Expected: Error</span>' : '');
+
             const badgesHtml = [
+                outcomeBadge,
                 ...meta.formats.map(f => `<span class="badge">${escapeHtml(f)}</span>`),
                 meta.logicBadge ? `<span class="badge badge-ok">${escapeHtml(meta.logicBadge)}</span>` : ''
-            ].join('');
+            ].filter(Boolean).join('');
 
             card.innerHTML = `
                 <div class="scenario-card-top">
@@ -545,7 +581,7 @@
                     applyActiveIssuanceScenarioFields();
                 }
             })
-            .catch(err => console.warn('Unable to load issuance scenarios:', err));
+            .catch(err => console.warn('Issuance scenarios could not be loaded:', err));
     }
 
     function updateIssuanceScenarioDescription() {
@@ -614,7 +650,7 @@
         document.getElementById('session-title-label').textContent = 'Onboarding Session ID';
         document.getElementById('btn-initiate').disabled = true;
         document.getElementById('status-container').classList.remove('hidden');
-        document.getElementById('status-text').textContent = 'Awaiting wallet callback...';
+        document.getElementById('status-text').textContent = 'Awaiting Wallet Callback...';
         document.getElementById('qr-container').classList.add('hidden');
 
         const url = selectedScenarioId
@@ -679,11 +715,11 @@
         if (data.isEncrypted) {
             transportBadge.className = 'badge badge-ok';
             transportBadge.textContent = 'JWE encrypted (direct_post.jwt)';
-            transportDesc.textContent = 'Response has been tranmitted as encrypted JWE';
+            transportDesc.textContent = 'Response was transmitted via encrypted JWE';
         } else {
             transportBadge.className = 'badge badge-warn';
             transportBadge.textContent = 'Unencrypted (direct_post)';
-            transportDesc.textContent = 'Response was transmitted unencrypted (direct_post)';
+            transportDesc.textContent = 'Response was transmitted as unencrypted plain text';
         }
 
         renderDynamicClaims(data.claims || {});
@@ -718,7 +754,7 @@
 
             const hiddenCount = (data.rawSdList || []).filter(h => !revealedHashes.has(h)).length;
             document.getElementById('sd-hidden-summary').textContent =
-                hiddenCount > 0 ? `${hiddenCount} additional hashes not disclosed by wallet` : 'No undisclosed hashes';
+                hiddenCount > 0 ? `${hiddenCount} additional hashes undisclosed by wallet` : 'No undisclosed hashes';
         }
 
         document.getElementById('raw-json-output').textContent = JSON.stringify(data, null, 2);
@@ -790,7 +826,7 @@
                 document.getElementById('session-title-label').textContent = 'Issuance Session ID';
                 document.getElementById('session-id-display').textContent = data.sessionId;
                 document.getElementById('qr-container').classList.remove('hidden');
-                document.getElementById('status-text').textContent = 'Awaiting wallet coupling...';
+                document.getElementById('status-text').textContent = 'Awaitng wallet coupling...';
 
                 if (pollInterval) clearInterval(pollInterval);
                 pollInterval = setInterval(() => {

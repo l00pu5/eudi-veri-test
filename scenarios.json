@@ -4,6 +4,7 @@
     "pid_sdjwt_name_age18": {
       "name": "PID (SD-JWT) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -35,6 +36,7 @@
     "pid_mdoc_name_age18": {
       "name": "PID (mdoc) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an (mdoc)",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -66,6 +68,7 @@
     "pid_sdjwt_empty_claims": {
       "name": "PID (SD-JWT) - empty claims",
       "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
