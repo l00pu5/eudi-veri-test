@@ -1,7 +1,7 @@
 {
-  "defaultScenario": "pid_age_18",
+  "defaultScenario": "pid_sdjwt_name_age18",
   "scenarios": {
-    "pid_age_18": {
+    "pid_sdjwt_name_age18": {
       "name": "PID (SD-JWT) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an",
       "certs": {
@@ -32,7 +32,7 @@
         ]
       }
     },
-    "pid_mdoc_name_age": {
+    "pid_mdoc_name_age18": {
       "name": "PID (mdoc) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an (mdoc)",
       "certs": {
@@ -64,7 +64,7 @@
       }
     },
     "pid_sdjwt_empty_claims": {
-      "name": "DE PID - empty claims",
+      "name": "PID (SD-JWT) - empty claims",
       "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -83,7 +83,7 @@
       }
     },
     "pid_mdoc_empty_claims": {
-      "name": "DE PID (mdoc) - empty claims",
+      "name": "PID (mdoc) - empty claims",
       "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -102,7 +102,7 @@
       }
     },
     "pid_sdjwt_no_claims": {
-      "name": "DE PID - empty claims",
+      "name": "PID (SD-JWT) - empty claims",
       "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -120,7 +120,7 @@
       }
     },
     "pid_mdoc_no_claims": {
-      "name": "DE PID (mdoc) - empty claims",
+      "name": "PID (mdoc) - empty claims",
       "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -138,7 +138,7 @@
       }
     },
     "pid_sdjwt_full": {
-      "name": "DE PID - full PID",
+      "name": "PID (SD-JWT) - full PID",
       "description": "Fordert alle Angaben aus der deutschen PID an",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -180,7 +180,7 @@
       }
     },
     "pid_sdjwt_full_opt": {
-      "name": "DE PID - full PID (claim_sets)",
+      "name": "PID (SD-JWT) - full PID w/ claim_sets",
       "description": "Fordert alle Angaben aus der deutschen PID an (optionale Claims in claim_sets)",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",

@@ -69,14 +69,26 @@ WIP
 ## APPENDIX A - RP Scenarios
 | ID | Description | Credentials | Attributes | Remarks |
 | --- | --- | --- | --- | --- |
-| pid_age_18 | Requests name and age from the DE PID (SD-JWT) | PID (SD) | given_name, family_name, age_equal_or_over.18 | N/A |
-| pid_mdoc_name_age | Requests name and age from the DE PID (mdoc) | PID (mdoc) | given_name, family_name, age_over_18 | N/A |
-| pid_sdjwt_empty_claims | Requests an empty claims set from the DE PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
+| pid_sdjwt_name_age18 | Requests name and age from the PID (SD-JWT) | PID (SD) | given_name, family_name, age_equal_or_over.18 | N/A |
+| pid_mdoc_name_age18 | Requests name and age from the PID (mdoc) | PID (mdoc) | given_name, family_name, age_over_18 | N/A |
+| pid_sdjwt_empty_claims | Requests an empty claims set from the PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
+| pid_mdoc_empty_claims | Requests an empty claims set from the PID (mdoc) | PID (mdoc) | N/A | N/A |
+| pid_sdjwt_no_claims | Requests an undefined claims set from the PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
+| pid_mdoc_no_claims | Requests an undefined claims set from the PID (mdoc) | PID (mdoc) | N/A | N/A |
+| pid_sdjwt_full | Requests all claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_full_opt | Requests all claims from the PID (SD-JWT) in groups via claim_sets | PID (SD-JWT) | tbd | N/A
 
 ## APPENDIX B - Issuance Scenarios
 WIP
 
 ## APPENDIX C - Open Todos
 - review scenarios & add relevant test cases
-  - pid_age_18 -> add scenario that includes both SD-JWT & mdoc PID as options
-  - pid_age_18 -> add scenario that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_name_age18 -> add scenario that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_name_age18 -> add scenario that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_full -> create new reg cert & add age_equal_or_over.13 claim
+  - pid_sdjwt_full -> add scenario that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_full -> add scenario that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_full -> add variant of this scenario for mdoc PID
+  - pid_sdjwt_full_opt -> add variant for mdoc PID w/ claim_sets
+  - pid_sdjwt_full_opt -> add variant that includes both SD-JWT & mdoc PID as options w/ credential_sets
+  - pid_sdjwt_full_opt -> add variant that includes both SD-JWT & mdoc PID as non-options w/ credential_sets
