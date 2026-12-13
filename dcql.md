@@ -571,3 +571,37 @@ Note: additional age flags (age_over_21, age_over_65) may be added with the fina
   ]
 }
 ```
+
+## DE mDL (ISO 18013-5 mDOC)
+
+Document type: `org.iso.18013.5.1.mDL`
+
+### National namespace (org.iso.18013.5.1)
+- `family_name` - holder's family name (last name)
+- `given_name` - holder's first name(s)
+- `birth_date` - holder's date of birth
+- `birth_place` - holder's place of birth
+- `issue_date` - physical DL's issuance date
+- `expiry_date` - expiration date of the document
+- `issuing_country` - alpha-2 code of the DL's issuing country
+- `issuing_authority` - issuing authority
+- `document_number` - license number of the DL
+- `portrait` - portrait of holder (currently a generic silhouette)
+- `driving_privileges` - vehicle categories that the holder is entitled to drive
+- `un_distinguishing_sign` - UN distinguishing sing of the issuing country
+- `age_over_14`
+- `age_over_16` 
+- `age_over_18` 
+- `age_over_21` 
+
+### Domestic namespace (org.iso.18013.5.1.DE)
+- `digital_issuer` - issuing authority of the digital credential
+- `digital_issuedate` - dtae of the issuance of the digital credential
+- `portrait_present` - `true` if portrait depicts the holder
+- `driving_privileges` - (OPTIONAL) national driving privileges
+
+### Structure of `driving_privileges`
+- `vehicle_category_code` - vehicle category
+- `issue_date` - date from which the category is held
+- `expiry_date` - date on which the categorie's entitlement ends
+- `codes` - (array) conditions / restrictions that are applicable to the respective vehicle category
