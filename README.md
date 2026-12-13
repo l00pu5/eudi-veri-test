@@ -46,6 +46,11 @@ Build and run the Docker image via the following command:
 docker compose up -d --build
 ```
 
+Or alternatively via Podman:
+```bash
+podman compuse up -d --build
+```
+
 **ATTENTION**: it's still required to provide an HTTPS tunnel to the localhost container to allow the app to follow URIs, e.g. via ngrok:
 
 If a user-defined URL shall be provided:
@@ -62,6 +67,211 @@ ngrok http 3000
 WIP
 
 ## APPENDIX A - RP Scenarios
-WIP
+| ID | Description | Credentials | Attributes | Remarks |
+| --- | --- | --- | --- | --- |
+| pid_sdjwt_name_age18 | Requests name and age from the PID (SD-JWT) | PID (SD) | given_name, family_name, age_equal_or_over.18 | N/A |
+| pid_mdoc_name_age18 | Requests name and age from the PID (mdoc) | PID (mdoc) | given_name, family_name, age_over_18 | N/A |
+| pid_sdjwt_empty_claims | Requests an empty claims set from the PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
+| pid_mdoc_empty_claims | Requests an empty claims set from the PID (mdoc) | PID (mdoc) | N/A | N/A |
+| pid_sdjwt_no_claims | Requests an undefined claims set from the PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
+| pid_mdoc_no_claims | Requests an undefined claims set from the PID (mdoc) | PID (mdoc) | N/A | N/A |
+| pid_sdjwt_full | Requests all claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_full_opt | Requests all claims from the PID (SD-JWT) in groups via claim_sets | PID (SD-JWT) | tbd | N/A
+| pid_sdjwt_full2 | Requests all claims from the PID (SD-JWT) w/ invalid claim | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_given_name | Requests a single claim (given_name) from the PID (SD-JWT) | PID (SD-JWT) | given_name | N/A |
+| pid_sdjwt_family_name | Requests a single claim (family_name) from the PID (SD-JWT) | PID (SD-JWT) | family_name | N/A |
+| pid_sdjwt_title | Requests a single claim (title) from the PID (SD-JWT) | PID (SD-JWT) | title | N/A |
+| pid_sdjwt_pob_l | Requests a single claim (place_of_birth.locality) from the PID (SD-JWT) | PID (SD-JWT) | place_of_birth.locality | N/A |
+| pid_sdjwt_nationalities | Requests a single claim (nationalities) from the PID (SD-JWT) | PID (SD-JWT) | nationalities | N/A |
+| pid_sdjwt_a_country | Requests a single claim (address.country) from the PID (SD-JWT) | PID (SD-JWT) | address.country | N/A |
+| pid_sdjwt_a_region | Requests a single claim (address.region) from the PID (SD-JWT) | PID (SD-JWT) | address.region | N/A |
+| pid_sdjwt_a_locality | Requests a single claim (address.locality) from the PID (SD-JWT) | PID (SD-JWT) | address.locality | N/A |
+| pid_sdjwt_a_zip | Requests a single claim (address.postal_code) from the PID (SD-JWT) | PID (SD-JWT) | address.postal_code | N/A |
+| pid_sdjwt_a_street | Requests a single claim (address.street_address) from the PID (SD-JWT) | PID (SD-JWT) | address.street_address | N/A |
+| pid_sdjwt_sdt | Requests a single claim (source_document_type) from the PID (SD-JWT) | PID (SD-JWT) | source_document_type | N/A |
+| pid_sdjwt_birth_name | Requests a single claim (birth_name) from the PID (SD-JWT) | PID (SD-JWT) | birth_name | N/A |
+| pid_sdjwt_rbd | Requests a single claim (raw_eid_birth_date) from the PID (SD-JWT) | PID (SD-JWT) | raw_eid_birth_date | N/A |
+| pid_sdjwt_ia | Requests a single claim (issuing_authority) from the PID (SD-JWT) | PID (SD-JWT) | issuing_authority | N/A |
+| pid_sdjwt_ic | Requests a single claim (issuing_country) from the PID (SD-JWT) | PID (SD-JWT) | issuing_country | N/A |
+| pid_sdjwt_a12 | Requests a single claim (age_equal_or_over.12) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.12 | N/A |
+| pid_sdjwt_a14 | Requests a single claim (age_equal_or_over.14) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.14 | N/A |
+| pid_sdjwt_a16 | Requests a single claim (age_equal_or_over.16) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.16 | N/A |
+| pid_sdjwt_a18 | Requests a single claim (age_equal_or_over.18) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.18 | N/A |
+| pid_sdjwt_a21 | Requests a single claim (age_equal_or_over.21) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.21 | N/A |
+| pid_sdjwt_a65 | Requests a single claim (age_equal_or_over.65) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.65 | N/A |
+| pid_mdoc_name | Requests the full name from the PID (mdoc) | PID (mdoc) | family_name, given_name | N/A |
+| pid_mdoc_name2 | Requests the full name & birth name from the PID (mdoc) | family_name, given_name, birth_name | N/A |
+| pid_mdoc_check | Request multiple claims from the PID (mdoc) | PID (mdoc) | tbd | Outdated WRPAC + WRPRC combination; will trigger error once certs have expired |
+| pid_sdjwt_age_expired_cert | Requests name & age from the PID (SD-JWT) | PID (SD-JWT) | given_name, family_name, age_equal_or_over.18 | Expired certs, will trigger error |
+| pid_sdjwt_invalid_claim | Requests valid & invalid claims from the PID (SD-JWT) | PID (SD-JWT) | family_name, age_equal_or_over.18, bla_bla_bla | Claim name is invalid, but is defined on WRPRC |
+| pid_sdjwt_invalid_claim_no_cs | Requests valid & invalid claims from the PID (SD-JWT) | PID (SD-JWT) | family_name, age_equal_or_over.18, bla_bla_bla | Claim name is invalid, but is defined on WRPRC; credential_sets is not present |
+| pid_sdjwt_age_a8_a | Requests name + age from the PID (SD-JWT), contains a incorrect options value in credential_sets | PID (SD-JWT) | given_name, family_name, age_equal_or_over.18 | Oudated certs, will need to be renewed |
+| pid_sdjwt_age_18_b | Requests name + age from the PID (SD-JWT), untrusted cert chain | PID (SD-JWT) | given_name, family_name, age_equal_or_over.18 | Certs without CRL DPs -> untrusted x5c |
+| pid_sdjwt_age_18_oa | Requests name + from the PID (SD-JWT) - overasking | PID (SD-JWT) | family_name, given_name, age_equal_or_over.18 | Overasking; ooutdated certs -> will need to be renewed |
+| pid_sdjwt_given_name_only_b | Requests name PID (SD-JWT), untrusted cert chain | PID (SD-JWT) | given_name | Certs without CRL DPs -> untrusted x5c |
+| pid_sdjwt_nbf | Requests nbf from the PID (SD-JWT) | PID (SD-JWT) | nbf | Should not work; certs needs to be renewed |
+| pid_sdjwt_claim_sets_aki | Requests multiple claims from the PID (SD-JWT) with claim_sets + aki | PID (SD-JWT) | tbd | Tests claim_sets + aki |
+| pid_sdjwt_aki | Requests multiple claims from the PID (SD-JWT) with aki | PID (SD-JWT) | tbd | Tests aki |
+| pid_sdjwt_claim_sets | Requests multiple claims from the PID (SD-JWT) with claim_sets | PID (SD-JWT) | tbd | Tests claim_sets; renewed certs are needed |
+| pid_sdjwt_multiple | Requests muötiple claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
+| pid_mdoc_age_18_u | Requests name + age from the PID (mdoc), untrusted x5c chain | PID (mdoc) | family_name, given_name, age_over_18 | Untrusted x5c chain |
+| pid_sdjwt_id_sig | Requests multiple claoms from the PID (SD-JWT); invalid signature | PID (SD-JWT) | tbd | Error case (invalid signature) |
+| mdl_mdoc_dp_nd | Requests non-domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
+| mdl_mdoc_dp_d | Requests domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
+| mdl_mdoc_dp | Requests domestic and non-domestic driving privileges from the mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
+| mdk_mdoc_incorrect_neta | Requests attributes from the mDL (mdoc), but with incorrect meta declaration | mDL (mdoc) | tbd | Contains an invalid meta declaration in the request object -> error |
+| custom_invalid_vct | Requests random attributes from a non-existing VCT | - | tbd | Error test case |
+| custom_invalid_vct2 | Requests random attributes from a non-existing VCT | - | tbd | Error test case |
+| empid_sdjwt_full | Requests all claims from the digital employee badge card | Employee Badge (SD-JWT) | tbd | N/A |
+| empid_sdjwt_single | Requests a single claim from the digital employee badge card | Employee Badge (SD-JWT) | given_name | N/A |
+| empid_sdjwt_name | Requests name from the digital employee badge card | Employee Badge (SD-JWT) | given_name, family_name | N/A |
+| mdl_mdoc_full_nd | Requests all non-domestic claims from the mDL (mdoc) | mDL (mdoc) | all | Oudated certs |
+| pid_sdjwt_malformed | Requests claims from the PID (SD-JWT), missing nonce field in request object | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_malformed2 | Requests claims from the PID (SD-JWT), declares scope and dcql_query | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_malformed3 | Requests claims from the PID (SD-JWT), declared an invalid 'typ' header field value | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_malformed4 | Requests claims from the PID (SD-JWT), declared in invalid 'response_mode' | PID (SD-JWT) | given_name | Error test case |
+| multi_name | Requests name from multiple credentials | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
+| multi_name2 | Requests name from multiple credentials | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
+| multi_name3 | Requests name from multiple credentials (all credentials are mandatory) | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, fanily_name | N/A |
+| multi_name4 | Requests name from multiple credentials (all credentials are mandatory) | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
+| multi_name5 | Requests name from mulitple credentials (PID types are options, all other credentials are mandatory) | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
+| pid_scope | Scope test | N/A | N/A | N/A |
 
 ## APPENDIX B - Issuance Scenarios
+WIP
+
+## APPENDIX C - Open Todos
+- review scenarios & add relevant test cases
+  - pid_sdjwt_name_age18 -> add scenario that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_name_age18 -> add scenario that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_full -> create new reg cert & add age_equal_or_over.13 claim
+  - pid_sdjwt_full -> add scenario that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_full -> add scenario that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_full -> add variant of this scenario for mdoc PID
+  - pid_sdjwt_full_opt -> add variant for mdoc PID w/ claim_sets
+  - pid_sdjwt_full_opt -> add variant that includes both SD-JWT & mdoc PID as options w/ claim_sets
+  - pid_sdjwt_full_opt -> add variant that includes both SD-JWT & mdoc PID as non-options w/ claim_sets
+  - pid_sdjwt_full2 -> add variant for mdoc PID with invalid claim in query
+  - pid_sdjwt_full2 -> add variant for SD-JWT PID with claim_set to group out invalid claim in query
+  - pid_sdjwt_full2 -> add variant for mdoc PID with claim_set to group out invalid claim in query
+  - pid_sdjwt_full2 -> add variant that includes both SD-JWT & mdoc PID as options + invalid claim in query
+  - pid_sdjwt_full2 -> add variant that included both SD-JWT & mdoc PID as options + invalid claim grouped out via claim_sets
+  - pid_sdjwt_full2 -> add variant that included both SD-JWT & mdoc PID as non-options + invalid claim grouped out via claim_sets
+  - pid_sdjwt_full2 -> add variant that includes both SD-JWT & mdoc PID as non-options + invalid claim in query
+  - pid_sdjwt_given_name -> add variant for mdoc PID
+  - pid_sdjwt_given_name -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_givem_name -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_family_name -> add variant for mdoc PID
+  - pid_sdjwt_family_name -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_family_name -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_title -> add variant for mdoc PID
+  - pid_sdjwt_title -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_title -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_birthdate -> add variant for mdoc PID
+  - pid_sdjwt_birthdate -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_birthdate -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_pob_l -> add variant for mdoc PID
+  - pid_sdjwt_pob_l -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_pob_l -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_nationalities -> add variant for mdoc PID
+  - pid_sdjwt_nationalities -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_nationalities -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a_country -> add variant for mdoc PID
+  - pid_sdjwt_a_country -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a_country -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a_region -> add variant for mdoc PID
+  - pid_sdjwt_a_region -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a_region -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a_locality -> add variant for mdoc PID
+  - pid_sdjwt_a_locality -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a_locality -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a_zip -> add variant for mdoc PID
+  - pid_sdjwt_a_zip -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a_zip -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a_street -> add variant for mdoc PID
+  - pid_sdjwt_a_street -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a_street -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_sdt -> add variant for mdoc PID
+  - pid_sdjwt_sdt -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_sdt -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_birth_name -> add variant for mdoc PID
+  - pid_sdjwt_birth_name -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_birth_name -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_rbd -> add variant for mdoc PID
+  - pid_sdjwt_rbd -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_rbd -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_ia -> add variant for mdoc PID
+  - pid_sdjwt_ia -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_ia -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_ic -> add variant for mdoc PID
+  - pid_sdjwt_ic -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_ic -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a12 -> add variant for mdoc PID
+  - pid_sdjwt_a12 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a13 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a13 -> add variant for SD-JWT
+  - pid_sdjwt_a13 -> add variant for mdoc PID
+  - pid_sdjwt_a13 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a13 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a14 -> add variant for mdoc PID
+  - pid_sdjwt_a14 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a14 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a16 -> add variant for mdoc PID
+  - pid_sdjwt_a16 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a16 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a18 -> add variant for mdoc PID
+  - pid_sdjwt_a18 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a18 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a21 -> add variant for mdoc PID
+  - pid_sdjwt_a21 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a21 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_a65 -> add variant for mdoc PID
+  - pid_sdjwt_a65 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_sdjwt_a65 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_mdoc_name -> add variant that includes the claims in claim_sets
+  - pid_mdoc_name -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_mdoc_name -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_mdoc_name2 -> add variant that includes both SD-JWT & mdoc PID as options
+  - pid_mdoc_name2 -> add variant that includes both SD-JWT & mdoc PID as non-options
+  - pid_mdoc_name2 -> add variant that includes the claims in claim_sets
+  - pid_mdoc_check -> add variant with current set of certificates
+  - pid_mdoc_check -> add variant that declares the claims in claim_set
+  - pid_sdjwt_invalid_claim -> add variant with current set of certificates
+  - pid_sdjwt_invalid_claim -> add variant with claim_sets, grouping out the invalid claim name
+  - pid_sdjwt_invalid_claim_no_cs -> add variant with current set of certificates
+  - pid_sdjwt_invalid_claim_no_cs -> add variant with claim_sets, grouping out the invalid claim name
+  - pid_sdjwt_age_18_a -> add variant with current set of certificates
+  - pid_sdjwt_age_18_oa -> add variant with current set of certificates
+  - pid_sdjwt_nbf -> add variant with current set of certificates
+  - pid_sdjwt_claim_sets_aki -> add variant with current set of certificates
+  - pid_sdjwt_claim_sets_aki -> add variant with both SD-JWT & mdoc PID as options
+  - pid_sdjwt_claim_sets_aki -> add variant with both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_aki -> add variant with current set of certificates
+  - pid_sdjwt_aki -> add variant with both SD-JWT & mdoc PID as options
+  - pid_sdjwt_aki -> add variant with both SD-JWT & mdoc PID as non-options
+  - pid_sdjwt_claim_sets -> add variant with current set of certificates
+  - pid_sdjwt_claim_sets -> add variant with both SD-JWT & mdoc PID as options
+  - pid_sdjwt_claim_sets -> add variant with both SD-JWT & mdoc PID as non-options
+  - empid-sdjwt_full -> add variant with claim_sets
+  - mdl_mdoc_full_nd -> add variant with current set of certificates
+  - mdl_mdoc_full_nd -> add variant with claim_sets grouping
+  - mdl_mdoc_full_nd -> add variant with domestic claims only
+  - mdl_mdoc_full_nd -> add variatn with domestic claims only + claim_sets grouping
+  - mdl_mdoc_full_nd -> add variant with both domestic + non-domestic claims
+  - mdl_mdoc_full_nd -> add variant with both domestic + non-domestic claims + claim_sets grouping
+  - pid_sdjwt_malformed -> add variant with current set of certificates
+  - pid_sdjwt_malformed2 -> add variant with current set of certificates
+  - pid_sdjwt_malformed3 -> add variant with current set of certificates
+  - pid_sdjwt_malformed4 -> add variant with current set of certificates
+  - multi_name -> add variant with claim_sets
+  - multi_name2 -> add variant with claim_sets
+  - multi_name3 -> add variant with claim_sets
+  - multi_name4 -> add variant with claim_sets
+  - multi_name5 -> add variant with claim_sets
+- new scenario: PID / SD-JWT / all age claims, claim_sets with age_13 grouped out
+- new scenario: PID / mdoc / all age claims, claim_sets with age_13 grouped out
+- new scenario: PID / both / all age claims, claim_sets with age_13 grouped out, credential_sets OR
+- new scenario: PID / both / all age claims, claim_sets with age_13 grouped out, credential_sets AND
+- new scenario: PID / SD-JWT / overasking, with overasked claims grouped out via claim_sets
+- new scenario: PID / mdoc / overasking, with overasked claims grouped out via claim_sets
+- new scenario: PID / SD-JWT / querying non-existing claims, grouped out via claim_sets (but declared on WRPRC)

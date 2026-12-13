@@ -1,9 +1,10 @@
 {
-  "defaultScenario": "pid_age_18",
+  "defaultScenario": "pid_sdjwt_name_age18",
   "scenarios": {
-    "pid_age_18": {
-      "name": "DE PID - age verification",
+    "pid_sdjwt_name_age18": {
+      "name": "PID (SD-JWT) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -32,9 +33,10 @@
         ]
       }
     },
-    "pid_mdoc_name_age": {
-      "name": "DE PID - age verification (mdoc)",
+    "pid_mdoc_name_age18": {
+      "name": "PID (mdoc) - age verification",
       "description": "Fordert Name + Altersverifikation aus der deutschen PID an (mdoc)",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -63,9 +65,10 @@
         ]
       }
     },
-    "pid_sdjwt_no_claims": {
-      "name": "DE PID - empty claims",
+    "pid_sdjwt_empty_claims": {
+      "name": "PID (SD-JWT) - empty claims",
       "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -82,9 +85,10 @@
         ] 
       }
     },
-    "pid_mdoc_no_claims": {
-      "name": "DE PID (mdoc) - empty claims",
+    "pid_mdoc_empty_claims": {
+      "name": "PID (mdoc) - empty claims",
       "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -101,9 +105,48 @@
         ]
       }
     },
+    "pid_sdjwt_no_claims": {
+      "name": "PID (SD-JWT) - empty claims",
+      "description": "Fordert eine leere Claims-Liste aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_age_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }
+          }
+        ] 
+      }
+    },
+    "pid_mdoc_no_claims": {
+      "name": "PID (mdoc) - empty claims",
+      "description": "Fordert eine leere Credential-Liste aus der PID im ISO mdoc-Format an.",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_name_age.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" }
+          }
+        ]
+      }
+    },
     "pid_sdjwt_full": {
-      "name": "DE PID - full PID",
+      "name": "PID (SD-JWT) - full PID",
       "description": "Fordert alle Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -144,8 +187,9 @@
       }
     },
     "pid_sdjwt_full_opt": {
-      "name": "DE PID - full PID (claim_sets)",
+      "name": "PID (SD-JWT) - full PID w/ claim_sets",
       "description": "Fordert alle Angaben aus der deutschen PID an (optionale Claims in claim_sets)",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -196,8 +240,9 @@
       }
     },
     "pid_sdjwt_full2": {
-      "name": "DE PID - full PID (with invalid claim)",
+      "name": "PID (SD-JWT) - full PID (with invalid claim)",
       "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -247,8 +292,9 @@
       }
     },
     "pid_sdjwt_given_name": {
-      "name": "DE PID - single PID attribute (given_name)",
+      "name": "PID (SD-JWT) - single PID attribute (given_name)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -276,8 +322,9 @@
       }
     },
     "pid_sdjwt_family_name": {
-      "name": "DE PID - single PID attribute (family_name)",
+      "name": "PID (SD-JWT) - single PID attribute (family_name)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -305,8 +352,9 @@
       }
     },
     "pid_sdjwt_title": {
-      "name": "DE PID - single PID attribute (title)",
+      "name": "PID (SD-JWT) - single PID attribute (title)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -334,8 +382,9 @@
       }
     },
     "pid_sdjwt_birthdate": {
-      "name": "DE PID - single PID attribute (birthdate)",
+      "name": "PID (SD-JWT) - single PID attribute (birthdate)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -363,8 +412,9 @@
       }
     },
     "pid_sdjwt_pob_l": {
-      "name": "DE PID - single PID attribute (place_of_birth.locality)",
+      "name": "PID (SD-JWT) - single PID attribute (place_of_birth.locality)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -392,8 +442,9 @@
       }
     },
     "pid_sdjwt_nationalities": {
-      "name": "DE PID - single PID attribute (nationalities)",
+      "name": "PID (SD-JWT) - single PID attribute (nationalities)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -421,8 +472,9 @@
       }
     },
     "pid_sdjwt_a_country": {
-      "name": "DE PID - single PID attribute (address.country)",
+      "name": "PID (SD-JWT) - single PID attribute (address.country)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -450,8 +502,9 @@
       }
     },
     "pid_sdjwt_a_region": {
-      "name": "DE PID - single PID attribute (address.region)",
+      "name": "PID (SD-JWT) - single PID attribute (address.region)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -479,8 +532,9 @@
       }
     },
     "pid_sdjwt_a_locality": {
-      "name": "DE PID - single PID attribute (address.locality)",
+      "name": "PID (SD-JWT) - single PID attribute (address.locality)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -508,8 +562,9 @@
       }
     },
     "pid_sdjwt_a_zip": {
-      "name": "DE PID - single PID attribute (address.postal_code)",
+      "name": "PID (SD-JWT) - single PID attribute (address.postal_code)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -537,8 +592,9 @@
       }
     },
     "pid_sdjwt_a_street": {
-      "name": "DE PID - single PID attribute (address.street_address)",
+      "name": "PID (SD-JWT) - single PID attribute (address.street_address)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -566,8 +622,9 @@
       }
     },
     "pid_sdjwt_sdt": {
-      "name": "DE PID - single PID attribute (source_document_type)",
+      "name": "PID (SD-JWT) - single PID attribute (source_document_type)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -595,8 +652,9 @@
       }
     },
     "pid_sdjwt_birth_name": {
-      "name": "DE PID - single PID attribute (birth_name)",
+      "name": "PID (SD-JWT) - single PID attribute (birth_name)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -624,8 +682,9 @@
       }
     },
     "pid_sdjwt_rbd": {
-      "name": "DE PID - single PID attribute (raw_eid_birth_date)",
+      "name": "PID (SD-JWT) - single PID attribute (raw_eid_birth_date)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -653,8 +712,9 @@
       }
     },
     "pid_sdjwt_ia": {
-      "name": "DE PID - single PID attribute (issuing_authority)",
+      "name": "PID (SD-JWT) - single PID attribute (issuing_authority)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -682,8 +742,9 @@
       }
     },
     "pid_sdjwt_ic": {
-      "name": "DE PID - single PID attribute (issuing_country)",
+      "name": "PID (SD-JWT) - single PID attribute (issuing_country)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -711,8 +772,9 @@
       }
     },
     "pid_sdjwt_a12": {
-      "name": "DE PID - single PID attribute (age_equal_or_over_12)",
+      "name": "PID (SD-JWT) - single PID attribute (age_equal_or_over_12)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -740,8 +802,9 @@
       }
     },
     "pid_sdjwt_a14": {
-      "name": "DE PID - single PID attribute (age_equal_or_over_14)",
+      "name": "PID (SD-JWT) - single PID attribute (age_equal_or_over_14)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -769,8 +832,9 @@
       }
     },
     "pid_sdjwt_a16": {
-      "name": "DE PID - single PID attribute (age_equal_or_over_16)",
+      "name": "PID (SD-JWT) - single PID attribute (age_equal_or_over_16)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -798,8 +862,9 @@
       }
     },
     "pid_sdjwt_a18": {
-      "name": "DE PID - single PID attribute (age_equal_or_over_18)",
+      "name": "PID (SD-JWT) - single PID attribute (age_equal_or_over_18)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -827,8 +892,9 @@
       }
     },
     "pid_sdjwt_a21": {
-      "name": "DE PID - single PID attribute (age_equal_or_over_21)",
+      "name": "PID (SD-JWT) - single PID attribute (age_equal_or_over_21)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -856,8 +922,9 @@
       }
     },
     "pid_sdjwt_a65": {
-      "name": "DE PID - single PID attribute (age_equal_or_over_65)",
+      "name": "PID (SD-JWT) - single PID attribute (age_equal_or_over_65)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -885,8 +952,9 @@
       }
     },
     "pid_mdoc_name": {
-      "name": "DE PID (mdoc) - name",
+      "name": "PID (mdoc) - full name",
       "description": "Fordert Vorname, Nachname aus der PID im ISO mdoc-Format an.",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -907,8 +975,9 @@
       }
     },
     "pid_mdoc_name2": {
-      "name": "DE PID (mdoc) - name + birth_name",
+      "name": "PID (mdoc) - name + birth_name",
       "description": "Fordert Vorname, Nachname und Geburtsname aus der PID im ISO mdoc-Format an.",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -930,8 +999,9 @@
       }
     },
     "pid_mdoc_check": {
-      "name": "DE PID (mdoc) - multiple claims",
+      "name": "PID (mdoc) - multiple claims (old certs)",
       "description": "Fordert mehrere Claims aus der PID im ISO mdoc-Format an.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -965,9 +1035,10 @@
         ]
       }
     },
-    "pid_age_expired_cert": {
-      "name": "DE PID - age verification - old sandbox certificate",
+    "pid_sdjwt_age_expired_cert": {
+      "name": "PID (SD-JWT) - age verification (old certificate)",
       "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.cer",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -996,9 +1067,10 @@
         ]
       }
     },
-    "pid_invalid_claim": {
+    "pid_sdjwt_invalid_claim": {
       "name": "DE PID - invalid claim",
       "description": "Fordert Angaben aus der deutschen PID an; Claim ist invalide, aber im WRPRC deklariert",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1027,9 +1099,10 @@
         ]
       }
     },
-    "pid_invalid_claim_no_cs": {
-      "name": "DE PID - invalid claim (no credential_sets)",
+    "pid_sdjwt_invalid_claim_no_cs": {
+      "name": "PID (SD-JWT) - invalid claim (no credential_sets)",
       "description": "Fordert Angaben aus der deutschen PID an; Claim ist invalide, aber im WRPRC deklariert",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1050,9 +1123,10 @@
         ]
       }
     },
-    "pid_age_18_a": {
-      "name": "DE PID - age verification - incorrect options value",
+    "pid_sdjwt_age_18_a": {
+      "name": "PID (SD-JWT) - age verification - incorrect options value",
       "description": "Fordert Angaben aus der deutschen PID an; options in credential_sets ist inkorrekt deklariert",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1081,9 +1155,10 @@
         ]
       }
     },
-    "pid_age_18_b": {
-      "name": "DE PID - age verification - Untrusted X5C Chain",
+    "pid_sdjwt_age_18_b": {
+      "name": "PID (SD-JWT) - age verification - untrusted x5c chain",
       "description": "Fordert Angaben aus der deutschen PID an; veraltete Zertifikate ohne CRL DPs",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.cer",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1112,9 +1187,10 @@
         ]
       }
     },
-    "pid_age_18_oa": {
-      "name": "DE PID - age verification - Overasking",
+    "pid_sdjwt_age_18_oa": {
+      "name": "PID (SD-JWT) - age verification - overasking",
       "description": "Fordert Angaben aus der deutschen PID an; Overasking",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1143,9 +1219,10 @@
         ]
       }
     },
-    "pid_given_name_only_b": {
-      "name": "DE PID - given_name - Untrusted X5C Chain",
+    "pid_sdjwt_given_name_only_b": {
+      "name": "PID (SD-JWT) - given_name - untrusted x5c chain",
       "description": "Fordert Vorname aus der deutschen PID an; veraltete Zertifikate ohne CRL DPs",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.cer",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1172,38 +1249,10 @@
         ]
       }
     },
-    "pid_given_name_only": {
-      "name": "DE PID - given_name",
-      "description": "Fordert Vorname aus der deutschen PID an; aktuelle Zertifikate",
-      "certs": {
-        "accessCertificate": "certs/access_certificate_02.cer",
-        "accessPrivateKey": "certs/access_certificate_key_02.pem",
-        "registrationCertificate": "certs/registration_certificate_02.jwt"
-      },
-      "dcqlQuery": {
-        "credentials": [
-          {
-            "id": "pid_credential",
-            "format": "dc+sd-jwt",
-            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
-            "claims": [
-              { "path": [ "given_name" ] }
-            ]
-          }
-        ],
-        "credential_sets": [
-          {
-            "purpose": "Identification",
-            "options": [
-              [ "pid_credential" ]
-            ]
-          }
-        ]
-      }
-    },
-    "pid_nbf": {
-      "name": "DE PID - nbf",
+    "pid_sdjwt_nbf": {
+      "name": "PID (SD-JWT) - nbf",
       "description": "Fordert nbf aus der deutschen PID an.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1230,9 +1279,10 @@
         ]
       }
     },
-    "full_pid_with_claim_sets": {
-      "name": "DE PID - Full PID with claim_sets + aki",
+    "pid_sdjwt_claim_sets_aki": {
+      "name": "PID (SD-JWT) - multiple PID claims with claim_sets + aki",
       "description": "Fordert Daten aus der deutschen PID an; testet credential_sets + aki",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1274,9 +1324,10 @@
         ] 
       }
     },
-    "full_pid_with_aki": {
-      "name": "DE PID - Full PID with aki",
+    "pid_sdjwt_aki": {
+      "name": "PID (SD-JWT) - multiple PID claims with aki",
       "description": "Fordert Daten aus der deutschen PID an; testet aki",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1314,39 +1365,10 @@
         ] 
       }
     },
-    "full_pid_no_aki_no_cs": {
-      "name": "DE PID - Full PID w/o aki w/o credential sets",
-      "description": "Fordert Daten aus der deutschen PID an; testet ohne aki sowie credential sets",
-      "certs": {
-        "accessCertificate": "certs/access_certificate_02.cer",
-        "accessPrivateKey": "certs/access_certificate_key_02.pem",
-        "registrationCertificate": "certs/registration_certificate_02.jwt"
-      },
-      "dcqlQuery": { 
-        "credentials": [ 
-          { 
-            "id": "de_pid_credential", 
-            "format": "dc+sd-jwt", 
-            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
-            "claims": [ 
-              { "id": "c_given_name", "path": ["given_name"] }, 
-              { "id": "c_family_name", "path": ["family_name"] }, 
-              { "id": "c_birthdate", "path": ["birthdate"] }, 
-              { "id": "c_birth_name", "path": ["birth_name"] }, 
-              { "id": "c_title", "path": ["title"] }, 
-              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
-              { "id": "c_street_address", "path": ["address", "street_address"] }, 
-              { "id": "c_locality", "path": ["address", "locality"] }, 
-              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
-              { "id": "c_country", "path": ["address", "country"] } 
-            ] 
-          } 
-        ] 
-      }
-    },
-    "pid_singe_claim_test": {
-      "name": "DE PID - single attribute (test)",
+    "pid_sdjwt_multiple": {
+      "name": "PID (SD-JWT) - ultiple PID claims",
       "description": "Fordert Daten aus der deutschen PID an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1359,15 +1381,24 @@
             "format": "dc+sd-jwt", 
             "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
             "claims": [ 
-              { "id": "c_title", "path": ["title"] }
+              { "id": "c_given_name", "path": ["given_name"] }, 
+              { "id": "c_family_name", "path": ["family_name"] }, 
+              { "id": "c_birthdate", "path": ["birthdate"] }, 
+              { "id": "c_birth_name", "path": ["birth_name"] }, 
+              { "id": "c_title", "path": ["title"] }, 
+              { "id": "c_place_of_birth", "path": ["place_of_birth", "locality"] }, 
+              { "id": "c_street_address", "path": ["address", "street_address"] }, 
+              { "id": "c_locality", "path": ["address", "locality"] }, 
+              { "id": "c_postal_code", "path": ["address", "postal_code"] }, 
+              { "id": "c_country", "path": ["address", "country"] } 
             ] 
           } 
         ] 
       }
     },
-    "full_pid_with_claim_sets_no_aki": {
-      "name": "DE PID - Full PID with claim_sets w/o aki",
-      "description": "Fordert Daten aus der deutschen PID an; testet credential_sets ohne aki",
+    "pid_sdjwt_claim_sets": {
+      "name": "PID (SD-JWT) - multiple PID claims with claim_sets",
+      "description": "Fordert Daten aus der deutschen PID an; testet claim_sets",
       "certs": {
         "accessCertificate": "certs/access_certificate_02.cer",
         "accessPrivateKey": "certs/access_certificate_key_02.pem",
@@ -1379,16 +1410,6 @@
             "id": "de_pid_credential", 
             "format": "dc+sd-jwt", 
             "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
-            "trusted_authorities": [
-              {
-                "type": "aki",
-                "values": [
-                  "DwxXXjAPjh_JTDmMvShj9mxzzd4",
-                  "meBmzkS6HU7Aiwkm88YrTJ-AjAQ",
-                  "gF_OyGFlHJhs9NWUXV_6gFhDvl8"
-                ]
-              }
-            ],
             "claims": [ 
               { "id": "c_given_name", "path": ["given_name"] }, 
               { "id": "c_family_name", "path": ["family_name"] }, 
@@ -1409,9 +1430,10 @@
         ] 
       }
     },
-    "pid_mdoc_age_18": {
-      "name": "DE PID (mdoc) - age verification (18) - Untrusted X5C Chain",
-      "description": "Fordert Vorname, Nachname und die Bestätigung 'age_over_18' aus der PID im ISO mdoc-Format an.",
+    "pid_mdoc_age_18_u": {
+      "name": "PID (mdoc) - age verification (18) - untrusted x5c chain",
+      "description": "Fordert Vorname, Nachname und die Bestätigung 'age_over_18' aus der PID im ISO mdoc-Format an",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_mdoc.cer",
         "accessPrivateKey": "certs/access_certificate_key_mdoc.pem",
@@ -1432,9 +1454,10 @@
         ]
       }
     },
-    "pid_full_identity": {
-      "name": "DE PID - Full PID - invalid signature",
+    "pid_sdjwt_id_sig": {
+      "name": "PID (SD-JWT) - some PID claims - invalid signature",
       "description": "Fordert Vorname, Nachname, Geburtsdatum und Wohnort aus der deutschen PID an.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1465,9 +1488,10 @@
         ]
       }
     },
-    "mdl_license_check": {
-      "name": "mdl (mdoc) - name + driving_privileges (non-domestic)",
+    "mdl_mdoc_dp_nd": {
+      "name": "mDL (mdoc) - name + driving_privileges (non-domestic)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -1495,8 +1519,8 @@
         ]
       }
     },
-    "mdl_license_check2": {
-      "name": "mdl (mdoc) - name + driving_privileges (domestic)",
+    "mdl_mdoc_dp_d": {
+      "name": "mDL (mdoc) - name + driving_privileges (domestic)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -1525,9 +1549,10 @@
         ]
       }
     },
-    "mdl_license_check3": {
+    "mdl_mdoc_dp": {
       "name": "mdl (mdoc) - name + driving_privileges (domestic & non-domestic)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -1556,9 +1581,10 @@
         ]
       }
     },
-    "mdl_license_check_incorrect": {
+    "mdl_mdoc_incorrect_meta": {
       "name": "mdl (mdoc) - name + driving_privileges (non-domestic) (wrong meta)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -1584,9 +1610,10 @@
         }
       }
     },
-    "custom_test_scenario": {
+    "custom_invalid_vct": {
       "name": "Custom Test / Sandbox Credential",
       "description": "Test-Szenario für generische Identity Credentials in der Sandbox.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1614,9 +1641,10 @@
         }
       }
     },
-    "invalid_vct": {
+    "custom_invalid_vct2": {
       "name": "Custom Test / Invalid VCT Name",
       "description": "Fordert Attribute aus einem nichtexistenten VCT Type an.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1642,9 +1670,10 @@
         }
       }
     },
-    "employee_id_scenario": {
-      "name": "Employee ID - Full",
+    "empid_sdjwt_full": {
+      "name": "Employee ID (SD-JWT) - all claims",
       "description": "Fordert Vorname, Nachname, Mitarbeiter-ID, Abteilung und Rolle aus dem Mitarbeiter-Ausweis an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -1675,8 +1704,8 @@
         ]
       }
     },
-    "employee_id_single": {
-      "name": "Employee ID - Single",
+    "empid_sdjwt_single": {
+      "name": "Employee ID (SD-JWT) - single claim",
       "description": "Fordert Vorname aus dem Mitarbeiter-Ausweis an",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -1704,9 +1733,10 @@
         ]
       }
     },
-    "employee_id_name": {
-      "name": "Employee ID - Name",
+    "empid_sdjwt_name": {
+      "name": "Employee ID (SD-JWT) - name",
       "description": "Fordert Vorname + Nachname aus dem Mitarbeiter-Ausweis an",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -1734,9 +1764,10 @@
         ]
       }
     },
-    "mdl_full_check": { 
-      "name": "Mobile Driving License (mDL) - Vollständige Abfrage", 
-      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.", 
+    "mdl_mdoc_full_nd": { 
+      "name": "mDL (mdoc) - all claims", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "error", 
       "certs": { 
         "accessCertificate": "certs/access_certificate.pem", 
         "accessPrivateKey": "certs/access_certificate_key.pem", 
@@ -1781,9 +1812,10 @@
         ] 
       } 
     },
-    "malformed_missing_nonce": {
-      "name": "Negative Test: Fehlendes Nonce-Feld",
+    "pid_sdjwt_malformed": {
+      "name": "PID (SD-JWT) - missing nonce field",
       "description": "Testet die Ablehnung durch die Wallet, wenn das Pflichtfeld 'nonce' im Request Object fehlt.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1803,9 +1835,10 @@
         ]
       }
     },
-    "malformed_scope_dcql_conflict": {
-      "name": "Negative Test: Konflikt scope & dcql_query",
-      "description": "Testet die Ablehnung (invalid_request), wenn sowohl 'dcql_query' als auch 'scope' im Request Object deklariert sind.",
+    "pid_sdjwt_malformed2": {
+      "name": "PID (SD-JWT) - conflicting scope & dcql_query",
+      "description": "Testet die Ablehnung (invalid_request), wenn sowohl 'dcql_query' als auch 'scope' im Request Object deklariert sind",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1825,9 +1858,10 @@
         ]
       }
     },
-    "malformed_invalid_header_typ": {
-      "name": "Negative Test: Ungültiger JOSE Header typ",
-      "description": "Testet die Wallet-Reaktion bei abweichendem/ungültigem 'typ'-Header im JWS (z. B. 'invalid-req-type').",
+    "pid_sdjwt_malformed3": {
+      "name": "PID (SD-JWT) - invalid header typ value",
+      "description": "Testet die Wallet-Reaktion bei abweichendem/ungültigem 'typ'-Header im JWS (z. B. 'invalid-req-type')",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1847,9 +1881,10 @@
         ]
       }
     },
-    "malformed_invalid_response_mode": {
-      "name": "Negative Test: Ungültiger response_mode",
+    "pid_sdjwt_malformed4": {
+      "name": "PID (SD-JWT) - invalid respone_mode",
       "description": "Testet die Ablehnung, wenn ein nicht-unterstützter response_mode (z. B. 'plain_post') gefordert wird.",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate.pem",
         "accessPrivateKey": "certs/access_certificate_key.pem",
@@ -1869,9 +1904,10 @@
         ]
       }
     },
-    "identity_or_employee_or_mdl": { 
+    "multi_name": { 
       "name": "Multi-credential ID (PID SD-JWT, Employee ID or mDL)", 
       "description": "Fordert Vor- und Nachname wahlweise aus der deutschen PID, der Employee ID oder dem digitalen Führerschein (mDL) an.", 
+      "expectedOutcome": "success",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
@@ -1918,9 +1954,10 @@
         ] 
       } 
     },
-    "identity_or_employee_or_mdl2": { 
+    "multi_name2": { 
       "name": "Multi-credential ID (PID SD-JWT + MDOC, Employee ID or mDL)", 
       "description": "Fordert Vor- und Nachname wahlweise aus der deutschen PID, der Employee ID oder dem digitalen Führerschein (mDL) an.", 
+      "expectedOutcome": "success",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
@@ -1977,9 +2014,10 @@
         ] 
       } 
     },
-    "identity_and_employee_and_mdl": {
+    "multi_name3": {
       "name": "Multi-credential ID (PID + Employee ID + mDL)",
       "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
+      "expectedOutcome": "success",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
@@ -2031,7 +2069,7 @@
         ]
       }
     },
-    "identity_and_employee_and_mdl2": {
+    "multi_name4": {
       "name": "Multi-credential ID (PID SD-JWT & PID MDOC & Employee ID & mDL)",
       "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
       "certs": { 
@@ -2094,9 +2132,10 @@
         ]
       }
     },
-    "identity_and_employee_and_mdl3": {
+    "multi_name5": {
       "name": "Multi-credential ID (PID SD-JWT / PID MDOC & Employee ID & mDL)",
       "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
+      "expectedOutcome": "success",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
@@ -2158,12 +2197,19 @@
         ]
       }
     },
-    "pid_scope_presentation": { 
-      "name": "DE National PID - Scope-basierte Abfrage", 
-      "description": "Fordert die PID unter Verwendung des 'scope'-Parameters anstelle einer 'dcql_query' an.", 
-      "certs": { "accessCertificate": "certs/access_certificate.pem", 
-      "accessPrivateKey": "certs/access_certificate_key.pem", 
-      "registrationCertificate": "certs/registration_certificate.jwt" }, 
-      "payloadOverrides": { "dcql_query": null, "scope": "eu.europa.ec.eudi.pid.1" } }
+    "pid_scope": { 
+      "name": "Scope test", 
+      "description": "Fordert die PID unter Verwendung des 'scope'-Parameters anstelle einer 'dcql_query' an", 
+      "expectedOutcome": "error",
+      "certs": { 
+        "accessCertificate": "certs/access_certificate.pem", 
+        "accessPrivateKey": "certs/access_certificate_key.pem", 
+        "registrationCertificate": "certs/registration_certificate.jwt" 
+      }, 
+      "payloadOverrides": { 
+        "dcql_query": null, 
+        "scope": "eu.europa.ec.eudi.pid.1" 
+      } 
+    }
   }
 }
