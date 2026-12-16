@@ -1470,6 +1470,7 @@ app.post('/api/presentation/callback', async (req, res) => {
 
     if (verificationResult.success) {
       console.log(`[RP] ✅ verification successful; ${verificationResult.format} format processed for session ${state}.`);
+      console.log("🔎 claims:", verificationResult.claims);
 
       const responseCode = crypto.randomBytes(16).toString('hex');
       tx.status = 'SUCCESS';
@@ -1483,7 +1484,7 @@ app.post('/api/presentation/callback', async (req, res) => {
       tx.issuerCertChain = verificationResult.issuerCertChain || [];
       transactionStore.set(state, tx);
 
-      // check if presentatuion is linked to EAA issuance session
+      // check if presentation is linked to EAA issuance session
       if (tx.linkedIssuanceSessionId && transactionStore.has(tx.linkedIssuanceSessionId)) {
         const issTx = transactionStore.get(tx.linkedIssuanceSessionId);
         const extractedGiven = verificationResult.claims?.given_name || verificationResult.claims?.first_name || 'Erika';
