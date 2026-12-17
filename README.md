@@ -117,6 +117,14 @@ WIP
 | pid_sdjwt_age18_values | Requests age_over_18 from the PID (SD-JWT); tests values | PID (SD-JWT) | age_equal_or_over.18 | Tests 'values' filtering |
 | pid_sdjwt_fname_values | Requests given_name from the PID (SD-JWT); tests values | PID (SD-JWT) | given_name | Tests 'values' filtering |
 | pid_sdjwt_fname_values_negative | Requests given_name from the PID (SD-JWT); tests values with a negative case | PID (SD-JWT) | given_name | Tests 'values' with negative filtering criteria |
+| pid_sdjwt_invalid | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Overasking test case; improper declaration on WPRRC |
+| pid_sdjwt_invalid2 | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Error test case (invalid claim name) w/ credential_sets |
+| pid_sdjwt_invalid2_no_cs | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Error test case (invaid claim name) w/o credential_sets |
+| pid_sdjwt_address | Requests address array from the PID (SD-JWT) | PID (SD-JWT) | address | N/A |
+| pid_sdjwt_address2 | Requests individual claims from the address array from the PID (SD-JWT) | PID (SD-JWT) | address.country, address.locality | N/A |
+| pid_mdoc_invalid | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Overasking test case; improper declaration on WPRRC |
+| pid_mdoc_invalid2 | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invalid claim name) w/ credential_sets |
+| pid_mdoc_invalid2_no_cs | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invaid claim name) w/o credential_sets |
 | pid_mdoc_age_18_u | Requests name + age from the PID (mdoc), untrusted x5c chain | PID (mdoc) | family_name, given_name, age_over_18 | Untrusted x5c chain |
 | pid_mdoc_family_name | Requests family_name from the PID (mdoc) | PID (mdoc) | family_name | N/A |
 | pid_mdoc_given_name | Requests given_name from the PID (mdoc) | PID (mdoc) | given_name | N/A |
@@ -125,6 +133,29 @@ WIP
 | pid_mdoc_nationality | Requests nationality from the PID (mdoc) | PID (mdoc) | nationality | N/A |
 | pid_mdoc_person_identifier | Requests person_identifier from the PID (mdoc) | PID (mdoc) | person_identifier | N/A |
 | pid_mdoc_resident_address | Requests resident_address from the PID (mdoc) | PID (mdoc) | resident_address | N/A |
+| pid_mdoc_resident_country | Requests resident_country from the PID (mdoc) | PID (mdoc) | resident_country | N/A |
+| pid_mdoc_resident_postal_code | Requests resident_postal_code from the PID (mdoc) | PID (mdoc) | resident_postal_code | N/A |
+| pid_mdoc_resident_city | Requests resident_city from the PID (mdoc) | PID (mdoc) | resident_city | N/A |
+| pid_mdoc_resident_street | Requests resident_street from the PID (mdoc) | PID (mdoc) | resident_street | N/A |
+| pid_mdoc_resident_house_number | Requests resident_house_number from the PID (mdoc) | PID (mdoc) | resident_house_number | N/A |
+| pid_mdoc_family_name_birth | Requests family_name_birth from the PID (mdoc) | PID (mdoc) | family_name_birth | N/A |
+| pid_mdoc_given_name_birth | Requests given_name_birth from the PID (mdoc) | PID (mdoc) | given_name_birth | N/A |
+| pid_mdoc_issuance_date | Requests issuance_date from the PID (mdoc) | PID (mdoc) | issuance_date | N/A |
+| pid_mdoc_expiry_date | Requests expiry_date from the PID (mdoc) | PID (mdoc) | expiry_date | N/A |
+| pid_mdoc_issuing_authority | Requests issuing_authority from the PID (mdoc) | PID (mdoc) | issuing_authority | N/A |
+| pid_mdoc_issuing_country | Requests issuing_country from the PID (mdoc) | PID (mdoc) | issuing_country | N/A |
+| pid_mdoc_academic_title | Requests academic_title from the PID (mdoc) | PID (mdoc) | academic_title | N/A |
+| pid_mdoc_also_known_as | Requests also_known_as from the PID (mdoc) | PID (mdoc) | also_known_as | N/A |
+| pid_mdoc_birth_name | Requests birth_name from the PID (mdoc) | PID (mdoc) | birth_name | N/A |
+| pid_mdoc_birth_date2 | Requests birth_date from the PID (mdoc) | PID (mdoc) | birth_date | N/A |
+| pid_mdoc_place_of_birth | Requests place_of_birth from the PID | PID (mdoc) | place_of_birth | N/A |
+| pid_mdoc_age12 | Requests age_over_12 from the PID (mdoc) | PID (mdoc) | age_over_12 | N/A |
+| pid_mdoc_age13 | Requests age_over_13 from the PID (mdoc) | PID (mdoc) | age_over_13 | N/A |
+| pid_mdoc_age14 | Requests age_over_14 from the PID (mdoc) | PID (mdoc) | age_over_14 | N/A |
+| pid_mdoc_age16 | Requests age_over_16 from the PID (mdoc) | PID (mdoc) | age_over_16 | N/A |
+| pid_mdoc_age18 | Requests age_over_18 from the PID (mdoc) | PID (mdoc) | age_over_18 | N/A |
+| pid_mdoc_age21 | Requests age_over_21 from the PID (mdoc) | PID (mdoc) | age_over_21 | N/A |
+| pid_mdoc_age65 | Requests age_over_65 from the PID (mdoc) | PID (mdoc) | age_over_65 | N/A |
 | pid_sdjwt_id_sig | Requests multiple claoms from the PID (SD-JWT); invalid signature | PID (SD-JWT) | tbd | Error case (invalid signature) |
 | mdl_mdoc_dp_nd | Requests non-domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
 | mdl_mdoc_dp_d | Requests domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
@@ -318,36 +349,5 @@ WIP
 - new scenario: PID / mdoc / overasking, with overasked claims grouped out via claim_sets
 - new scenario: PID / SD-JWT / querying non-existing claims, grouped out via claim_sets (but declared on WRPRC)
 
-- new scenario: PID / mdoc / single attribute
-  - *EU namespace* (eu.europa.ec.eudi.pid.1)
-    - resident_country
-    - resident_postal_code
-    - resident_city
-    - resident_street
-    - resident_house_number
-    - gender
-    - family_name_birth
-    - given_name_birth
-  - *metadata namespace* (eu.europa.ec.eudi.pid.metadata.1):
-    - issuance_date
-    - expiry_date
-    - issuing_authority
-    - issuing_country
-    - document_number
-  - *domestic namespace* (eu.europa.ec.eudi.pid.de.1):
-    - academic_title
-    - also_known_as (*deprecated*)
-    - birth_name
-    - place_of_birth
-    - place_of_birth.no_place_info
-    - age_over_12
-    - age_over_13
-    - age_over_14
-    - age_over_16
-    - age_over_18
-    - age_over_21
-    - age_over_65
-    - birth_date
-    - source_document_type
-
 -> TODO: check valid mdoc PID claims and mark error cases
+-> TODO: add variant of single PID claims (SD-JWT + mdoc) w/o credential_sets option
