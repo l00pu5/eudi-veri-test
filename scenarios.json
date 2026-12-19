@@ -321,6 +321,66 @@
         ]
       }
     },
+    "pid_sdjwt_address_null": {
+      "name": "PID (SD-JWT) - address (full array) from PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sdjwt_address.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "address", null ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_address_null2": {
+      "name": "PID (SD-JWT) - address (full array) from PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sdjwt_address.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "address", 0 ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
     "pid_sdjwt_address2": {
       "name": "PID (SD-JWT) - address (individual claims from address array) from PID",
       "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
@@ -4016,6 +4076,41 @@
             "claims": [ { "path": ["given_name"] } ]
           }
         ]
+      }
+    },
+    "pid_sdjwt_crs_test": { 
+      "name": "PID (SD-JWT) - mandatory & optional entry in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate.pem", 
+        "accessPrivateKey": "certs/access_certificate_key.pem", 
+        "registrationCertificate": "certs/registration_certificate.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_required", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["given_name"] }, 
+              { "path": ["family_name"] } 
+            ] 
+          }, 
+          { 
+            "id": "pid_optional", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["age_equal_or_over", "18"] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { "options": [ ["pid_required"] ], "required": true }, 
+          { "options": [ ["pid_optional"] ], "required": false } 
+        ] 
       }
     },
     "multi_name": { 
