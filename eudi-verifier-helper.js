@@ -343,6 +343,27 @@ class EUDIVerifier {
     this.trustedWalletKeys = config.trustedWalletKeys || [];
   }
 
+  _mergeClaims(target, source) {
+    if (!source || typeof source !== 'object') return target;
+    for (const key of Object.keys(source)) {
+      const val = source[key];
+      if (
+        val &&
+        typeof val === 'object' &&
+        !Array.isArray(val) &&
+        target[key] &&
+        typeof target[key] === 'object' &&
+        !Array.isArray(target[key])
+      ) {
+        this._mergeClaims(target[key], val);
+      } else {
+        target[key] = val;
+      }
+    }
+    return target;
+  }
+
+  /*
   async verifyPresentation(vpToken, wiaToken = null) {
     const result = {
       success: false,
@@ -383,6 +404,130 @@ class EUDIVerifier {
       } else {
         result.format = 'ISO mdoc';
         await this._verifyMdocFlow(rawCredential, wiaToken, result);
+      }
+
+      if (result.errors.length === 0) {
+        result.success = true;
+      }
+    } catch (err) {
+      result.errors.push(err.message);
+    }
+
+    return result;
+  }
+  */
+
+  async verifyPresentation(vpToken, wiaToken = null) {
+    const result = {
+      success: false,
+      errors: [],
+      claims: {},
+      presentations: {},
+      format: 'unknown',
+      formats: [],
+      integrityLog: [],
+      rawSdList: [],
+      issuerAki: null,
+      issuerCertChain: [],
+      verifiedPillars: {
+        issuerAuthenticity: false,
+        deviceBinding: false,
+        revocationStatus: false,
+        walletValidation: false
+      }
+    };
+
+    try {
+      if (!vpToken || typeof vpToken !== 'object' || Array.isArray(vpToken)) {
+        throw new Error('No valid vp_token present in presentation response (vp_token is null, undefined or not an object)');
+      }
+      const credentialIds = Object.keys(vpToken);
+      if (credentialIds.length === 0) {
+        throw new Error('Invalid vp_token format; no crednetial ID found');
+      }
+
+      const processedPresentations = [];
+
+      for (const credentialId of credentialIds) {
+        let entries = vpToken[credentialId];
+        if (!Array.isArray(entries)) {
+          entries = [entries];
+        }
+        if (entries.length === 0) {
+          throw new Error(`Invalid vp_token format; empty presentation array for credsnetial ID "${credentialId}".`);
+        }
+
+        const perCredResults = [];
+
+        for (let idx = 0; idx < entries.length; idx++) {
+          const rawCredential = entries[idx];
+          const label = entries.length > 1 ? `${credentialId}#${idx}` : credentialId;
+
+          const subResult = {
+            credentialId: credentialId,
+            index: idx,
+            claims: {},
+            format: 'unknown',
+            integrityLog: [],
+            rawSdList: [],
+            errors: [],
+            verifiedPillars: {
+              issuerAuthenticity: false,
+              deviceBinding: false,
+              revocationStatus: false,
+              walletValidation: false
+            }
+          };
+
+          try {
+            const isSdJwt = typeof rawCredential === 'string' && rawCredential.includes('.');
+            if (isSdJwt) {
+              subResult.format = 'SD-JWT VC';
+              await this._verifySdJwtFlow(rawCredential, wiaToken, subResult);
+            } else {
+              subResult.format = 'ISO mdoc';
+              await this._verifyMdocFlow(rawCredential, wiaToken, subResult);
+            }
+          } catch (subErr) {
+            subResult.errors.push(subErr.message);
+          }
+
+          for (const errMsg of subResult.errors) {
+            result.errors.push(credentialIds.length > 1 || entries.length > 1 ? `[${label}] ${errMsg}` : errMsg);
+          }
+
+          for (const logItem of subResult.integrityLog) {
+            result.integrityLog.push({ ...logItem, credentialId: credentialId });
+          }
+          for (const sdHash of subResult.rawSdList) {
+            if (!result.rawSdList.includes(sdHash)) {
+              result.rawSdList.push(sdHash);
+            }
+          }
+
+          if (subResult.format !== 'unknown' && !result.formats.includes(subResult.format)) {
+            result.formats.push(subResult.format);
+          }
+
+          this._mergeClaims(result.claims, subResult.claims);
+          processedPresentations.push(subResult);
+          perCredResults.push(subResult);
+        }
+
+        result.presentations[credentialId] = perCredResults.length === 1 ? perCredResults[0] : perCredResults;
+      }
+
+      if (result.formats.length === 1) {
+        result.format = result.formats[0];
+      } else if (result.formats.length > 1) {
+        result.format = result.formats.join(' + ');
+      }
+
+      if (processedPresentations.length > 0) {
+        result.verifiedPillars.issuerAuthenticity = processedPresentations.every(p => p.verifiedPillars.issuerAuthenticity);
+        result.verifiedPillars.deviceBinding = processedPresentations.every(p => p.verifiedPillars.deviceBinding);
+        result.verifiedPillars.revocationStatus = processedPresentations.every(p => p.verifiedPillars.revocationStatus);
+        result.verifiedPillars.walletValidation = Boolean(wiaToken) && processedPresentations.every(p => p.verifiedPillars.walletValidation);
       }
 
       if (result.errors.length === 0) {
