@@ -336,6 +336,38 @@
         return rows;
     }
 
+    function appendClaimRows(tbody, claimsObj) {
+        const rows = flattenClaims(claimsObj || {});
+        if (rows.length === 0) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td colspan="2">No claims transmitted</td>';
+            tbody.appendChild(tr);
+            return;
+        }
+
+        rows.forEach(r => {
+            const tr = document.createElement('tr');
+            const tdKey = document.createElement('td');
+            tdKey.className = 'claim-key';
+            tdKey.textContent = r.key;
+
+            const tdVal = document.createElement('td');
+            if (r.value === true) {
+                tdVal.innerHTML = '<span class="badge badge-ok">true</span>';
+            } else if (r.value === false) {
+                tdVal.innerHTML = '<span class="badge badge-warn">false</span>';
+            } else if (r.value === null || r.value === undefined) {
+                tdVal.textContent = 'null';
+            } else {
+                tdVal.textContent = String(r.value);
+            }
+
+            tr.appendChild(tdKey);
+            tr.appendChild(tdVal);
+            tbody.appendChild(tr);
+        });
+    }
+
     function renderDynamicClaims(claims, presentations) {
         const tbody = document.getElementById('dynamic-claims-body');
         tbody.innerHTML = '';
