@@ -4083,9 +4083,9 @@
       "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
       "expectedOutcome": "success", 
       "certs": { 
-        "accessCertificate": "certs/access_certificate.pem", 
-        "accessPrivateKey": "certs/access_certificate_key.pem", 
-        "registrationCertificate": "certs/registration_certificate.jwt" 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
       }, 
       "dcqlQuery": { 
         "credentials": [ 
@@ -4111,6 +4111,115 @@
           { "options": [ ["pid_required"] ], "required": true }, 
           { "options": [ ["pid_optional"] ], "required": false } 
         ] 
+      }
+    },
+    "pid_sdjwt_crs_test2": { 
+      "name": "PID (SD-JWT) - mandatory entries in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_required", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["given_name"] }, 
+              { "path": ["family_name"] } 
+            ] 
+          }, 
+          { 
+            "id": "pid_optional", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["age_equal_or_over", "18"] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { "options": [ ["pid_required"] ], "required": true }, 
+          { "options": [ ["pid_optional"] ], "required": true } 
+        ] 
+      }
+    },
+    "pid_sdjwt_crs_test3": { 
+      "name": "PID (SD-JWT) - optional entries in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_required", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["given_name"] }, 
+              { "path": ["family_name"] } 
+            ] 
+          }, 
+          { 
+            "id": "pid_optional", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["age_equal_or_over", "18"] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { "options": [ ["pid_required"] ] }, 
+          { "options": [ ["pid_optional"] ] } 
+        ] 
+      }
+    },
+    "pid_sdjwt_crs_test4": {
+      "name": "PID (SD-JWT) - optional entries in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcql_query": {
+        "credentials": [
+          {
+            "format": "dc+sd-jwt",
+            "meta": {
+              "vct_values": [ "urn:eudi:pid:de:1" ]
+            },
+            "id": "required_claims",
+            "claims": [
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          },
+          {
+            "format": "dc+sd-jwt",
+            "meta": {
+              "vct_values": [ "urn:eudi:pid:de:1" ]
+            },
+            "id": "optional_claims",
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "options": [ [ "required_claims" ] ], "required": true },
+          { "options": [ [ "optional_claims" ] ], "required": false }
+        ]
       }
     },
     "multi_name": { 
