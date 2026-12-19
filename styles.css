@@ -483,6 +483,13 @@
             width: 38%;
         }
 
+        .claim-group-row td {
+            background: #eef4fc;
+            font-weight: 600;
+            color: #004494;
+            border-top: 2px solid #b6d0f2;
+        }
+
         pre {
             background: #f7f7f7;
             border: 1px solid #ddd;
