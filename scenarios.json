@@ -4231,7 +4231,7 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
         "registrationCertificate": "certs/registration_certificate_multi.jwt" 
       }, 
-      "dcqlQuery": { 
+      "dcqlQuery": {
         "credentials": [ 
           { 
             "id": "pid_sd_jwt", 
