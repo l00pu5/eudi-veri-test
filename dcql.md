@@ -501,6 +501,8 @@ VCT value: `urn:eudi:pid:de:1`
 
 ## DE PID (ISO 18013-5 mDOC)
 
+Document type: eu.europa.ec.eudi.pid.1
+
 ### 1. Standard Namespace (eu.europa.ec.eudi.pid.1)
 
 #### Mandatory Attributes
@@ -532,7 +534,7 @@ VCT value: `urn:eudi:pid:de:1`
 - `issuing_country` - country that was issuing the PID (e.g. "DE")
 - `document_number` - identification number of the credential
 
-### 3. Age Attestations
+### 3. Age Attestations (domestic namespace - eu.europa.ec.eudi.pid.de.1)
 
 - `age_over_18` (true / false)
 - `age_over_16` (true / false)
@@ -571,7 +573,6 @@ Note: additional age flags (age_over_21, age_over_65) may be added with the fina
   ]
 }
 ```
-
 ## DE mDL (ISO 18013-5 mDOC)
 
 Document type: `org.iso.18013.5.1.mDL`

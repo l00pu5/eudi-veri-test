@@ -1176,6 +1176,7 @@ app.all('/api/presentation/initiate', (req, res) => {
     responseCode: null,
     privateKeyPem: privateKeyPem,
     publicKeyJwk: publicKeyJwk,
+    dcqlQuery: activeDcqlQuery,
     createdAt: nowSec,
     expiresAt: nowSec + ttlSeconds,
     requestJwtFetched: false
@@ -1234,7 +1235,7 @@ app.get('/api/presentation/request-jwt', (req, res) => {
     transactionStore.set(sessionId, tx);
   }
 
-  const dcqlQuery = activeDcqlQuery;
+  const dcqlQuery = tx.dcqlQuery || activeDcqlQuery;
   const iat = tx.createdAt || nowSec;
   const exp = tx.expiresAt || (nowSec + 300);
 
@@ -1342,6 +1343,57 @@ app.get('/api/presentation/request-jwt', (req, res) => {
     res.status(500).json({ error: 'Cryptographic server error while generating the JAR' });
   }
 });
+
+function validateCredentialSetsFulfillment(dcqlQuery, parsedVpToken) {
+  if (!dcqlQuery || typeof dcqlQuery !== 'object') {
+    return { valid: true };
+  }
+  if (!parsedVpToken || typeof parsedVpToken !== 'object' || Array.isArray(parsedVpToken)) {
+    return { valid: false, error: 'Invalid vp_token format (object expected)' };
+  }
+
+  const presentedIds = new Set(
+    Object.keys(parsedVpToken).filter(id => {
+      const val = parsedVpToken[id];
+      return Array.isArray(val) ? val.length > 0 : Boolean(val);
+    })
+  );
+
+  if (Array.isArray(dcqlQuery.credential_sets) && dcqlQuery.credential_sets.length > 0) {
+    for (let i = 0; i < dcqlQuery.credential_sets.length; i++) {
+      const set = dcqlQuery.credential_sets[i];
+      const isRequired = set.required !== false; // default = true
+      if (!isRequired) continue;
+
+      const options = Array.isArray(set.options) ? set.options : [];
+      const satisfied = options.some(
+        opt => Array.isArray(opt) && opt.length > 0 && opt.every(id => presentedIds.has(id))
+      );
+
+      if (!satisfied) {
+        return {
+          valid: false,
+          error: `Mandatory credential set #${i + 1} not satiesfied; expected one of these options: ${JSON.stringify(options)}; actual: [${Array.from(presentedIds).join(', ')}].`
+        };
+      }
+    }
+    return { valid: true };
+  }
+
+  if (Array.isArray(dcqlQuery.credentials) && dcqlQuery.credentials.length > 0) {
+    const missingIds = dcqlQuery.credentials
+      .map(c => c.id)
+      .filter(id => id && !presentedIds.has(id));
+    if (missingIds.length > 0) {
+      return {
+        valid: false,
+        error: `Not all requested credentials presented; missing: ${missingIds.join(', ')}.`
+      };
+    }
+  }
+
+  return { valid: true };
+}
 
 app.post('/api/presentation/callback', async (req, res) => {
   let { vp_token, state, wia_token, response, error, error_description } = req.body || {};
@@ -1453,6 +1505,17 @@ app.post('/api/presentation/callback', async (req, res) => {
       parsedVpToken = vp_token;
     }
 
+    const setCheck = validateCredentialSetsFulfillment(tx.dcqlQuery || activeDcqlQuery, parsedVpToken);
+    if (!setCheck.valid) {
+      console.error(`[RP] ❌ DCQL credential_sets check failed:`, setCheck.error);
+      tx.status = 'FAILED';
+      tx.errors = [setCheck.error];
+      transactionStore.set(state, tx);
+
+      const errRedirectUrl = `${RP_CONFIG.publicUrl}/error.html?sid=${encodeURIComponent(state)}&error=invalid_presentation&error_description=${encodeURIComponent(setCheck.error)}`;
+      return res.status(200).json({ redirect_uri: errRedirectUrl });
+    }
+
     const verifier = new EUDIVerifier({
       clientId: RP_CONFIG.clientId,
       publicUrl: RP_CONFIG.publicUrl,
@@ -1470,12 +1533,15 @@ app.post('/api/presentation/callback', async (req, res) => {
 
     if (verificationResult.success) {
       console.log(`[RP] ✅ verification successful; ${verificationResult.format} format processed for session ${state}.`);
+      console.log("🔎 claims:", verificationResult.claims);
 
       const responseCode = crypto.randomBytes(16).toString('hex');
       tx.status = 'SUCCESS';
       tx.claims = verificationResult.claims;
       tx.responseCode = responseCode;
       tx.isEncrypted = isEncrypted;
+      tx.presentations = verificationResult.presentations || {};
+      tx.formats = verificationResult.formats || [];
       tx.format = verificationResult.format; // format (SD-JWT VC or ISO mdoc)
       tx.integrityLog = verificationResult.integrityLog || [];
       tx.rawSdList = verificationResult.rawSdList || [];
@@ -1483,7 +1549,7 @@ app.post('/api/presentation/callback', async (req, res) => {
       tx.issuerCertChain = verificationResult.issuerCertChain || [];
       transactionStore.set(state, tx);
 
-      // check if presentatuion is linked to EAA issuance session
+      // check if presentation is linked to EAA issuance session
       if (tx.linkedIssuanceSessionId && transactionStore.has(tx.linkedIssuanceSessionId)) {
         const issTx = transactionStore.get(tx.linkedIssuanceSessionId);
         const extractedGiven = verificationResult.claims?.given_name || verificationResult.claims?.first_name || 'Erika';
@@ -1560,6 +1626,8 @@ app.get('/api/presentation/status', (req, res) => {
       success: true,
       status: 'SUCCESS',
       claims: tx.claims,
+      presentations: tx.presentations || {},
+      formats: tx.formats || [],
       responseCode: tx.responseCode,
       isEncrypted: tx.isEncrypted,
       format: tx.format, // indicates format to frontend

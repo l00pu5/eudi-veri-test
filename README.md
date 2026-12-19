@@ -114,12 +114,88 @@ WIP
 | pid_sdjwt_aki | Requests multiple claims from the PID (SD-JWT) with aki | PID (SD-JWT) | tbd | Tests aki |
 | pid_sdjwt_claim_sets | Requests multiple claims from the PID (SD-JWT) with claim_sets | PID (SD-JWT) | tbd | Tests claim_sets; renewed certs are needed |
 | pid_sdjwt_multiple | Requests muötiple claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_age18_values | Requests age_over_18 from the PID (SD-JWT); tests values | PID (SD-JWT) | age_equal_or_over.18 | Tests 'values' filtering |
+| pid_sdjwt_fname_values | Requests given_name from the PID (SD-JWT); tests values | PID (SD-JWT) | given_name | Tests 'values' filtering |
+| pid_sdjwt_fname_values_negative | Requests given_name from the PID (SD-JWT); tests values with a negative case | PID (SD-JWT) | given_name | Tests 'values' with negative filtering criteria |
+| pid_sdjwt_invalid | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Overasking test case; improper declaration on WPRRC |
+| pid_sdjwt_invalid2 | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Error test case (invalid claim name) w/ credential_sets |
+| pid_sdjwt_invalid2_no_cs | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Error test case (invaid claim name) w/o credential_sets |
+| pid_sdjwt_address | Requests address array from the PID (SD-JWT) | PID (SD-JWT) | address | N/A |
+| pid_sdjwt_address2 | Requests individual claims from the address array from the PID (SD-JWT) | PID (SD-JWT) | address.country, address.locality | N/A |
+| pid_sdjwt_address | Requests address array from the PID (SD-JWT), alternative method | PID (SD-JWT) | address | N/A |
+| pid_sdjwt_address_null | Requests address array from the PID (SD-JWT), alternative method using null | PID (SD-JWT) | address | N/A |
+| pid_sdjwt_address_null2 | Requests address array from the PID (SD-JWT), alternative method using 0 | PID (SD-JWT) | address | N/A |
+| pid_mdoc_invalid | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Overasking test case; improper declaration on WPRRC |
+| pid_mdoc_invalid2 | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invalid claim name) w/ credential_sets |
+| pid_mdoc_invalid2_no_cs | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invaid claim name) w/o credential_sets |
 | pid_mdoc_age_18_u | Requests name + age from the PID (mdoc), untrusted x5c chain | PID (mdoc) | family_name, given_name, age_over_18 | Untrusted x5c chain |
+| pid_mdoc_family_name | Requests family_name from the PID (mdoc) | PID (mdoc) | family_name | N/A |
+| pid_mdoc_given_name | Requests given_name from the PID (mdoc) | PID (mdoc) | given_name | N/A |
+| pid_mdoc_birth_date | Requests birth_date from the PID (mdoc) | PID (mdoc) | birth_date | N/A |
+| pid_mdoc_birth_place | Requests birth_place from the PID (mdoc) | PID (mdoc) | birth_place | N/A |
+| pid_mdoc_nationality | Requests nationality from the PID (mdoc) | PID (mdoc) | nationality | N/A |
+| pid_mdoc_person_identifier | Requests person_identifier from the PID (mdoc) | PID (mdoc) | person_identifier | N/A |
+| pid_mdoc_resident_address | Requests resident_address from the PID (mdoc) | PID (mdoc) | resident_address | N/A |
+| pid_mdoc_resident_country | Requests resident_country from the PID (mdoc) | PID (mdoc) | resident_country | N/A |
+| pid_mdoc_resident_postal_code | Requests resident_postal_code from the PID (mdoc) | PID (mdoc) | resident_postal_code | N/A |
+| pid_mdoc_resident_city | Requests resident_city from the PID (mdoc) | PID (mdoc) | resident_city | N/A |
+| pid_mdoc_resident_street | Requests resident_street from the PID (mdoc) | PID (mdoc) | resident_street | N/A |
+| pid_mdoc_resident_house_number | Requests resident_house_number from the PID (mdoc) | PID (mdoc) | resident_house_number | N/A |
+| pid_mdoc_family_name_birth | Requests family_name_birth from the PID (mdoc) | PID (mdoc) | family_name_birth | N/A |
+| pid_mdoc_given_name_birth | Requests given_name_birth from the PID (mdoc) | PID (mdoc) | given_name_birth | N/A |
+| pid_mdoc_issuance_date | Requests issuance_date from the PID (mdoc) | PID (mdoc) | issuance_date | N/A |
+| pid_mdoc_expiry_date | Requests expiry_date from the PID (mdoc) | PID (mdoc) | expiry_date | N/A |
+| pid_mdoc_issuing_authority | Requests issuing_authority from the PID (mdoc) | PID (mdoc) | issuing_authority | N/A |
+| pid_mdoc_issuing_country | Requests issuing_country from the PID (mdoc) | PID (mdoc) | issuing_country | N/A |
+| pid_mdoc_academic_title | Requests academic_title from the PID (mdoc) | PID (mdoc) | academic_title | N/A |
+| pid_mdoc_also_known_as | Requests also_known_as from the PID (mdoc) | PID (mdoc) | also_known_as | N/A |
+| pid_mdoc_birth_name | Requests birth_name from the PID (mdoc) | PID (mdoc) | birth_name | N/A |
+| pid_mdoc_birth_date2 | Requests birth_date from the PID (mdoc) | PID (mdoc) | birth_date | N/A |
+| pid_mdoc_place_of_birth | Requests place_of_birth from the PID | PID (mdoc) | place_of_birth | N/A |
+| pid_mdoc_age12 | Requests age_over_12 from the PID (mdoc) | PID (mdoc) | age_over_12 | N/A |
+| pid_mdoc_age13 | Requests age_over_13 from the PID (mdoc) | PID (mdoc) | age_over_13 | N/A |
+| pid_mdoc_age14 | Requests age_over_14 from the PID (mdoc) | PID (mdoc) | age_over_14 | N/A |
+| pid_mdoc_age16 | Requests age_over_16 from the PID (mdoc) | PID (mdoc) | age_over_16 | N/A |
+| pid_mdoc_age18 | Requests age_over_18 from the PID (mdoc) | PID (mdoc) | age_over_18 | N/A |
+| pid_mdoc_age21 | Requests age_over_21 from the PID (mdoc) | PID (mdoc) | age_over_21 | N/A |
+| pid_mdoc_age65 | Requests age_over_65 from the PID (mdoc) | PID (mdoc) | age_over_65 | N/A |
 | pid_sdjwt_id_sig | Requests multiple claoms from the PID (SD-JWT); invalid signature | PID (SD-JWT) | tbd | Error case (invalid signature) |
 | mdl_mdoc_dp_nd | Requests non-domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
 | mdl_mdoc_dp_d | Requests domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
 | mdl_mdoc_dp | Requests domestic and non-domestic driving privileges from the mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
-| mdk_mdoc_incorrect_neta | Requests attributes from the mDL (mdoc), but with incorrect meta declaration | mDL (mdoc) | tbd | Contains an invalid meta declaration in the request object -> error |
+| mdl_mdoc_incorrect_meta | Requests attributes from the mDL (mdoc), but with incorrect meta declaration | mDL (mdoc) | tbd | Contains an invalid meta declaration in the request object -> error |
+| mdl_mdoc_full_nondomestic | Requests all official claims from the non-domeestic namespace from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
+| mdl_mdoc_full_domestic | Requests all official claims from the domestic namespace from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
+| mdl_mdoc_full | Requests all claims from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
+| mdl_mdoc_overasking_d | Requests a claim that is fictional but declared in WRPRC | mDL (mdoc) | tbd | Error test case (overasking) |
+| mdl_mdoc_overasking_u | Requests a claim that is undeclared in WRPRC | mDL (mdoc) | tbd | Error test case (overasking) |
+| mdl_mdoc_overasking_u2 | Requests a fictional claim that is undeclared in WRPRC | mDL (mdoc) | tbd | Error test case (overasking) |
+| mdl_mdoc_family_name | Requests family_name from the mDL (mdoc) | mDL (mdoc) | family_name | N/A |
+| mdl_mdoc_family_name_w_claim_sets | Requests family_name from the mDL (mdoc) w/ claim_sets | mDL (mdoc) | family_name | N/A |
+| mdl_mdoc_family_name_w_claim_sets_e | Requests family_name from the mDL (mdoc) w/ incorrect claim_sets | mDL (mdoc) | faily_name | Error test case |
+| mdl_mdoc_family_name_w_credential_sets | Requests family_name from the mDL (mdoc) w/ credential_sets | mDL (mdoc) | family_name | N/A |
+| mdl_mdoc_family_name_w_credential_sets_e | Requests family_name from the mDL (mdoc) w/ invalid credential_sets | mLD (mdoc) | family_name | Error test case |
+| mdl_mdoc_family_name_w_credential_sets_claim_sets | Requests family_name from the mDL (mdoc) w/ credential_sets & claim_sets | mLD (mdoc) | family_name | N/A |
+| mdl_mdoc_name_w_credential_sets_claim_sets | Requests name from the mDL (mdoc) w/ crednetial_sets & claim_sets | mLD (mdoc) | family_name, given_name | N/A |
+| mdl_mdoc_given_name | Requests given_name from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | given_name | N/A |
+| mdl_mdoc_birth_date | Requests birth_date from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | birth_date | N/A |
+| mdl_mdoc_birth_place | Requests birth_place from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | birth_place | N/A |
+| mdl_mdoc_issue_date | Requests issue_date from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | issue_date | N/A |
+| mdl_mdoc_expiry_date | Requests expiry_date from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | expiry_date | N/A |
+| mdl_mdoc_issuing_country | Requests issuing_country from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | issuing_country | N/A |
+| mdl_mdoc_issuing_authority | Requests issuing_authority from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | issuing_authority | N/A |
+| mdl_mdoc_document_number | Requests document_number from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | document_number | N/A |
+| mdl_mdoc_portrait | Requests portrait from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | portrait | N/A |
+| mdl_mdoc_driving_privileges | Requests driving_privileges from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | driving_privileges | N/A |
+| mdl_mdoc_un_distinguishing_sign | Requests un_distinguishing_sign from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | un_distinguishing_sign | N/A |
+| mdl_mdoc_age14 | Requests age_over_14 from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | age_over_14 | N/A |
+| mdl_mdoc_age16 | Requests age_over_16 from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | age_over_16 | N/A |
+| mdl_mdoc_age18 | Requests age_over_18 from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | age_over_18 | N/A |
+| mdl_mdoc_age21 | Requests age_over_21 from the mDL (mdoc) - non-domestic namespace | mDL (mdoc) | age_over_21 | N/A |
+| mdl_mdoc_digital_issuer | Requests digital_issuer from the mDL (mdoc) - domestic namespace | mDL (mdoc) | digital_issuer | N/A |
+| mdl_mdoc_digital_issuedate | Requests digital_issuedate from the mDL (mdoc) - domestic namespace | mDL (mdoc) | digital_issuedate | N/A |
+| mdl_mdoc_portrait_present | Requests portrait_present from the mDL (mdoc) - domestic namepsace | mDL (mdoc) | portrait_present | N/A |
+| mdl_mdoc_driving_privileges_domestic | Requests driving_privileges from the mDL (mdoc) - doemstic namespace | mDL (mdoc) | driving_privileges | N/A |
 | custom_invalid_vct | Requests random attributes from a non-existing VCT | - | tbd | Error test case |
 | custom_invalid_vct2 | Requests random attributes from a non-existing VCT | - | tbd | Error test case |
 | empid_sdjwt_full | Requests all claims from the digital employee badge card | Employee Badge (SD-JWT) | tbd | N/A |
@@ -130,6 +206,7 @@ WIP
 | pid_sdjwt_malformed2 | Requests claims from the PID (SD-JWT), declares scope and dcql_query | PID (SD-JWT) | given_name | Error test case |
 | pid_sdjwt_malformed3 | Requests claims from the PID (SD-JWT), declared an invalid 'typ' header field value | PID (SD-JWT) | given_name | Error test case |
 | pid_sdjwt_malformed4 | Requests claims from the PID (SD-JWT), declared in invalid 'response_mode' | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_crs_test | Requests attributes from the PID (SD-JWT) via option + non-optional credential_sets entries | PID (SD-JWT) | tbd | N/A |
 | multi_name | Requests name from multiple credentials | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
 | multi_name2 | Requests name from multiple credentials | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
 | multi_name3 | Requests name from multiple credentials (all credentials are mandatory) | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, fanily_name | N/A |
@@ -256,7 +333,7 @@ WIP
   - mdl_mdoc_full_nd -> add variant with current set of certificates
   - mdl_mdoc_full_nd -> add variant with claim_sets grouping
   - mdl_mdoc_full_nd -> add variant with domestic claims only
-  - mdl_mdoc_full_nd -> add variatn with domestic claims only + claim_sets grouping
+  - mdl_mdoc_full_nd -> add variant with domestic claims only + claim_sets grouping
   - mdl_mdoc_full_nd -> add variant with both domestic + non-domestic claims
   - mdl_mdoc_full_nd -> add variant with both domestic + non-domestic claims + claim_sets grouping
   - pid_sdjwt_malformed -> add variant with current set of certificates
@@ -275,3 +352,6 @@ WIP
 - new scenario: PID / SD-JWT / overasking, with overasked claims grouped out via claim_sets
 - new scenario: PID / mdoc / overasking, with overasked claims grouped out via claim_sets
 - new scenario: PID / SD-JWT / querying non-existing claims, grouped out via claim_sets (but declared on WRPRC)
+
+-> TODO: check valid mdoc PID claims and mark error cases
+-> TODO: add variant of single PID claims (SD-JWT + mdoc) w/o credential_sets option

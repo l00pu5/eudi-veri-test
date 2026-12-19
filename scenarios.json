@@ -242,7 +242,7 @@
     "pid_sdjwt_full2": {
       "name": "PID (SD-JWT) - full PID (with invalid claim)",
       "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
-      "expectedOutcome": "error",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -278,6 +278,128 @@
               { "path": [ "status" ] },
               { "path": [ "issuing_authority" ] },
               { "path": [ "issuing_country" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_address": {
+      "name": "PID (SD-JWT) - address (full array) from PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sdjwt_address.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "address" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_address_null": {
+      "name": "PID (SD-JWT) - address (full array) from PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sdjwt_address.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "address", null ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_address_null2": {
+      "name": "PID (SD-JWT) - address (full array) from PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sdjwt_address.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "address", 0 ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_address2": {
+      "name": "PID (SD-JWT) - address (individual claims from address array) from PID",
+      "description": "Fordert alle Angaben aus der deutschen PID an, inkl. nicht existierendem Claim",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sdjwt_address.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "address", "country" ] },
+              { "path": [ "address", "locality" ] },
+              { "path": [ "address", "street_address" ] }
             ]
           }
         ],
@@ -951,6 +1073,182 @@
         ]
       }
     },
+    "pid_sdjwt_invalid": {
+      "name": "PID (SD-JWT) - invalid PID attribute (middle_name)",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "middle_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_invalid2": {
+      "name": "PID (SD-JWT) - invalid PID attribute (middle_name)",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "middle_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_invalid2_no_cs": {
+      "name": "PID (SD-JWT) - invalid PID attribute (middle_name)",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] },
+              { "path": [ "middle_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_invalid": {
+      "name": "PID (mdoc) - invalid PID attribute (middle_name)",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_mdoc_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_invalid2": {
+      "name": "PID (mdoc) - invalid PID attribute (middle_name)",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_mdoc_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_invalid2_no_cs": {
+      "name": "PID (mdoc) - invalid PID attribute (middle_name)",
+      "description": "Fordert Angaben aus der deutschen PID an",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
+            ]
+          }
+        ]
+      }
+    },
     "pid_mdoc_name": {
       "name": "PID (mdoc) - full name",
       "description": "Fordert Vorname, Nachname aus der PID im ISO mdoc-Format an.",
@@ -1430,6 +1728,69 @@
         ] 
       }
     },
+    "pid_sdjwt_age18_values": {
+      "name": "PID (SD-JWT) - age_over_18 from PID with 'values'",
+      "description": "Requests age_over_18 from SD-JWT PID with 'values'",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_age_18", "path": ["age_equal_or_over", "18"], "values": [ "true" ] }
+            ] 
+          } 
+        ] 
+      }
+    },
+    "pid_sdjwt_fname_values": {
+      "name": "PID (SD-JWT) - given_name from PID with 'values'",
+      "description": "Requests given_name from SD-JWT PID with 'values'",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_age_18", "path": ["given_name"], "values": [ "Erika" ] }
+            ] 
+          } 
+        ] 
+      }
+    },
+    "pid_sdjwt_fname_values_negative": {
+      "name": "PID (SD-JWT) - given_name from PID with 'values'",
+      "description": "Requests given_name from SD-JWT PID with 'values'",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "id": "c_age_18", "path": ["given_name"], "values": [ "Heinz" ] }
+            ] 
+          } 
+        ] 
+      }
+    },
     "pid_mdoc_age_18_u": {
       "name": "PID (mdoc) - age verification (18) - untrusted x5c chain",
       "description": "Fordert Vorname, Nachname und die Bestätigung 'age_over_18' aus der PID im ISO mdoc-Format an",
@@ -1488,6 +1849,930 @@
         ]
       }
     },
+    "pid_mdoc_family_name": {
+      "name": "PID (mdoc) - single attribute (family_name) - EU namespace",
+      "description": "Requests single attribute (family_name) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
+            ],
+            "claim_sets": [
+              [ "claim_family_name" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_given_name": {
+      "name": "PID (mdoc) - single attribute (given_name) - EU namespace",
+      "description": "Requests single attribute (given_name) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ],
+            "claim_sets": [
+              [ "claim_given_name" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_birth_date": {
+      "name": "PID (mdoc) - single attribute (birth_date) - EU namespace",
+      "description": "Requests single attribute (birth_date) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_birth_date", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] }
+            ],
+            "claim_sets": [
+              [ "claim_birth_date" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_birth_place": {
+      "name": "PID (mdoc) - single attribute (birth_place) - EU namespace",
+      "description": "Requests single attribute (birth_place) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_birth_place", "path": [ "eu.europa.ec.eudi.pid.1", "birth_place" ] }
+            ],
+            "claim_sets": [
+              [ "claim_birth_place" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_nationality": {
+      "name": "PID (mdoc) - single attribute (nationality) - EU namespace",
+      "description": "Requests single attribute (nationality) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_nationality", "path": [ "eu.europa.ec.eudi.pid.1", "nationality" ] }
+            ],
+            "claim_sets": [
+              [ "claim_nationality" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_person_identifier": {
+      "name": "PID (mdoc) - single attribute (person_identifier) - EU namespace",
+      "description": "Requests single attribute (person_identifier) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_person_identifier", "path": [ "eu.europa.ec.eudi.pid.1", "person_identifier" ] }
+            ],
+            "claim_sets": [
+              [ "claim_person_identifier" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_resident_address": {
+      "name": "PID (mdoc) - single attribute (resident_address) - EU namespace",
+      "description": "Requests single attribute (resident_address) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_resident_address", "path": [ "eu.europa.ec.eudi.pid.1", "resident_address" ] }
+            ],
+            "claim_sets": [
+              [ "claim_resident_address" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_resident_country": {
+      "name": "PID (mdoc) - single attribute (resident_country) - EU namespace",
+      "description": "Requests single attribute (resident_address) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_resident_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] }
+            ],
+            "claim_sets": [
+              [ "claim_resident_country" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_resident_postal_code": {
+      "name": "PID (mdoc) - single attribute (resident_postal_code) - EU namespace",
+      "description": "Requests single attribute (resident_postal_code) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_resident_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] }
+            ],
+            "claim_sets": [
+              [ "claim_resident_postal_code" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_resident_city": {
+      "name": "PID (mdoc) - single attribute (resident_city) - EU namespace",
+      "description": "Requests single attribute (resident_city) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_resident_city", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] }
+            ],
+            "claim_sets": [
+              [ "claim_resident_city" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_resident_street": {
+      "name": "PID (mdoc) - single attribute (resident_street) - EU namespace",
+      "description": "Requests single attribute (resident_street) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_resident_street", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] }
+            ],
+            "claim_sets": [
+              [ "claim_resident_street" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_resident_house_number": {
+      "name": "PID (mdoc) - single attribute (resident_house_number) - EU namespace",
+      "description": "Requests single attribute (resident_house_number) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_resident_house_number", "path": [ "eu.europa.ec.eudi.pid.1", "resident_house_number" ] }
+            ],
+            "claim_sets": [
+              [ "claim_resident_house_number" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_gender": {
+      "name": "PID (mdoc) - single attribute (gender) - EU namespace",
+      "description": "Requests single attribute (gender) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_gender", "path": [ "eu.europa.ec.eudi.pid.1", "gender" ] }
+            ],
+            "claim_sets": [
+              [ "claim_gender" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_family_name_birth": {
+      "name": "PID (mdoc) - single attribute (family_name_birth) - EU namespace",
+      "description": "Requests single attribute (family_name_birth) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_family_name_birth", "path": [ "eu.europa.ec.eudi.pid.1", "family_name_birth" ] }
+            ],
+            "claim_sets": [
+              [ "claim_family_name_birth" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_given_name_birth": {
+      "name": "PID (mdoc) - single attribute (given_name_birth) - EU namespace",
+      "description": "Requests single attribute (given_name_birth) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_given_name_birth", "path": [ "eu.europa.ec.eudi.pid.1", "given_name_birth" ] }
+            ],
+            "claim_sets": [
+              [ "claim_given_name_birth" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_issuance_date": {
+      "name": "PID (mdoc) - single attribute (issuance_date) - PID metadata namespace",
+      "description": "Requests single attribute (issuance_date) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_issuance_date", "path": [ "eu.europa.ec.eudi.pid.metadata.1", "issuance_date" ] }
+            ],
+            "claim_sets": [
+              [ "claim_issuance_date" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_expiry_date": {
+      "name": "PID (mdoc) - single attribute (expiry_date) - PID metadata namespace",
+      "description": "Requests single attribute (expiry_date) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_expiry_date", "path": [ "eu.europa.ec.eudi.pid.metadata.1", "expiry_date" ] }
+            ],
+            "claim_sets": [
+              [ "claim_expiry_date" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_issuing_authority": {
+      "name": "PID (mdoc) - single attribute (issuing_authority) - PID metadata namespace",
+      "description": "Requests single attribute (issuing_authority) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_issuing_authority", "path": [ "eu.europa.ec.eudi.pid.metadata.1", "issuing_authority" ] }
+            ],
+            "claim_sets": [
+              [ "claim_issuing_authority" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_issuing_country": {
+      "name": "PID (mdoc) - single attribute (issuing_country) - PID metadata namespace",
+      "description": "Requests single attribute (issuing_country) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_issuing_country", "path": [ "eu.europa.ec.eudi.pid.metadata.1", "issuing_country" ] }
+            ],
+            "claim_sets": [
+              [ "claim_issuing_country" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_document_number": {
+      "name": "PID (mdoc) - single attribute (document_number) - PID metadata namespace",
+      "description": "Requests single attribute (document_number) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_document_number", "path": [ "eu.europa.ec.eudi.pid.metadata.1", "document_number" ] }
+            ],
+            "claim_sets": [
+              [ "claim_document_number" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_academic_title": {
+      "name": "PID (mdoc) - single attribute (academic_title) - PID domestic namespace",
+      "description": "Requests single attribute (academic_title) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_academic_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] }
+            ],
+            "claim_sets": [
+              [ "claim_academic_title" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_also_known_as": {
+      "name": "PID (mdoc) - single attribute (also_known_as) - PID domestic namespace",
+      "description": "Requests single attribute (academic_title) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_also_known_as", "path": [ "eu.europa.ec.eudi.pid.de.1", "also_known_as" ] }
+            ],
+            "claim_sets": [
+              [ "claim_also_known_as" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_birth_name": {
+      "name": "PID (mdoc) - single attribute (birth_name) - PID domestic namespace",
+      "description": "Requests single attribute (birth_name) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] }
+            ],
+            "claim_sets": [
+              [ "claim_birth_name" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_birth_date2": {
+      "name": "PID (mdoc) - single attribute (birth_date) - PID domestic namespace",
+      "description": "Requests single attribute (birth_date) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_birth_date", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_date" ] }
+            ],
+            "claim_sets": [
+              [ "claim_birth_date" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_place_of_birth": {
+      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace",
+      "description": "Requests single attribute (place_of_birth) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.de.1", "place_of_birth" ] }
+            ],
+            "claim_sets": [
+              [ "claim_place_of_birth" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age12": {
+      "name": "PID (mdoc) - single attribute (age_over_12) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_12) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age12", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_12" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age12" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age13": {
+      "name": "PID (mdoc) - single attribute (age_over_13) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_13) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age13", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_13" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age13" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age14": {
+      "name": "PID (mdoc) - single attribute (age_over_14) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_14) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age14", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_14" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age14" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age16": {
+      "name": "PID (mdoc) - single attribute (age_over_16) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_16) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age16", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_16" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age16" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age18": {
+      "name": "PID (mdoc) - single attribute (age_over_18) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_18) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age18" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age21": {
+      "name": "PID (mdoc) - single attribute (age_over_21) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_21) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age21", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_21" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age21" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_age65": {
+      "name": "PID (mdoc) - single attribute (age_over_65) - PID domestic namespace",
+      "description": "Requests single attribute (age_over_65) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age65", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_65" ] }
+            ],
+            "claim_sets": [
+              [ "claim_age65" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
+    "pid_mdoc_source_document_type": {
+      "name": "PID (mdoc) - single attribute (source_document_type) - PID domestic namespace",
+      "description": "Requests single attribute (source_document_type) from the mdoc PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_source_document_type", "path": [ "eu.europa.ec.eudi.pid.de.1", "source_document_type" ] }
+            ],
+            "claim_sets": [
+              [ "claim_source_document_type" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          [ "pid_mdoc_credential" ]
+        ]
+      }
+    },
     "mdl_mdoc_dp_nd": {
       "name": "mDL (mdoc) - name + driving_privileges (non-domestic)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
@@ -1522,6 +2807,7 @@
     "mdl_mdoc_dp_d": {
       "name": "mDL (mdoc) - name + driving_privileges (domestic)",
       "description": "Fordert Name und Fahrerlaubnisklassen aus dem digitalen Führerschein an.",
+      "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -1812,6 +3098,894 @@
         ] 
       } 
     },
+    "mdl_mdoc_full_nondomestic": { 
+      "name": "mDL (mdoc) - all claims (non-domestic)", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] },
+              { "id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"] },
+              { "id": "claim_birth_place", "path": ["org.iso.18013.5.1", "birth_place"] },
+              { "id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"] },
+              { "id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"] },
+              { "id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"] },
+              { "id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"] },
+              { "id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"] },
+              { "id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"] },
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1", "driving_privileges"] },
+              { "id": "claim_un_distinguishing_sign", "path": ["org.iso.18013.5.1", "un_distinguishing_sign"] },
+              { "id": "claim_age_over_14", "path": ["org.iso.18013.5.1", "age_over_14"] },
+              { "id": "claim_age_over_16", "path": ["org.iso.18013.5.1", "age_over_16"] },
+              { "id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"] },
+              { "id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_full_domestic": { 
+      "name": "mDL (mdoc) - all claims (domestic)", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"] },
+              { "id": "claim_digital_issuedate", "path": ["org.iso.18013.5.1.DE", "digital_issuedate"] },
+              { "id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"] },
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1.DE", "driving_privileges"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_full": { 
+      "name": "mDL (mdoc) - all claims", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] },
+              { "id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"] },
+              { "id": "claim_birth_place", "path": ["org.iso.18013.5.1", "birth_place"] },
+              { "id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"] },
+              { "id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"] },
+              { "id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"] },
+              { "id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"] },
+              { "id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"] },
+              { "id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"] },
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1", "driving_privileges"] },
+              { "id": "claim_un_distinguishing_sign", "path": ["org.iso.18013.5.1", "un_distinguishing_sign"] },
+              { "id": "claim_age_over_14", "path": ["org.iso.18013.5.1", "age_over_14"] },
+              { "id": "claim_age_over_16", "path": ["org.iso.18013.5.1", "age_over_16"] },
+              { "id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"] },
+              { "id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"] },
+              { "id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"] },
+              { "id": "claim_digital_issuedate", "path": ["org.iso.18013.5.1.DE", "digital_issuedate"] },
+              { "id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"] },
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1.DE", "driving_privileges"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_overasking_d": { 
+      "name": "mDL (mdoc) - overasking of declared invalid claim", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "error", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_name_bla.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] },
+              { "id": "claim_bla", "path": ["org.iso.18013.5.1", "bla_bla_bla"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_overasking_u": { 
+      "name": "mDL (mdoc) - overasking of undeclared existing claim", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "error", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_name_bla.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] },
+              { "id": "claim_bla", "path": ["org.iso.18013.5.1", "portrait"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_overasking_u2": { 
+      "name": "mDL (mdoc) - overasking of undeclared fictional claim", 
+      "description": "Fordert alle ISO/IEC 18013-5 Attribute des mobilen Führerscheins an.",
+      "expectedOutcome": "error", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_name_bla.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] },
+              { "id": "claim_bla", "path": ["org.iso.18013.5.1", "bla"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_family_name": { 
+      "name": "mDL (mdoc) - single attribute (family_name)", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_family_name_w_claim_sets": { 
+      "name": "mDL (mdoc) - single attribute (family_name), w/ claim_sets", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }
+            ],
+            "claim_sets": [
+              [ "claim_family_name" ]
+            ]
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_family_name_w_claim_sets_e": { 
+      "name": "mDL (mdoc) - single attribute (family_name), w/ invalid claim_sets", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "error", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }
+            ],
+            "claim_sets": [
+              [ "claim_bla" ]
+            ]
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_family_name_w_credential_sets": { 
+      "name": "mDL (mdoc) - single attribute (family_name), w/ credential_sets", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_full_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_family_name_w_credential_sets_e": { 
+      "name": "mDL (mdoc) - single attribute (family_name), w/ invalöid credential_sets", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "error", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_family_name_w_credential_sets_claim_sets": { 
+      "name": "mDL (mdoc) - single attribute (family_name), w/ credential_sets + claim_sets", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] }
+            ],
+            "claim_sets": [
+              [ "claim_family_name" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_full_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_name_w_credential_sets_claim_sets": { 
+      "name": "mDL (mdoc) - name, w/ credential_sets + claim_sets", 
+      "description": "Fordert family_name aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] }
+            ],
+            "claim_sets": [
+              [ "claim_family_name" ],
+              [ "claim_given_name" ],
+              [ "claim_family_name", "claim_given_name" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_full_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_given_name": { 
+      "name": "mDL (mdoc) - single attribute (given_name)", 
+      "description": "Fordert given_name aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] }
+            ],
+            "claim_sets": [
+              [ "claim_given_name" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_birth_date": { 
+      "name": "mDL (mdoc) - single attribute (birth_date)", 
+      "description": "Fordert birth_date aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"] }
+            ],
+            "claim_sets": [
+              [ "claim_birth_date" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_birth_place": { 
+      "name": "mDL (mdoc) - single attribute (birth_place)", 
+      "description": "Fordert birth_place aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_birth_place", "path": ["org.iso.18013.5.1", "birth_place"] }
+            ],
+            "claim_sets": [
+              [ "claim_birth_place" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_issue_date": { 
+      "name": "mDL (mdoc) - single attribute (issue_date)", 
+      "description": "Fordert issue_date aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"] }
+            ],
+            "claim_sets": [
+              [ "claim_issue_date" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_expiry_date": { 
+      "name": "mDL (mdoc) - single attribute (expiry_date)", 
+      "description": "Fordert expiry_date aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"] }
+            ],
+            "claim_sets": [
+              [ "claim_expiry_date" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_issuing_country": { 
+      "name": "mDL (mdoc) - single attribute (issuing_country)", 
+      "description": "Fordert issuing_country aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"] }
+            ],
+            "claim_sets": [
+              [ "claim_issuing_country" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_issuing_authority": { 
+      "name": "mDL (mdoc) - single attribute (issuing_authority)", 
+      "description": "Fordert issuing_authority aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"] }
+            ],
+            "claim_sets": [
+              [ "claim_issuing_authority" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_document_number": { 
+      "name": "mDL (mdoc) - single attribute (document_number)", 
+      "description": "Fordert document_number aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"] }
+            ],
+            "claim_sets": [
+              [ "claim_document_number" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_portrait": { 
+      "name": "mDL (mdoc) - single attribute (portrait)", 
+      "description": "Fordert document_number aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"] }
+            ],
+            "claim_sets": [
+              [ "claim_portrait" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_driving_privileges": { 
+      "name": "mDL (mdoc) - single attribute (driving_privileges)", 
+      "description": "Fordert driving_privileges aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1", "driving_privileges"] }
+            ],
+            "claim_sets": [
+              [ "claim_driving_privileges" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_un_distinguishing_sign": { 
+      "name": "mDL (mdoc) - single attribute (un_distinguishing_sign)", 
+      "description": "Fordert un_distinguishing_sign aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_un_distinguishing_sign", "path": ["org.iso.18013.5.1", "un_distinguishing_sign"] }
+            ],
+            "claim_sets": [
+              [ "claim_un_distinguishing_sign" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_age14": { 
+      "name": "mDL (mdoc) - single attribute (age_over_14)", 
+      "description": "Fordert age_over_14 aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_age_over_14", "path": ["org.iso.18013.5.1", "age_over_14"] }
+            ],
+            "claim_sets": [
+              [ "claim_age_over_14" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_age16": { 
+      "name": "mDL (mdoc) - single attribute (age_over_16)", 
+      "description": "Fordert age_over_16 aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_age_over_16", "path": ["org.iso.18013.5.1", "age_over_16"] }
+            ],
+            "claim_sets": [
+              [ "claim_age_over_16" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_age18": { 
+      "name": "mDL (mdoc) - single attribute (age_over_18)", 
+      "description": "Fordert age_over_18 aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"] }
+            ],
+            "claim_sets": [
+              [ "claim_age_over_18" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_age21": { 
+      "name": "mDL (mdoc) - single attribute (age_over_21)", 
+      "description": "Fordert age_over_21 aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"] }
+            ],
+            "claim_sets": [
+              [ "claim_age_over_21" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_digital_issuer": { 
+      "name": "mDL (mdoc) - single attribute (digital_issuer)", 
+      "description": "Fordert digital_issuer aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"] }
+            ],
+            "claim_sets": [
+              [ "claim_digital_issuer" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_digital_issuedate": { 
+      "name": "mDL (mdoc) - single attribute (digital_issuedate)", 
+      "description": "Fordert digital_issuedate aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_digital_issuedate", "path": ["org.iso.18013.5.1.DE", "digital_issuedate"] }
+            ],
+            "claim_sets": [
+              [ "claim_digital_issuedate" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_portrait_present": { 
+      "name": "mDL (mdoc) - single attribute (portrait_present)", 
+      "description": "Fordert portrait_present aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"] }
+            ],
+            "claim_sets": [
+              [ "claim_portrait_present" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
+    "mdl_mdoc_driving_privileges_domestic": { 
+      "name": "mDL (mdoc) - single attribute (driving_privileges) / domestic namespace", 
+      "description": "Fordert driving_privileges (domestic) aus der mDL an",
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1.DE", "driving_privileges"] }
+            ],
+            "claim_sets": [
+              [ "claim_driving_privileges" ]
+            ]
+          } 
+        ],
+        "credential_sets": [
+          [ "mdl_credential" ]
+        ]
+      } 
+    },
     "pid_sdjwt_malformed": {
       "name": "PID (SD-JWT) - missing nonce field",
       "description": "Testet die Ablehnung durch die Wallet, wenn das Pflichtfeld 'nonce' im Request Object fehlt.",
@@ -1901,6 +4075,150 @@
             "meta": { "vct_values": ["urn:eudi:pid:de:1"] },
             "claims": [ { "path": ["given_name"] } ]
           }
+        ]
+      }
+    },
+    "pid_sdjwt_crs_test": { 
+      "name": "PID (SD-JWT) - mandatory & optional entry in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_required", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["given_name"] }, 
+              { "path": ["family_name"] } 
+            ] 
+          }, 
+          { 
+            "id": "pid_optional", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["age_equal_or_over", "18"] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { "options": [ ["pid_required"] ], "required": true }, 
+          { "options": [ ["pid_optional"] ], "required": false } 
+        ] 
+      }
+    },
+    "pid_sdjwt_crs_test2": { 
+      "name": "PID (SD-JWT) - mandatory entries in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_required", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["given_name"] }, 
+              { "path": ["family_name"] } 
+            ] 
+          }, 
+          { 
+            "id": "pid_optional", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["age_equal_or_over", "18"] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { "options": [ ["pid_required"] ], "required": true }, 
+          { "options": [ ["pid_optional"] ], "required": true } 
+        ] 
+      }
+    },
+    "pid_sdjwt_crs_test3": { 
+      "name": "PID (SD-JWT) - optional entries in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "pid_required", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["given_name"] }, 
+              { "path": ["family_name"] } 
+            ] 
+          }, 
+          { 
+            "id": "pid_optional", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
+              { "path": ["age_equal_or_over", "18"] } 
+            ] 
+          } 
+        ], 
+        "credential_sets": [ 
+          { "options": [ ["pid_required"] ] }, 
+          { "options": [ ["pid_optional"] ] } 
+        ] 
+      }
+    },
+    "pid_sdjwt_crs_test4": {
+      "name": "PID (SD-JWT) - optional entries in credential_sets", 
+      "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
+      "expectedOutcome": "success", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
+      }, 
+      "dcql_query": {
+        "credentials": [
+          {
+            "format": "dc+sd-jwt",
+            "meta": {
+              "vct_values": [ "urn:eudi:pid:de:1" ]
+            },
+            "id": "required_claims",
+            "claims": [
+              { "path": [ "age_equal_or_over", "18" ] }
+            ]
+          },
+          {
+            "format": "dc+sd-jwt",
+            "meta": {
+              "vct_values": [ "urn:eudi:pid:de:1" ]
+            },
+            "id": "optional_claims",
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "options": [ [ "required_claims" ] ], "required": true },
+          { "options": [ [ "optional_claims" ] ], "required": false }
         ]
       }
     },
@@ -2071,7 +4389,7 @@
     },
     "multi_name4": {
       "name": "Multi-credential ID (PID SD-JWT & PID MDOC & Employee ID & mDL)",
-      "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
+      "description": "Requests given_name + family_name from 4 mandatory credentials (PID SD-JWT, PID mdoc, Employee ID & mDL)",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
@@ -2134,7 +4452,7 @@
     },
     "multi_name5": {
       "name": "Multi-credential ID (PID SD-JWT / PID MDOC & Employee ID & mDL)",
-      "description": "Fragt given_name und family_name verpflichtend aus allen drei Credentials (PID, Employee ID und mDL) gleichzeitig ab.",
+      "description": "Requests given_name + family_name from 3 mandatory credentials (PID, Employee ID & mDL)",
       "expectedOutcome": "success",
       "certs": { 
         "accessCertificate": "certs/access_certificate_03.cer", 
@@ -2199,7 +4517,7 @@
     },
     "pid_scope": { 
       "name": "Scope test", 
-      "description": "Fordert die PID unter Verwendung des 'scope'-Parameters anstelle einer 'dcql_query' an", 
+      "description": "Requests PID by using the 'scope' parameter instead of a DCQL query", 
       "expectedOutcome": "error",
       "certs": { 
         "accessCertificate": "certs/access_certificate.pem", 

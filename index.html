@@ -196,6 +196,7 @@
                         <table>
                             <thead>
                                 <tr>
+                                    <th>Credential ID</th>
                                     <th>Attribute</th>
                                     <th>Value</th>
                                     <th>Salt</th>
@@ -335,13 +336,12 @@
         return rows;
     }
 
-    function renderDynamicClaims(claims) {
-        const tbody = document.getElementById('dynamic-claims-body');
-        tbody.innerHTML = '';
-        const rows = flattenClaims(claims || {});
-
+    function appendClaimRows(tbody, claimsObj) {
+        const rows = flattenClaims(claimsObj || {});
         if (rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="2">No claims transmitted</td></tr>';
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td colspan="2">No claims transmitted</td>';
+            tbody.appendChild(tr);
             return;
         }
 
@@ -366,6 +366,37 @@
             tr.appendChild(tdVal);
             tbody.appendChild(tr);
         });
+    }
+
+    function renderDynamicClaims(claims, presentations) {
+        const tbody = document.getElementById('dynamic-claims-body');
+        tbody.innerHTML = '';
+
+        const presEntries = presentations && typeof presentations === 'object'
+            ? Object.entries(presentations)
+            : [];
+        const hasMultiple = presEntries.length > 1 || presEntries.some(([, val]) => Array.isArray(val) && val.length > 1);
+
+        if (hasMultiple) {
+            presEntries.forEach(([credId, val]) => {
+                const list = Array.isArray(val) ? val : [val];
+                list.forEach((item, idx) => {
+                    const label = list.length > 1 ? `${credId} #${idx + 1}` : credId;
+                    const fmtBadge = item && item.format
+                        ? ` <span class="badge" style="margin-left: 6px;">${escapeHtml(item.format)}</span>`
+                        : '';
+                    const groupTr = document.createElement('tr');
+                    groupTr.className = 'claim-group-row';
+                    groupTr.innerHTML = `<td colspan="2">Credential: <code>${escapeHtml(label)}</code>${fmtBadge}</td>`;
+                    tbody.appendChild(groupTr);
+
+                    appendClaimRows(tbody, item && item.claims ? item.claims : {});
+                });
+            });
+            return;
+        }
+
+        appendClaimRows(tbody, claims || {});
     }
 
     function loadScenarios() {
@@ -715,23 +746,26 @@
         if (data.isEncrypted) {
             transportBadge.className = 'badge badge-ok';
             transportBadge.textContent = 'JWE encrypted (direct_post.jwt)';
-            transportDesc.textContent = 'Response was transmitted via encrypted JWE';
+            transportDesc.textContent = 'Response has been transmitted as JWE (ecnrypted)';
         } else {
             transportBadge.className = 'badge badge-warn';
             transportBadge.textContent = 'Unencrypted (direct_post)';
-            transportDesc.textContent = 'Response was transmitted as unencrypted plain text';
+            transportDesc.textContent = 'Reponse has been transmitted unencrypted (plain text)';
         }
 
-        renderDynamicClaims(data.claims || {});
+        renderDynamicClaims(data.claims || {}, data.presentations);
 
-        const isMdoc = data.format === 'ISO mdoc';
-        if (isMdoc) {
-            document.getElementById('sd-jwt-audit').classList.add('hidden');
-            document.getElementById('mdoc-audit').classList.remove('hidden');
-        } else {
-            document.getElementById('sd-jwt-audit').classList.remove('hidden');
-            document.getElementById('mdoc-audit').classList.add('hidden');
+        const formatsList = Array.isArray(data.formats) && data.formats.length > 0
+            ? data.formats
+            : (data.format ? [data.format] : []);
+        const hasMdoc = formatsList.some(f => f === 'ISO mdoc' || String(f).includes('ISO mdoc'));
+        const hasSdJwt = formatsList.some(f => f === 'SD-JWT VC' || String(f).includes('SD-JWT VC'))
+            || (!hasMdoc && (data.integrityLog || []).length > 0);
 
+        document.getElementById('mdoc-audit').classList.toggle('hidden', !hasMdoc);
+        document.getElementById('sd-jwt-audit').classList.toggle('hidden', !hasSdJwt);
+
+        if (hasSdJwt) {
             const tbody = document.getElementById('sd-disclosure-table-body');
             tbody.innerHTML = '';
             const revealedHashes = new Set();
@@ -739,11 +773,13 @@
                 const decoded = item.decoded || [];
                 revealedHashes.add(item.hash);
                 const tr = document.createElement('tr');
+                const credId = item.credentialId || '-';
                 const salt = decoded[0] || 'N/A';
                 const key = decoded[1] || 'N/A';
                 const rawVal = decoded[2];
                 const valStr = typeof rawVal === 'object' ? JSON.stringify(rawVal) : (rawVal ?? 'N/A');
                 tr.innerHTML = `
+                    <td class="mono-small">${escapeHtml(credId)}</td>
                     <td>${escapeHtml(key)}</td>
                     <td>${escapeHtml(valStr)}</td>
                     <td class="mono-small">${escapeHtml(salt)}</td>
@@ -754,7 +790,7 @@
 
             const hiddenCount = (data.rawSdList || []).filter(h => !revealedHashes.has(h)).length;
             document.getElementById('sd-hidden-summary').textContent =
-                hiddenCount > 0 ? `${hiddenCount} additional hashes undisclosed by wallet` : 'No undisclosed hashes';
+                hiddenCount > 0 ? `${hiddenCount} additional hashes not disclosed by wallet` : 'No undisclosed hashes';
         }
 
         document.getElementById('raw-json-output').textContent = JSON.stringify(data, null, 2);
