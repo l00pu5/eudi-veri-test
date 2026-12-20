@@ -4149,7 +4149,7 @@
       }
     },
     "pid_sdjwt_crs_test3": { 
-      "name": "PID (SD-JWT) - optional entries in credential_sets", 
+      "name": "PID (SD-JWT) - non-optional entries in credential_sets", 
       "description": "Fragt Vor- und Nachname verpflichtend sowie Geburtsdatum und Wohnort optional aus derselben deutschen PID (SD-JWT) ab", 
       "expectedOutcome": "success", 
       "certs": { 
