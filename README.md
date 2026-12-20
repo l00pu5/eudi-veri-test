@@ -58,6 +58,8 @@ If a user-defined URL shall be provided:
 ngrok http 3000 --url https://abc.de --host-header=rewrite
 ```
 
+**ATTENTION**: using `--host-header=rewrite` may break issuance due to HTU mismatch, so use with caution
+
 If no user-defined URL can be provided (e.g. free ngrok plan):
 ```bash
 ngrok http 3000 --host-header=rewrite
@@ -78,6 +80,7 @@ WIP
 | pid_sdjwt_full | Requests all claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_full_opt | Requests all claims from the PID (SD-JWT) in groups via claim_sets | PID (SD-JWT) | tbd | N/A
 | pid_sdjwt_full2 | Requests all claims from the PID (SD-JWT) w/ invalid claim | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_full3 | Requests all claims from the PID (SD-JWT) w/ age_13 | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_given_name | Requests a single claim (given_name) from the PID (SD-JWT) | PID (SD-JWT) | given_name | N/A |
 | pid_sdjwt_family_name | Requests a single claim (family_name) from the PID (SD-JWT) | PID (SD-JWT) | family_name | N/A |
 | pid_sdjwt_title | Requests a single claim (title) from the PID (SD-JWT) | PID (SD-JWT) | title | N/A |
@@ -94,6 +97,7 @@ WIP
 | pid_sdjwt_ia | Requests a single claim (issuing_authority) from the PID (SD-JWT) | PID (SD-JWT) | issuing_authority | N/A |
 | pid_sdjwt_ic | Requests a single claim (issuing_country) from the PID (SD-JWT) | PID (SD-JWT) | issuing_country | N/A |
 | pid_sdjwt_a12 | Requests a single claim (age_equal_or_over.12) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.12 | N/A |
+| pid_sdjwt_a13 | Requests a single claim (age_equal_or_over.13) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.13 | N/A |
 | pid_sdjwt_a14 | Requests a single claim (age_equal_or_over.14) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.14 | N/A |
 | pid_sdjwt_a16 | Requests a single claim (age_equal_or_over.16) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.16 | N/A |
 | pid_sdjwt_a18 | Requests a single claim (age_equal_or_over.18) from the PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over.18 | N/A |
@@ -114,12 +118,14 @@ WIP
 | pid_sdjwt_aki | Requests multiple claims from the PID (SD-JWT) with aki | PID (SD-JWT) | tbd | Tests aki |
 | pid_sdjwt_claim_sets | Requests multiple claims from the PID (SD-JWT) with claim_sets | PID (SD-JWT) | tbd | Tests claim_sets; renewed certs are needed |
 | pid_sdjwt_multiple | Requests muötiple claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_multiple2 | Requests muötiple claims from the PID (SD-JWT); redundant IDs in claims | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_age18_values | Requests age_over_18 from the PID (SD-JWT); tests values | PID (SD-JWT) | age_equal_or_over.18 | Tests 'values' filtering |
 | pid_sdjwt_fname_values | Requests given_name from the PID (SD-JWT); tests values | PID (SD-JWT) | given_name | Tests 'values' filtering |
 | pid_sdjwt_fname_values_negative | Requests given_name from the PID (SD-JWT); tests values with a negative case | PID (SD-JWT) | given_name | Tests 'values' with negative filtering criteria |
 | pid_sdjwt_invalid | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Overasking test case; improper declaration on WPRRC |
 | pid_sdjwt_invalid2 | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Error test case (invalid claim name) w/ credential_sets |
 | pid_sdjwt_invalid2_no_cs | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Error test case (invaid claim name) w/o credential_sets |
+| pid_sdjwt_invalid2_cls | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Grouping via claim_sets |
 | pid_sdjwt_address | Requests address array from the PID (SD-JWT) | PID (SD-JWT) | address | N/A |
 | pid_sdjwt_address2 | Requests individual claims from the address array from the PID (SD-JWT) | PID (SD-JWT) | address.country, address.locality | N/A |
 | pid_sdjwt_address | Requests address array from the PID (SD-JWT), alternative method | PID (SD-JWT) | address | N/A |
@@ -128,6 +134,7 @@ WIP
 | pid_mdoc_invalid | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Overasking test case; improper declaration on WPRRC |
 | pid_mdoc_invalid2 | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invalid claim name) w/ credential_sets |
 | pid_mdoc_invalid2_no_cs | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invaid claim name) w/o credential_sets |
+| pid_mdoc_invalid2_cls | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Grouping via claim_sets |
 | pid_mdoc_age_18_u | Requests name + age from the PID (mdoc), untrusted x5c chain | PID (mdoc) | family_name, given_name, age_over_18 | Untrusted x5c chain |
 | pid_mdoc_family_name | Requests family_name from the PID (mdoc) | PID (mdoc) | family_name | N/A |
 | pid_mdoc_given_name | Requests given_name from the PID (mdoc) | PID (mdoc) | given_name | N/A |
@@ -207,6 +214,9 @@ WIP
 | pid_sdjwt_malformed3 | Requests claims from the PID (SD-JWT), declared an invalid 'typ' header field value | PID (SD-JWT) | given_name | Error test case |
 | pid_sdjwt_malformed4 | Requests claims from the PID (SD-JWT), declared in invalid 'response_mode' | PID (SD-JWT) | given_name | Error test case |
 | pid_sdjwt_crs_test | Requests attributes from the PID (SD-JWT) via option + non-optional credential_sets entries | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_crs_test2 | Requests attributes from the PID (SD-JWT), both entries in credential_sets are mandatory (explicit) | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_crs_test3 | Requests attributes from the PID (SD-JWT), both entries in credential_sets are mandatory (implicit) | PID (SD-JWT) | tbd | N/A |
+| pid_sdjwt_crs_test4 | Requests attributes from the PID (SD-JWT) via option + non-optional credential_sets entries | PID (SD-JWT) | tbd | N/A |
 | multi_name | Requests name from multiple credentials | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
 | multi_name2 | Requests name from multiple credentials | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
 | multi_name3 | Requests name from multiple credentials (all credentials are mandatory) | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, fanily_name | N/A |
@@ -355,3 +365,18 @@ WIP
 
 -> TODO: check valid mdoc PID claims and mark error cases
 -> TODO: add variant of single PID claims (SD-JWT + mdoc) w/o credential_sets option
+
+-> TODO: add variants with credential_sets and implicitly mandatory entries
+-> TODO: add variants with credential_sets and explicitly mandatory entires
+-> TODO: add variants with credential_sets and single optional entry
+
+-> TODO: request single invalid claim from PID
+  - add variant for SD-JWT PID
+  - add variant for mdoc PID
+  - add variant w/ claim_sets & credential_sets
+  - add variant w/ claim_sets
+  - add variant w/ credential_sets
+
+-> TODO: pid_sdjwt_multiple2
+  - add variant with claim_sets that doesn't touch the redundant ID
+  - add variant with claim_sets that inludes the redundant ID
