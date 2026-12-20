@@ -55,12 +55,12 @@ podman compuse up -d --build
 
 If a user-defined URL shall be provided:
 ```bash
-ngrok http 3000 --url https://abc.de
+ngrok http 3000 --url https://abc.de --host-header=rewrite
 ```
 
 If no user-defined URL can be provided (e.g. free ngrok plan):
 ```bash
-ngrok http 3000
+ngrok http 3000 --host-header=rewrite
 ```
 
 ## Aux Tools
