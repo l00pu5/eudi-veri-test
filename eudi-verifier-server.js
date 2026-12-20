@@ -2470,8 +2470,9 @@ app.post('/api/issuance/credential', (req, res) => {
   const credentialRequest = parseCredentialRequestPayload(req.body, demoIssuerKeys.privateKey);
   console.log("🔎 credential request:", credentialRequest);
   const protocol = req.headers["x-forwarded-proto"] || req.protocol() || "https";
-  const host = req.headers["host"] || req.get("host");
-  const expectedHtu = `${protocol}://${host}/api/issuance/credential`;
+  const host = req.headers["x-forwarded-host"] || req.headers["host"] || req.get("host");
+  const baseUrl = (ISSUER_CONFIG.publicUrl && !ISSUER_CONFIG.publicUrl.includes('localhost')) ? ISSUER_CONFIG.publicUrl.replace(/\/$/, '') : `${protocol}://${host}`;
+  const expectedHtu = `${base64url}/api/issuance/credential`;
 
   const credResult = pidIssuer.verifyCredentialRequest({
     authHeader: authHeader,
