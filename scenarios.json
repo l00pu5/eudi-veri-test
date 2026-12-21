@@ -2683,9 +2683,9 @@
       }
     },
     "pid_mdoc_place_of_birth": {
-      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace",
+      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace; incorrect structure of credential_sets",
       "description": "Requests a single attribute (place_of_birth) from the PID (mdoc)",
-      "expectedOutcome": "success",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -2706,7 +2706,123 @@
           }
         ],
         "credential_sets": [
-          [ "pid_mdoc_credential" ]
+          [ "pid_mdoc_credential" ] 
+        ]
+      }
+    },
+    "pid_mdoc_place_of_birth2": {
+      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace; incorrect claim path",
+      "description": "Requests a single attribute (place_of_birth) from the PID (mdoc); incorrect claim path",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.de.1", "place_of_birth" ] }
+            ],
+            "claim_sets": [
+              [ "claim_place_of_birth" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_mdoc_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_place_of_birth3": {
+      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace; incorrect claim path w/o credential_sets",
+      "description": "Requests a single attribute (place_of_birth) from the PID (mdoc); incorrect claim path w/o credential_sets",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.de.1", "place_of_birth" ] }
+            ],
+            "claim_sets": [
+              [ "claim_place_of_birth" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_place_of_birth3b": {
+      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace; incorrect claim path w/o credential_sets, incorrect id in claim_sets",
+      "description": "Requests a single attribute (place_of_birth) from the PID (mdoc); incorrect claim path w/o credential_sets, incorrect id in claim_sets",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.de.1", "place_of_birth" ] }
+            ],
+            "claim_sets": [
+              [ "c_place_of_birth" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_place_of_birth4": {
+      "name": "PID (mdoc) - single attribute (place_of_birth) - PID domestic namespace",
+      "description": "Requests a single attribute (place_of_birth) from the PID (mdoc)",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] }
+            ],
+            "claim_sets": [
+              [ "claim_place_of_birth" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "purpose": "Identification",
+            "options": [
+              [ "pid_mdoc_credential" ]
+            ]
+          }
         ]
       }
     },

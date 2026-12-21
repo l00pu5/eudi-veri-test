@@ -158,7 +158,11 @@ WIP
 | pid_mdoc_also_known_as | Requests also_known_as from the PID (mdoc) | PID (mdoc) | also_known_as | N/A |
 | pid_mdoc_birth_name | Requests birth_name from the PID (mdoc) | PID (mdoc) | birth_name | N/A |
 | pid_mdoc_birth_date2 | Requests birth_date from the PID (mdoc) | PID (mdoc) | birth_date | N/A |
-| pid_mdoc_place_of_birth | Requests place_of_birth from the PID | PID (mdoc) | place_of_birth | N/A |
+| pid_mdoc_place_of_birth | Requests place_of_birth from the PID (mdoc) | PID (mdoc) | place_of_birth | Error test case (incorrect credential_sets declaration) |
+| pid_mdoc_place_of_birth2 | Requests place_of_birth from the PID (mdoc) | PID (mdoc) | place_of_birth | Error test case (incorrect claim path) |
+| pid_mdoc_place_of_birth3 | Requests place_of_birth from the PID (mdoc) | PID (mdoc) | place_of_birth | Error test case (incorrect claim path w/o credential sets) |
+| pid_mdoc_place_of_birth3b | Requests place_of_birth from the PID (mdoc) | PID (mdoc) | place_of_birth | Error test case (incorrect claim path w/o credential sets & incorrect id in claim_sets) |
+| pid_mdoc_place_of_birth4 | Requests place_of_birth from the PID | PID (mdoc) | place_of_birth | N/A |
 | pid_mdoc_age12 | Requests age_over_12 from the PID (mdoc) | PID (mdoc) | age_over_12 | N/A |
 | pid_mdoc_age13 | Requests age_over_13 from the PID (mdoc) | PID (mdoc) | age_over_13 | N/A |
 | pid_mdoc_age14 | Requests age_over_14 from the PID (mdoc) | PID (mdoc) | age_over_14 | N/A |
