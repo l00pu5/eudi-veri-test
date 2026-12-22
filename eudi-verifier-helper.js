@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const zlib = require("zlib");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LIGHTWEIGHT CBOR-CODEC (RFC 8949)
@@ -341,6 +342,11 @@ class EUDIVerifier {
     this.expectedNonce = config.expectedNonce;
     this.trustedIssuerKeys = config.trustedIssuerKeys || [];
     this.trustedWalletKeys = config.trustedWalletKeys || [];
+    this.requireRevocationInfo = config.requireRevocationInfo === true || process.env.REQUIRE_REVOCATION_INFO === 'true';
+    this.allowOfflineRevocation = config.allowOfflineRevocation === true || process.env.ALLOW_OFFLINE_REVOCATION === 'true';
+    this.statusListTimeoutMs = config.statusListTimeoutMs || parseInt(process.env.TSL_TIMEOUT_MS || '5000', 10);
+    this.fetchStatusList = typeof config.fetchStatusList === 'function' ? config.fetchStatusList : null;
+    this.statusListCache = config.statusListCache instanceof Map ? config.statusListCache : new Map();
   }
 
   _mergeClaims(target, source) {
@@ -427,6 +433,7 @@ class EUDIVerifier {
       formats: [],
       integrityLog: [],
       rawSdList: [],
+      revocationDetails: [],
       issuerAki: null,
       issuerCertChain: [],
       verifiedPillars: {
@@ -470,6 +477,7 @@ class EUDIVerifier {
             format: 'unknown',
             integrityLog: [],
             rawSdList: [],
+            revocationDetails: null,
             errors: [],
             verifiedPillars: {
               issuerAuthenticity: false,
@@ -499,6 +507,11 @@ class EUDIVerifier {
           for (const logItem of subResult.integrityLog) {
             result.integrityLog.push({ ...logItem, credentialId: credentialId });
           }
+
+          if (subResult.revocationDetails) {
+            result.revocationDetails.push({ credentialId: credentialId, ...subResult.revocationDetails });
+          }
+
           for (const sdHash of subResult.rawSdList) {
             if (!result.rawSdList.includes(sdHash)) {
               result.rawSdList.push(sdHash);
@@ -666,8 +679,195 @@ class EUDIVerifier {
     }
   }
 
-  async _checkRevocationStatus(statusClaim) {
-    return true;
+  async _fetchStatusListToken(uri) {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const cached = this.statusListCache.get(uri);
+    if (cached && cached.expiresAt > nowSec) {
+      return cached.token;
+    }
+
+    let rawToken;
+    if (this.fetchStatusList) {
+      rawToken = await this.fetchStatusList(uri);
+    } else {
+      const response = await fetch(uri, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/statuslist+jwt, application/statuslist+cwt, application/jwt, application/json, */*'
+        },
+        signal: AbortSignal.timeout(this.statusListTimeoutMs)
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} while fetching TSL (${uri}).`);
+      }
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      if (contentType.includes('statuslist+cwt') || contentType.includes('cbor') || contentType.includes('octet-stream')) {
+        const arrBuf = await response.arrayBuffer();
+        rawToken = Buffer.from(arrBuf);
+      } else {
+        rawToken = (await response.text()).trim();
+      }
+    }
+
+    return rawToken;
+  }
+
+  _parseAndVerifyStatusList(rawToken, uri) {
+    const nowSec = Math.floor(Date.now() / 1000);
+
+    if (Buffer.isBuffer(rawToken)) {
+      // COSE_Sign1 CWT struct: [protected, unprotected, payload, signature]
+      const cose = decodeCBOR(rawToken);
+      if (!Array.isArray(cose) || cose.length < 3) {
+        throw new Error('Invalid CWT/COSE_Sign1 status list format');
+      }
+      const payloadBuf = Buffer.isBuffer(cose[2]) ? cose[2] : Buffer.from(cose[2]);
+      const payload = decodeCBOR(payloadBuf);
+      const exp = payload.exp ?? payload[4];
+      if (typeof exp === 'number' && nowSec > exp) {
+        throw new Error(`TSL (${uri}) is expired (exp: ${exp}).`);
+      }
+      const statusList = payload.status_list || payload[65533];
+      if (!statusList || !statusList.lst) {
+        throw new Error('CWT Status List does not contain status_list.lst field');
+      }
+      const ttl = typeof payload.ttl === 'number' ? payload.ttl : (typeof payload[65534] === 'number' ? payload[65534] : 300);
+      const cacheUntil = typeof exp === 'number' ? Math.min(exp, nowSec + ttl) : (nowSec + ttl);
+      return {
+        bits: Number(statusList.bits || 1),
+        lst: statusList.lst,
+        cacheUntil
+      };
+    }
+
+    let tokenStr = typeof rawToken === 'string' ? rawToken.trim() : '';
+    if (tokenStr.startsWith('{')) {
+      try {
+        const jsonObj = JSON.parse(tokenStr);
+        if (jsonObj.status_list && jsonObj.status_list.lst) {
+          return {
+            bits: Number(jsonObj.status_list.bits || 1),
+            lst: jsonObj.status_list.lst,
+            cacheUntil: nowSec + (typeof jsonObj.ttl === 'number' ? jsonObj.ttl : 300)
+          };
+        }
+      } catch (e) { }
+    }
+
+    const parts = tokenStr.split('.');
+    if (parts.length !== 3) {
+      throw new Error(`Invalid TSL JWT format from ${uri}`);
+    }
+
+    const header = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+
+    if (typeof payload.exp === 'number' && nowSec > payload.exp) {
+      throw new Error(`TSL (${uri}) is expired (exp: ${payload.exp}).`);
+    }
+
+    // status list signature check via x5c or trustedIssuerKeys
+    this._verifyIssuerSignature(tokenStr, header);
+
+    if (!payload.status_list || !payload.status_list.lst) {
+      throw new Error(`TSL (${uri}) does not contain status_list.lst field`);
+    }
+
+    const ttl = typeof payload.ttl === 'number' ? payload.ttl : 300;
+    const cacheUntil = typeof payload.exp === 'number' ? Math.min(payload.exp, nowSec + ttl) : (nowSec + ttl);
+
+    return {
+      bits: Number(payload.status_list.bits || 1),
+      lst: payload.status_list.lst,
+      cacheUntil
+    };
+  }
+
+  _extractStatusFromBitstring(lst, bits, idx) {
+    if (![1, 2, 4, 8].includes(bits)) {
+      throw new Error(`Unsupported bit width in TSL: ${bits}`);
+    }
+    if (!Number.isInteger(idx) || idx < 0) {
+      throw new Error(`Invalid TSL index (idx): ${idx}`);
+    }
+
+    const compressed = Buffer.isBuffer(lst) ? lst : Buffer.from(lst, 'base64url');
+    const decompressed = zlib.inflateSync(compressed);
+
+    const byteIndex = Math.floor((idx * bits) / 8);
+    if (byteIndex >= decompressed.length) {
+      throw new Error(`Status list index ${idx} outside of bit list (length: ${decompressed.length} bytes)`);
+    }
+
+    const bitOffset = (idx * bits) % 8;
+    const mask = (1 << bits) - 1;
+    return (decompressed[byteIndex] >> bitOffset) & mask;
+  }
+
+  async _checkRevocationStatus(statusClaim, resultTarget = null) {
+    if (!statusClaim || !statusClaim.status_list) {
+      if (this.requireRevocationInfo) {
+        throw new Error('Credential does not contain status.status_list claim for revocation check');
+      }
+      console.log('[VERI] revocation check: no status.status_list claim found; skipping check');
+      if (resultTarget) {
+        resultTarget.revocationDetails = { checked: false, status: 'NOT_PRESENT' };
+      }
+      return true;
+    }
+
+    const { uri, idx } = statusClaim.status_list;
+    if (!uri || typeof uri !== 'string' || idx === undefined || idx === null) {
+      throw new Error('Invalid status_list claim: uri or idx missing');
+    }
+
+    let rawToken;
+    try {
+      rawToken = await this._fetchStatusListToken(uri);
+    } catch (fetchErr) {
+      if (this.allowOfflineRevocation) {
+        console.warn(`[VERI] revocation check warning: ${fetchErr.message}`);
+        if (resultTarget) {
+          resultTarget.revocationDetails = { checked: false, status: 'OFFLINE_SKIPPED', uri, idx, error: fetchErr.message };
+        }
+        return true;
+      }
+      throw fetchErr;
+    }
+
+    const parsed = this._parseAndVerifyStatusList(rawToken, uri);
+    this.statusListCache.set(uri, { token: rawToken, expiresAt: parsed.cacheUntil });
+
+    const statusCode = this._extractStatusFromBitstring(parsed.lst, parsed.bits, idx);
+    const statusLabels = {
+      0: 'VALID',
+      1: 'INVALID',
+      2: 'SUSPENDED'
+    };
+    const statusLabel = statusLabels[statusCode] || `STATUS_${statusCode}`;
+
+    if (resultTarget) {
+      resultTarget.revocationDetails = {
+        checked: true,
+        status: statusLabel,
+        statusCode,
+        uri,
+        idx,
+        bits: parsed.bits
+      };
+    }
+
+    if (statusCode === 0) {
+      console.log(`[VERI] TSL check succeeded (VALID, uri=${uri}, idx=${idx})`);
+      return true;
+    }
+    if (statusCode === 1) {
+      throw new Error(`Credential has been revoked (TSL status: INVALID/REVOKED, idx=${idx})`);
+    }
+    if (statusCode === 2) {
+      throw new Error(`Credential locked temporarily (TSL status: SUSPENDED, idx=${idx})`);
+    }
+    throw new Error(`Credential does not have valid TSL status (${statusLabel}, idx=${idx})`);
   }
 
   _validateWalletInstance(wiaTokenString) {
