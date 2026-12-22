@@ -15,6 +15,7 @@ const cors = require('cors');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const dotenv = require('dotenv');
 const { EUDIVerifier } = require('./eudi-verifier-helper');
 const { EUDIPIDIssuerVerifier } = require('./eudi-issuer-verifier');
@@ -1516,12 +1517,17 @@ app.post('/api/presentation/callback', async (req, res) => {
       return res.status(200).json({ redirect_uri: errRedirectUrl });
     }
 
+    if (!global.__eudiStatusListCache) {
+      global.__eudiStatusListCache = new Map();
+    }
+
     const verifier = new EUDIVerifier({
       clientId: RP_CONFIG.clientId,
       publicUrl: RP_CONFIG.publicUrl,
       expectedNonce: tx.nonce,
       trustedIssuerKeys: RP_CONFIG.trustedIssuerKeys,
-      trustedWalletKeys: RP_CONFIG.trustedWalletKeys
+      trustedWalletKeys: RP_CONFIG.trustedWalletKeys,
+      statusListCache: global.__eudiStatusListCache
     });
 
     console.log(`[RP] starting session validation for session ID: ${state}...`);
@@ -1530,6 +1536,15 @@ app.post('/api/presentation/callback', async (req, res) => {
     if (verificationResult.issuerAki) {
       console.log("[RP] 🔑 issuer AKI:", verificationResult.issuerAki);
     }
+
+    (verificationResult.revocationDetails || []).forEach(rev => {
+      if (rev.uri !== undefined) {
+        console.log("[RP] 🔎 TSL:", state, rev.uri, rev.idx, rev.stastus);
+      }
+      else {
+        console.log("[RP] no revocation info present on credential");
+      }
+    });
 
     if (verificationResult.success) {
       console.log(`[RP] ✅ verification successful; ${verificationResult.format} format processed for session ${state}.`);
@@ -1547,6 +1562,8 @@ app.post('/api/presentation/callback', async (req, res) => {
       tx.rawSdList = verificationResult.rawSdList || [];
       tx.issuerAki = verificationResult.issuerAki || null;
       tx.issuerCertChain = verificationResult.issuerCertChain || [];
+      tx.verifiedPillars = verificationResult.verifiedPillars || {};
+      tx.revocationDetails = verificationResult.revocationDetails || [];
       transactionStore.set(state, tx);
 
       // check if presentation is linked to EAA issuance session
@@ -1632,7 +1649,9 @@ app.get('/api/presentation/status', (req, res) => {
       isEncrypted: tx.isEncrypted,
       format: tx.format, // indicates format to frontend
       integrityLog: tx.integrityLog || [],
-      rawSdList: tx.rawSdList || []
+      rawSdList: tx.rawSdList || [],
+      verifiedPillars: tx.verifiedPillars || {},
+      revocationDetails: tx.revocationDetails || []
     });
   } else if (tx.status === 'FAILED') {
     return res.json({
@@ -2517,6 +2536,22 @@ app.post('/api/issuance/credential', (req, res) => {
     const signingKey = (typeof issuerAccessCertPrivateKeyPem !== "undefined" && issuerAccessCertPrivateKeyPem) ? issuerAccessCertPrivateKeyPem : demoIssuerKeys.privateKey;
     const x5cToUse = (typeof issuerX5cHeaderArray !== 'undefined' && issuerX5cHeaderArray.length > 0) ? issuerX5cHeaderArray : ((typeof x5cHeaderArray !== 'undefined' && x5cHeaderArray.length > 0) ? x5cHeaderArray : null);
 
+    if (!finalClaims.status && format === 'dc+sd-jwt') {
+      const tslEntry = allocateStatusListEntry(DEFAULT_STATUS_LIST_ID, {
+        format,
+        vct: finalClaims.vct,
+        given_name: finalClaims.given_name,
+        family_name: finalClaims.family_name
+      });
+      finalClaims.status = {
+        status_list: {
+          idx: tslEntry.idx,
+          uri: tslEntry.uri
+        }
+      };
+      console.log(`[ISS] TSL index: idx=${tslEntry.idx}, uri=${tslEntry.uri}`);
+    }
+
     const issuedCredential = pidIssuer.issuePID({
       claims: finalClaims,
       holderJwk: holderJwk,
@@ -2525,6 +2560,13 @@ app.post('/api/issuance/credential', (req, res) => {
       issuerPrivateKeyPem: signingKey,
       x5c: x5cToUse
     });
+
+    if (tokenData.sid && transactionStore.has(tokenData.sid)) {
+      const tx = transactionStore.get(tokenData.sid);
+      tx.status = 'SUCCESS';
+      transactionStore.set(tokenData.sid, tx);
+      console.log(`[ISS] ✅ Session ${tokenData.sid} status = SUCCESS`);
+    }
 
     const nonceResponse = pidIssuer.generateNonceResponse();
     const responseData = {
@@ -2660,9 +2702,234 @@ app.post('/api/issuance/link-pid-presentation', (req, res) => {
   });
 });
 
+// =============================================================================
+// LOCAL TSL
+// =============================================================================
+
+const DEFAULT_STATUS_LIST_ID = '1';
+const STATUS_CODE_MAP = {
+  VALID: 0,
+  INVALID: 1,
+  REVOKED: 1,
+  SUSPENDED: 2
+};
+const STATUS_LABEL_MAP = {
+  0: 'VALID',
+  1: 'INVALID',
+  2: 'SUSPENDED'
+};
+
+const localStatusListRegistry = new Map();
+
+function getOrCreateStatusList(listId = DEFAULT_STATUS_LIST_ID) {
+  if (!localStatusListRegistry.has(listId)) {
+    localStatusListRegistry.set(listId, {
+      id: String(listId),
+      bits: 2,
+      capacity: 1024,
+      statuses: new Uint8Array(1024),
+      nextIndex: 0,
+      entries: new Map()
+    });
+  }
+  return localStatusListRegistry.get(listId);
+}
+
+function getStatusListUri(listId = DEFAULT_STATUS_LIST_ID, req = null) {
+  let baseUrl = (ISSUER_CONFIG && ISSUER_CONFIG.publicUrl) ? ISSUER_CONFIG.publicUrl.replace(/\/$/, '') : '';
+  if ((!baseUrl || baseUrl.includes('localhost')) && req) {
+    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
+    const host = req.headers['x-forwarded-host'] || req.headers['host'] || req.get('host');
+    if (host) {
+      baseUrl = `${proto}://${host}`;
+    }
+  }
+  return `${baseUrl}/api/issuance/statuslist/${encodeURIComponent(listId)}`;
+}
+
+function allocateStatusListEntry(listId = DEFAULT_STATUS_LIST_ID, meta = {}) {
+  const listObj = getOrCreateStatusList(listId);
+  const idx = listObj.nextIndex++;
+  if (idx >= listObj.capacity) {
+    const newCapacity = listObj.capacity * 2;
+    const nextBuf = new Uint8Array(newCapacity);
+    nextBuf.set(listObj.statuses);
+    listObj.statuses = nextBuf;
+    listObj.capacity = newCapacity;
+  }
+  listObj.statuses[idx] = 0; // VALID
+  const uri = getStatusListUri(listId);
+  const entry = {
+    idx,
+    uri,
+    status: 0,
+    statusLabel: 'VALID',
+    ...meta,
+    issuedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+  listObj.entries.set(idx, entry);
+  return entry;
+}
+
+function setStatusListEntryStatus(listId = DEFAULT_STATUS_LIST_ID, idx, newStatus) {
+  const listObj = getOrCreateStatusList(listId);
+  const parsedIdx = Number(idx);
+  if (!Number.isInteger(parsedIdx) || parsedIdx < 0 || parsedIdx >= listObj.nextIndex) {
+    throw new Error(`Unknown status list index: ${idx}`);
+  }
+
+  let code = newStatus;
+  if (typeof newStatus === 'string') {
+    const upper = newStatus.trim().toUpperCase();
+    if (upper in STATUS_CODE_MAP) {
+      code = STATUS_CODE_MAP[upper];
+    } else {
+      code = Number(newStatus);
+    }
+  }
+  if (![0, 1, 2].includes(code)) {
+    throw new Error(`Invalid stazus code: ${newStatus} (expected: 0/VALID, 1/INVALID, 2/SUSPENDED)`);
+  }
+
+  listObj.statuses[parsedIdx] = code;
+  const entry = listObj.entries.get(parsedIdx) || { idx: parsedIdx, uri: getStatusListUri(listId) };
+  entry.status = code;
+  entry.statusLabel = STATUS_LABEL_MAP[code] || `STATUS_${code}`;
+  entry.updatedAt = new Date().toISOString();
+  listObj.entries.set(parsedIdx, entry);
+
+  if (global.__eudiStatusListCache) {
+    global.__eudiStatusListCache.delete(entry.uri);
+    for (const cachedUri of Array.from(global.__eudiStatusListCache.keys())) {
+      if (cachedUri.endsWith(`/api/issuance/statuslist/${listId}`)) {
+        global.__eudiStatusListCache.delete(cachedUri);
+      }
+    }
+  }
+
+  return entry;
+}
+
+function buildCompressedStatusList(listObj) {
+  const bits = listObj.bits || 2;
+  const totalEntries = Math.max(listObj.nextIndex, 4);
+  const byteCount = Math.ceil((totalEntries * bits) / 8);
+  const rawBytes = Buffer.alloc(byteCount, 0);
+
+  for (let i = 0; i < totalEntries; i++) {
+    const code = listObj.statuses[i] || 0;
+    const byteIndex = Math.floor((i * bits) / 8);
+    const bitOffset = (i * bits) % 8;
+    rawBytes[byteIndex] |= (code & ((1 << bits) - 1)) << bitOffset;
+  }
+
+  const compressed = zlib.deflateSync(rawBytes);
+  return {
+    bits,
+    lst: compressed.toString('base64url')
+  };
+}
+
+function createSignedStatusListJwt(listId = DEFAULT_STATUS_LIST_ID, req = null) {
+  const listObj = getOrCreateStatusList(listId);
+  const statusList = buildCompressedStatusList(listObj);
+  const nowSec = Math.floor(Date.now() / 1000);
+  const uri = getStatusListUri(listId, req);
+
+  const signingKey = (typeof issuerAccessCertPrivateKeyPem !== 'undefined' && issuerAccessCertPrivateKeyPem)
+    ? issuerAccessCertPrivateKeyPem
+    : ((typeof accessCertPrivateKeyPem !== 'undefined' && accessCertPrivateKeyPem) ? accessCertPrivateKeyPem : demoIssuerKeys.privateKey);
+
+  const x5cToUse = (typeof issuerX5cHeaderArray !== 'undefined' && issuerX5cHeaderArray.length > 0)
+    ? issuerX5cHeaderArray
+    : ((typeof x5cHeaderArray !== 'undefined' && x5cHeaderArray.length > 0) ? x5cHeaderArray : null);
+
+  const header = {
+    alg: 'ES256',
+    typ: 'statuslist+jwt'
+  };
+  if (x5cToUse && x5cToUse.length > 0) {
+    header.x5c = x5cToUse;
+  }
+
+  const payload = {
+    iss: (ISSUER_CONFIG && ISSUER_CONFIG.publicUrl) ? ISSUER_CONFIG.publicUrl : uri,
+    sub: uri,
+    iat: nowSec,
+    exp: nowSec + 300,
+    ttl: 60,
+    status_list: statusList
+  };
+
+  const signingInput = `${Buffer.from(JSON.stringify(header)).toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
+  const signature = crypto.sign('SHA256', Buffer.from(signingInput), {
+    key: signingKey,
+    dsaEncoding: 'ieee-p1363'
+  }).toString('base64url');
+
+  return `${signingInput}.${signature}`;
+}
+
+app.get('/api/issuance/statuslist/:id', (req, res) => {
+  const listId = req.params.id || DEFAULT_STATUS_LIST_ID;
+  try {
+    const jwt = createSignedStatusListJwt(listId, req);
+    res.setHeader('Content-Type', 'application/statuslist+jwt');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.status(200).send(jwt);
+  } catch (err) {
+    console.error('[ISS] error while generating TSL:', err);
+    return res.status(500).json({ error: 'server_error', error_description: err.message });
+  }
+});
+
+app.get('/api/issuance/statuslist/:id/entries', (req, res) => {
+  const listId = req.params.id || DEFAULT_STATUS_LIST_ID;
+  const listObj = getOrCreateStatusList(listId);
+  return res.json({
+    success: true,
+    listId,
+    uri: getStatusListUri(listId, req),
+    bits: listObj.bits,
+    totalAllocated: listObj.nextIndex,
+    entries: Array.from(listObj.entries.values())
+  });
+});
+
+app.post('/api/issuance/statuslist/:id/status', (req, res) => {
+  const listId = req.params.id || DEFAULT_STATUS_LIST_ID;
+  const { idx, status } = req.body || {};
+  if (idx === undefined || idx === null || status === undefined || status === null) {
+    return res.status(400).json({ success: false, error: 'Parameter "idx" and "status" are mandatory' });
+  }
+  try {
+    const entry = setStatusListEntryStatus(listId, idx, status);
+    console.log(`[ISS] 🔄 TSL status updated: list=${listId}, idx=${entry.idx} -> ${entry.statusLabel} (${entry.status})`);
+    return res.json({ success: true, entry });
+  } catch (err) {
+    return res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/issuance/statuslist/:id/revoke', (req, res) => {
+  const listId = req.params.id || DEFAULT_STATUS_LIST_ID;
+  const { idx } = req.body || {};
+  if (idx === undefined || idx === null) {
+    return res.status(400).json({ success: false, error: 'Parameter "idx" is mandatory' });
+  }
+  try {
+    const entry = setStatusListEntryStatus(listId, idx, 1);
+    console.log(`[ISS] 🚫 Credential revoked in TSL: list=${listId}, idx=${entry.idx}`);
+    return res.json({ success: true, entry });
+  } catch (err) {
+    return res.status(400).json({ success: false, error: err.message });
+  }
+});
+
 // launching the API REST server
 app.listen(PORT, () => {
-  console.log(`=== EUDI WALLET REST API SERVER (PRESENTATION & ISSUANCE) ===`);
+  console.log(`=== EUDI WALLET REST API SERVER ===`);
   console.log(`🔗 Server is running at: http://localhost:${PORT}`);
   if (isRfc9101StrictModeEnabled()) {
     console.log(`[RP] 🔒 RFC 9101 Strict Mode ACTIVE`);
