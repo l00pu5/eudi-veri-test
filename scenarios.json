@@ -1904,6 +1904,28 @@
             "format": "dc+sd-jwt", 
             "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
             "claims": [ 
+              { "id": "c_age_18", "path": ["age_equal_or_over", "18"], "values": [ true ] }
+            ] 
+          } 
+        ] 
+      }
+    },
+    "pid_sdjwt_age18_values_negative": {
+      "name": "PID (SD-JWT) - age_over_18 from PID with 'values'; incorrect value",
+      "description": "Requests age_over_18 from SD-JWT PID with 'values' w/ incorrect value",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "de_pid_credential", 
+            "format": "dc+sd-jwt", 
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
+            "claims": [ 
               { "id": "c_age_18", "path": ["age_equal_or_over", "18"], "values": [ "true" ] }
             ] 
           } 
@@ -1925,7 +1947,7 @@
             "format": "dc+sd-jwt", 
             "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] }, 
             "claims": [ 
-              { "id": "c_age_18", "path": ["given_name"], "values": [ "Erika" ] }
+              { "id": "c_age_18", "path": ["given_name"], "values": [ "ERIKA" ] }
             ] 
           } 
         ] 
@@ -2010,9 +2032,117 @@
         ]
       }
     },
+    "pid_mdoc_all": {
+      "name": "PID (mdoc) - all attributes - both namespaces",
+      "description": "Requests all attributes from the PID (mdoc); both namespaces",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "claim_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "claim_birth_date", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "claim_nationality", "path": [ "eu.europa.ec.eudi.pid.1", "nationality" ] },
+              { "id": "claim_resident_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] },
+              { "id": "claim_resident_state", "path": [ "eu.europa.ec.eudi.pid.1", "resident_state" ] },
+              { "id": "claim_resident_city", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "claim_resident_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "claim_resident_street", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "claim_issuing_authority", "path": [ "eu.europa.ec.eudi.pid.1", "issuing_authority" ] },
+              { "id": "claim_issuing_country", "path": [ "eu.europa.ec.eudi.pid.1", "issuing_country" ] },
+              { "id": "claim_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "claim_source_document_type", "path": [ "eu.europa.ec.eudi.pid.de.1", "source_document_type" ] },
+              { "id": "claim_age_over_12", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_12" ] },
+              { "id": "claim_age_over_13", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_13" ] },
+              { "id": "claim_age_over_14", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_14" ] },
+              { "id": "claim_age_over_16", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_16" ] },
+              { "id": "claim_age_over_18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "id": "claim_age_over_21", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_21" ] },
+              { "id": "claim_age_over_65", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_65" ] },
+              { "id": "claim_academic_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "claim_raw_eid_birth_date", "path": [ "eu.europa.ec.eudi.pid.de.1", "raw_eid_birth_date" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_all_nd": {
+      "name": "PID (mdoc) - all attributes - EU namespace",
+      "description": "Requests all attributes from the PID (mdoc); EU namespace",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "claim_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "claim_birth_date", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "claim_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "claim_nationality", "path": [ "eu.europa.ec.eudi.pid.1", "nationality" ] },
+              { "id": "claim_resident_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] },
+              { "id": "claim_resident_state", "path": [ "eu.europa.ec.eudi.pid.1", "resident_state" ] },
+              { "id": "claim_resident_city", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "claim_resident_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "claim_resident_street", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "claim_issuing_authority", "path": [ "eu.europa.ec.eudi.pid.1", "issuing_authority" ] },
+              { "id": "claim_issuing_country", "path": [ "eu.europa.ec.eudi.pid.1", "issuing_country" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_all_d": {
+      "name": "PID (mdoc) - all attributes - domestic namespace",
+      "description": "Requests all attributes from the PID (mdoc); domestic namespace",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_source_document_type", "path": [ "eu.europa.ec.eudi.pid.de.1", "source_document_type" ] },
+              { "id": "claim_age_over_12", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_12" ] },
+              { "id": "claim_age_over_13", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_13" ] },
+              { "id": "claim_age_over_14", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_14" ] },
+              { "id": "claim_age_over_16", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_16" ] },
+              { "id": "claim_age_over_18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "id": "claim_age_over_21", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_21" ] },
+              { "id": "claim_age_over_65", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_65" ] },
+              { "id": "claim_academic_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "claim_raw_eid_birth_date", "path": [ "eu.europa.ec.eudi.pid.de.1", "raw_eid_birth_date" ] }
+            ]
+          }
+        ]
+      }
+    },
     "pid_mdoc_family_name": {
       "name": "PID (mdoc) - single attribute (family_name) - EU namespace",
-      "description": "Requests a single attribute (family_name) from the PID (mdoc))",
+      "description": "Requests a single attribute (family_name) from the PID (mdoc)",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",

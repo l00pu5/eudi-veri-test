@@ -120,6 +120,7 @@ WIP
 | pid_sdjwt_multiple | Requests muötiple claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_multiple2 | Requests muötiple claims from the PID (SD-JWT); redundant IDs in claims | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_age18_values | Requests age_over_18 from the PID (SD-JWT); tests values | PID (SD-JWT) | age_equal_or_over.18 | Tests 'values' filtering |
+| pid_sdjwt_age18_values_negative | Requests age_over_18 from the PID (SD-JWT); tests values w/ invalid value | PID (SD-JWT) | age_equal_or_over.18 | Tests 'values' filtering; error test case |
 | pid_sdjwt_fname_values | Requests given_name from the PID (SD-JWT); tests values | PID (SD-JWT) | given_name | Tests 'values' filtering |
 | pid_sdjwt_fname_values_negative | Requests given_name from the PID (SD-JWT); tests values with a negative case | PID (SD-JWT) | given_name | Tests 'values' with negative filtering criteria |
 | pid_sdjwt_invalid | Requests invalid claims from the PID (SD-JWT) | PID (SD-JWT) | middle_name | Overasking test case; improper declaration on WPRRC |
@@ -135,6 +136,9 @@ WIP
 | pid_mdoc_invalid2 | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invalid claim name) w/ credential_sets |
 | pid_mdoc_invalid2_no_cs | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invaid claim name) w/o credential_sets |
 | pid_mdoc_invalid2_cls | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Grouping via claim_sets |
+| pid_mdoc_all | Requets all attributes from the PID (mdoc); both namespaces | PID (mdoc) | tbd | N/A |
+| pid_mdoc_all_nd | Requests all attributes from the PID (mdoc); EU namespace | PID (mdoc) | tbd | N/A |
+| pid_mdoc_all_d | Requests all attributes from the PID (mdoc); domestic namespace | PID (mdoc) | tbd | N/A |
 | pid_mdoc_age_18_u | Requests name + age from the PID (mdoc), untrusted x5c chain | PID (mdoc) | family_name, given_name, age_over_18 | Untrusted x5c chain |
 | pid_mdoc_family_name | Requests family_name from the PID (mdoc) | PID (mdoc) | family_name | N/A |
 | pid_mdoc_given_name | Requests given_name from the PID (mdoc) | PID (mdoc) | given_name | N/A |
