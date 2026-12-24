@@ -3180,6 +3180,115 @@
         ]
       }
     },
+    "pid_mdoc_age18_v": {
+      "name": "PID (mdoc) - age_over_18 w/ values",
+      "description": "Requests a single attribute (age_over_18) from the PID (mdoc); matching via values",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ], "values": [ true ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_age18_v_incorrect": {
+      "name": "PID (mdoc) - age_over_18 w/ incorrect values",
+      "description": "Requests a single attribute (age_over_18) from the PID (mdoc); matching via values w/ incorrect value",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_age18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ], "values": [ "true" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_given_name_v": {
+      "name": "PID (mdoc) - given_name via values",
+      "description": "Requests given_name from the PID (mdoc); matching via values",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ], "values": [ "ERIKA" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_given_name_v2": {
+      "name": "PID (mdoc) - given_name via values",
+      "description": "Requests given_name from the PID (mdoc); matching via values",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ], "values": [ "Erika" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_given_name_v3": {
+      "name": "PID (mdoc) - given_name via values",
+      "description": "Requests given_name from the PID (mdoc); matching via values",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "id": "claim_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ], "values": [ "KLAUS" ] }
+            ]
+          }
+        ]
+      }
+    },
     "mdl_mdoc_dp_nd": {
       "name": "mDL (mdoc) - name + driving_privileges (non-domestic)",
       "description": "Requests name + driving privileges from the mDL (mdoc); non-domestic namespace",

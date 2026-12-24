@@ -174,6 +174,11 @@ WIP
 | pid_mdoc_age18 | Requests age_over_18 from the PID (mdoc) | PID (mdoc) | age_over_18 | N/A |
 | pid_mdoc_age21 | Requests age_over_21 from the PID (mdoc) | PID (mdoc) | age_over_21 | N/A |
 | pid_mdoc_age65 | Requests age_over_65 from the PID (mdoc) | PID (mdoc) | age_over_65 | N/A |
+| pid_mdoc_age18_v | Requests age_over_18 via values from the PID (mdoc) | PID (mdoc) | age_over_18 | Claim matching via values |
+| pid_mdoc_age18_v_incorrect | Requests age_over_18 from the PID (mdoc) and matches via values | PID (mdoc) | age_over_18 | Matching via incorrect value; error test case |
+| pid_mdoc_given_name_v | Requests given_name from the PID (mdoc); matching via values, all capitals | PID (mdoc) | given_name | Matching via values, all capitals |
+| pid_mdoc_given_name_v2 | Requests given_name from the PID (mdoc); matching via values, mixed capitals | PID (mdoc) | given_name | Matching via values; mixed capitals |
+| pid_mdoc_given_name_v3 | Requests given_name from the PID (mdoc); mathcing via values, invalid value | PID (mdoc) given_name | Matching via values; invalid value provided |
 | pid_sdjwt_id_sig | Requests multiple claoms from the PID (SD-JWT); invalid signature | PID (SD-JWT) | tbd | Error case (invalid signature) |
 | mdl_mdoc_dp_nd | Requests non-domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
 | mdl_mdoc_dp_d | Requests domestic driving privileges from mDL (mdoc) | mDL (mdoc) | family_name, given_name, driving_privileges | N/A |
@@ -388,3 +393,13 @@ WIP
 -> TODO: pid_sdjwt_multiple2
   - add variant with claim_sets that doesn't touch the redundant ID
   - add variant with claim_sets that inludes the redundant ID
+
+pid_mdoc_age18_v
+pid_mdoc_age18_v_incorrect
+pid_mdoc_given_name_v
+pid_mdoc_given_name_v2
+pid_mdoc_given_name_v3
+  - add variant with claim_sets
+  - add variant with credential_sets
+  - add variant with credential_sets & claim_sets
+  - add variant with multiple possible values (multiple array entries? claim_sets?)
