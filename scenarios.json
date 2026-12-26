@@ -231,6 +231,59 @@
       }
     },
     "pid_sdjwt_full_opt": {
+      "name": "PID (SD-JWT) - full PID w/ claim_sets; incorrect nesting in credential_sets options",
+      "description": "Requests all attributes from the PID (SD-JWT) (several options via claim_sets); options array in credential_sets is nested incorrectly",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birthplace_locality", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_nationalities", "path": [ "nationalities" ] },
+              { "id": "c_address_country", "path": [ "address", "country" ] },
+              { "id": "c_address_locality", "path": [ "address", "locality" ] }, 
+              { "id": "c_address_postal_code", "path": [ "address", "postal_code" ] }, 
+              { "id": "c_address_street_address", "path": [ "address", "street_address" ] }, 
+              { "id": "c_issuing_country", "path": [ "issuing_country" ] }, 
+              { "id": "c_issuing_authority", "path": [ "issuing_authority" ] },
+              { "id": "c_age_over_18", "path": [ "age_equal_or_over", "18" ] }, 
+              { "id": "c_age_over_12", "path": [ "age_equal_or_over", "12" ] }, 
+              { "id": "c_age_over_14", "path": [ "age_equal_or_over", "14" ] }, 
+              { "id": "c_age_over_16", "path": [ "age_equal_or_over", "16" ] }, 
+              { "id": "c_age_over_21", "path": [ "age_equal_or_over", "21" ] }, 
+              { "id": "c_age_over_65", "path": [ "age_equal_or_over", "65" ] }, 
+              { "id": "c_address_region", "path": [ "address", "region" ] }, 
+              { "id": "c_source_document_type", "path": [ "source_document_type" ] }, 
+              { "id": "c_title", "path": [ "title" ] }, 
+              { "id": "c_birth_name", "path": [ "birth_name" ] }, 
+              { "id": "c_raw_eid_birth_date", "path": [ "raw_eid_birth_date" ] }
+            ],
+            "claim_sets": [
+              [ "c_given_name", "c_family_name", "c_birthdate", "c_birthplace_locality", "c_nationalities", "c_address_country", "c_address_locality", "c_address_postal_code", "c_address_street_address", "c_issuing_country", "c_issuing_authority", "c_age_over_18", "c_age_over_12", "c_age_over_14", "c_age_over_16", "c_age_over_21", "c_age_over_65", "c_address_region", "c_source_document_type", "c_title", "c_birth_name", "c_raw_eid_birth_date" ], 
+              [ "c_given_name", "c_family_name", "c_birthdate", "c_birthplace_locality", "c_nationalities", "c_address_country", "c_address_locality", "c_address_postal_code", "c_address_street_address", "c_issuing_country", "c_issuing_authority", "c_age_over_18" ], 
+              [ "c_given_name", "c_family_name", "c_birthdate", "c_birthplace_locality", "c_nationalities", "c_address_country", "c_address_locality", "c_address_postal_code", "c_address_street_address", "c_issuing_country" ]
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [ "pid_credential" ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_full_opt2": {
       "name": "PID (SD-JWT) - full PID w/ claim_sets",
       "description": "Requests all attributes from the PID (SD-JWT) (several options via claim_sets)",
       "expectedOutcome": "success",
@@ -278,7 +331,9 @@
         ],
         "credential_sets": [
           {
-            "options": [ "pid_credential" ]
+            "options": [ 
+              [ "pid_credential" ]
+            ]
           }
         ]
       }
@@ -3205,7 +3260,7 @@
     "pid_mdoc_age18_v_incorrect": {
       "name": "PID (mdoc) - age_over_18 w/ incorrect values",
       "description": "Requests a single attribute (age_over_18) from the PID (mdoc); matching via values w/ incorrect value",
-      "expectedOutcome": "success",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -3677,6 +3732,47 @@
       } 
     },
     "mdl_mdoc_full": { 
+      "name": "mDL (mdoc) - all claims; duplicate claim id", 
+      "description": "Requests attributes of the mDL (mdoc); both namespaces; duplicate claim id",
+      "expectedOutcome": "error", 
+      "certs": { 
+        "accessCertificate": "certs/access_certificate_03.cer", 
+        "accessPrivateKey": "certs/access_certificate_key_03.pem", 
+        "registrationCertificate": "certs/registration_certificate_mdl_mdoc_full.jwt" 
+      }, 
+      "dcqlQuery": { 
+        "credentials": [ 
+          { 
+            "id": "mdl_full_credential", 
+            "format": "mso_mdoc", 
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" }, 
+            "claims": [ 
+              { "id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"] },
+              { "id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"] },
+              { "id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"] },
+              { "id": "claim_birth_place", "path": ["org.iso.18013.5.1", "birth_place"] },
+              { "id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"] },
+              { "id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"] },
+              { "id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"] },
+              { "id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"] },
+              { "id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"] },
+              { "id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"] },
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1", "driving_privileges"] },
+              { "id": "claim_un_distinguishing_sign", "path": ["org.iso.18013.5.1", "un_distinguishing_sign"] },
+              { "id": "claim_age_over_14", "path": ["org.iso.18013.5.1", "age_over_14"] },
+              { "id": "claim_age_over_16", "path": ["org.iso.18013.5.1", "age_over_16"] },
+              { "id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"] },
+              { "id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"] },
+              { "id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"] },
+              { "id": "claim_digital_issuedate", "path": ["org.iso.18013.5.1.DE", "digital_issuedate"] },
+              { "id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"] },
+              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1.DE", "driving_privileges"] }
+            ] 
+          } 
+        ] 
+      } 
+    },
+    "mdl_mdoc_full2": { 
       "name": "mDL (mdoc) - all claims", 
       "description": "Requests attributes of the mDL (mdoc); both namespaces",
       "expectedOutcome": "success", 
@@ -3711,7 +3807,7 @@
               { "id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"] },
               { "id": "claim_digital_issuedate", "path": ["org.iso.18013.5.1.DE", "digital_issuedate"] },
               { "id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"] },
-              { "id": "claim_driving_privileges", "path": ["org.iso.18013.5.1.DE", "driving_privileges"] }
+              { "id": "claim_driving_privileges_d", "path": ["org.iso.18013.5.1.DE", "driving_privileges"] }
             ] 
           } 
         ] 
@@ -4708,7 +4804,7 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem", 
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt" 
       }, 
-      "dcql_query": {
+      "dcqlQuery": {
         "credentials": [
           {
             "format": "dc+sd-jwt",

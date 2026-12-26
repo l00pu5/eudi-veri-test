@@ -78,7 +78,8 @@ WIP
 | pid_sdjwt_no_claims | Requests an undefined claims set from the PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
 | pid_mdoc_no_claims | Requests an undefined claims set from the PID (mdoc) | PID (mdoc) | N/A | N/A |
 | pid_sdjwt_full | Requests all claims from the PID (SD-JWT) | PID (SD-JWT) | tbd | N/A |
-| pid_sdjwt_full_opt | Requests all claims from the PID (SD-JWT) in groups via claim_sets | PID (SD-JWT) | tbd | N/A
+| pid_sdjwt_full_opt | Requests all claims from the PID (SD-JWT) in groups via claim_sets | PID (SD-JWT) | tbd | Error test case; incorrect nesting of options in credential_sets |
+| pid_sdjwt_full_opt2 | Requests all claims from the PID (SD-JWT) in groups via claim_sets | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_full2 | Requests all claims from the PID (SD-JWT) w/ invalid claim | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_full3 | Requests all claims from the PID (SD-JWT) w/ age_13 | PID (SD-JWT) | tbd | N/A |
 | pid_sdjwt_given_name | Requests a single claim (given_name) from the PID (SD-JWT) | PID (SD-JWT) | given_name | N/A |
@@ -186,7 +187,8 @@ WIP
 | mdl_mdoc_incorrect_meta | Requests attributes from the mDL (mdoc), but with incorrect meta declaration | mDL (mdoc) | tbd | Contains an invalid meta declaration in the request object -> error |
 | mdl_mdoc_full_nondomestic | Requests all official claims from the non-domeestic namespace from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
 | mdl_mdoc_full_domestic | Requests all official claims from the domestic namespace from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
-| mdl_mdoc_full | Requests all claims from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
+| mdl_mdoc_full | Requests all claims from the mDL (mdoc) | mDL (mdoc) | tbd | Error test case; identical id in claims |
+| mdl_mdoc_full2 | Requests all claims from the mDL (mdoc) | mDL (mdoc) | tbd | N/A |
 | mdl_mdoc_overasking_d | Requests a claim that is fictional but declared in WRPRC | mDL (mdoc) | tbd | Error test case (overasking) |
 | mdl_mdoc_overasking_u | Requests a claim that is undeclared in WRPRC | mDL (mdoc) | tbd | Error test case (overasking) |
 | mdl_mdoc_overasking_u2 | Requests a fictional claim that is undeclared in WRPRC | mDL (mdoc) | tbd | Error test case (overasking) |
