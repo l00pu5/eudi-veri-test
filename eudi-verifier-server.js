@@ -20,6 +20,7 @@ const dotenv = require('dotenv');
 const { EUDIVerifier } = require('./eudi-verifier-helper');
 const { EUDIPIDIssuerVerifier } = require('./eudi-issuer-verifier');
 const { Logger, log_middleware } = require("./util/logger.js");
+const testBehavior = require("./test-behavior.js");
 
 // set up app instance
 const app = express();
@@ -49,6 +50,20 @@ app.use(bodyParser.text({ type: ["application/jwt", "text/plain"] }));
 
 // logging middleware
 app.use(log_middleware);
+
+// never serve key material or certificates through the static file handler below
+app.use((req, res, next) => {
+  let file;
+  try {
+    file = decodeURIComponent(req.path).replace(/\\/g, '/').toLowerCase();
+  } catch (e) {
+    return res.status(400).end();
+  }
+  if (/(^|\/)certs(\/|$)|\.(pem|key)$|(^|\/)demo-keys\.json$/.test(file)) {
+    return res.status(404).end();
+  }
+  next();
+});
 
 // serve static files from current directory
 app.use(express.static(__dirname));
@@ -1102,6 +1117,8 @@ function decryptJweResponse(jweString, privateKeyInput) {
     decipher.final()
   ]);
 
+  console.log(`[TEST] response encrypted by wallet with enc=${header.enc}, curve=${header.epk.crv}`);
+
   return JSON.parse(decrypted.toString('utf8'));
 }
 
@@ -1149,12 +1166,18 @@ app.all('/api/presentation/initiate', (req, res) => {
   if (reqScenario && allScenariosMap[reqScenario]) {
     switchScenario(reqScenario);
   }
+  const missingFiles = testBehavior.missingCertFiles(activeScenario, __dirname);
+  if (missingFiles.length > 0) {
+    const error = `Scenario "${activeScenarioId}": missing certificate file(s): ${missingFiles.join(', ')}`;
+    console.error(`[RP] ${error}`);
+    return res.status(409).json({ success: false, error });
+  }
   const sessionId = 'session_' + crypto.randomBytes(12).toString('hex');
   const nonce = 'nonce_' + crypto.randomBytes(16).toString('hex');
 
   let privateKeyPem, publicKeyJwk;
   try {
-    const encKeyPair = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
+    const encKeyPair = crypto.generateKeyPairSync('ec', { namedCurve: testBehavior.encryptionCurve(activeScenario) });
     privateKeyPem = encKeyPair.privateKey.export({ type: 'sec1', format: 'pem' });
     publicKeyJwk = encKeyPair.publicKey.export({ format: 'jwk' });
   } catch (e) {
@@ -1184,7 +1207,7 @@ app.all('/api/presentation/initiate', (req, res) => {
   });
 
   const requestUri = `${RP_CONFIG.publicUrl}/api/presentation/request-jwt?sid=${sessionId}`;
-  const qrCodeUrl = `openid4vp://?client_id=${encodeURIComponent(RP_CONFIG.clientId)}&request_uri=${encodeURIComponent(requestUri)}`;
+  const qrCodeUrl = testBehavior.launchUrl(activeScenario, RP_CONFIG.clientId, requestUri);
 
   console.log(`[RP] session initiated; ID: ${sessionId}, expected nonce: ${nonce}`);
 
@@ -1206,6 +1229,10 @@ app.get('/api/presentation/request-jwt', (req, res) => {
 
   const tx = transactionStore.get(sessionId);
   const nowSec = Math.floor(Date.now() / 1000);
+
+  if (testBehavior.replaceRequestUriReply(activeScenario, res)) {
+    return;
+  }
 
   // RFC 9101 strict mode guard rails
   if (isRfc9101StrictModeEnabled()) {
@@ -1320,6 +1347,11 @@ app.get('/api/presentation/request-jwt', (req, res) => {
   }
 
   try {
+    testBehavior.mutateRequest(activeScenario, requestPayload, {
+      rpPrivateKey: rpSigningKeys.privateKey,
+      rpCertBase64: rpSigningCertBase64
+    });
+
     const tokenInput = `${Buffer.from(JSON.stringify(jwtHeader)).toString('base64url')}.${Buffer.from(JSON.stringify(requestPayload)).toString('base64url')}`;
 
     // use the private key mathcing with the x5c cert (accessCertPrivateKeyPem)
@@ -1330,12 +1362,12 @@ app.get('/api/presentation/request-jwt', (req, res) => {
       key: signingKey,
       dsaEncoding: 'ieee-p1363'
     });
-    const signedJwt = `${tokenInput}.${signature.toString('base64url')}`;
+    const signedJwt = testBehavior.finalizeRequest(activeScenario, `${tokenInput}.${signature.toString('base64url')}`);
 
     console.log(`[RP] JAR request for session ${sessionId} has been delivered to wallet`);
     console.log(signedJwt);
 
-    res.setHeader('Content-Type', 'application/oauth-authz-req+jwt');
+    res.setHeader('Content-Type', testBehavior.requestContentType(activeScenario));
     //res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 'no-store');
     res.send(signedJwt);
@@ -1396,7 +1428,7 @@ function validateCredentialSetsFulfillment(dcqlQuery, parsedVpToken) {
   return { valid: true };
 }
 
-app.post('/api/presentation/callback', async (req, res) => {
+app.post('/api/presentation/callback', testBehavior.replaceResponseUriReply(() => activeScenario), async (req, res) => {
   let { vp_token, state, wia_token, response, error, error_description } = req.body || {};
 
   console.log(`[RP] direct_post callback received`);
