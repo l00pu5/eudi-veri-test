@@ -10,6 +10,7 @@ RUN npm install --omit=dev && npm cache clean --force
 COPY eudi-verifier-server.js ./
 COPY eudi-verifier-helper.js ./
 COPY eudi-issuer-verifier.js ./
+COPY test-behavior.js ./
 COPY index.html ./
 COPY error.html ./
 COPY login-success.html ./
