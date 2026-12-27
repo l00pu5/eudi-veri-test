@@ -276,6 +276,104 @@ bash tools/eudi-test-harness.sh
 | `eudi-jwe-test-client.js`, `eudi-test-harness_demo.js` | Concat KDF omits the length prefix of the algorithm ID required by RFC 7518, so a compliant server cannot decrypt their responses. |
 | `eudi-presentation-validator.js` | Requires `./util/logger.js` and does not start without it. The import is unused. |
 
+### Validator suite
+
+| File | Content |
+|---|---|
+| `eudi-request-validator.js` | CLI and API, transport, JOSE header, request parameters, client metadata |
+| `eudi-dcql-check.js` | DCQL query and claim names of the German PID |
+| `eudi-trust-check.js` | access certificate, chain, CRL, registration certificate, status list, over-asking |
+| `eudi-x509.js` | X.509 / CRL / JWS helpers |
+
+#### Usage
+
+```bash
+# Invocation link: fetches request_uri like a wallet does
+node eudi-request-validator.js 'eu-eaap://authorize?client_id=...&request_uri=...'
+
+# Request Object (JWT), request_uri, JSON parameters, bare DCQL query, a file, or stdin
+node eudi-request-validator.js request.jwt
+cat request.jwt | node eudi-request-validator.js -
+
+# Full check: trust chains, CRL and status list
+node eudi-request-validator.js "$LINK" \
+  --trust-anchor access-ca.pem --reg-trust-anchor registrar-ca.pem --online
+
+# A DCQL query against a registration certificate
+node eudi-request-validator.js query.json --regcert certs/registration_certificate.jwt
+
+# All DCQL queries of scenarios.json (DCQL and over-asking only)
+node eudi-request-validator.js --scenarios scenarios.json
+```
+
+| Option | Meaning |
+|---|---|
+| `--profile de\|haip\|oid4vp` | `oid4vp`: only OpenID4VP. `haip`: plus HAIP. `de` (default): plus ETSI and German wallet |
+| `--trust-anchor <file>` | root certificate of the access CA (PEM or DER, repeatable) |
+| `--reg-trust-anchor <file>` | root of the registrar; defaults to `--trust-anchor` |
+| `--online` / `--crl <file>` | fetch CRL and status list / supply the CRL as a file |
+| `--regcert <file>` | registration certificate if the input does not carry one |
+| `--client-id <id>` | client_id of the invocation link, when only a JWT is given |
+| `--probe-reuse` | fetch `request_uri` a second time to test single use |
+| `--get` | use GET although the link says `request_uri_method=post` |
+| `--strict` | warnings also lead to exit code 1 |
+| `--verbose` / `--json` | list passed checks / machine readable output |
+
+Exit code: `0` no errors, `1` errors, `2` wrong usage.
+
+**Single-use `request_uri`:** validating a link retrieves the Request Object, so
+that link can no longer be used with a wallet. Create a new one afterwards.
+
+As a module:
+
+```js
+const { validate, formatReport } = require('./eudi-request-validator');
+const report = await validate(requestObjectJwt, { trustAnchors: ['access-ca.pem'] });
+console.log(formatReport(report));        // or report.valid, report.findings
+```
+
+#### What is checked
+
+- **Link and delivery:** wallet URL scheme, `client_id`, `request`/`request_uri`,
+  duplicates, `request_uri_method` (incl. `wallet_nonce` with POST), HTTPS, HTTP
+  status, content type, identical `client_id` in link and Request Object.
+- **Request Object:** compact JWS, duplicate JSON members, `typ`, `alg`, `crit`,
+  `x5c` encoding and order, signature.
+- **Client identification:** `x509_hash`, `x509_san_dns`, `redirect_uri`.
+- **Parameters:** `response_type`, `response_mode`, `response_uri`, `nonce`,
+  `state`, `aud`, `exp`/`iat`/`nbf`, `dcql_query` vs. `scope`, removed draft
+  parameters, `transaction_data`, `verifier_info`.
+- **Client metadata:** `vp_formats_supported`, encryption key (`kid`, `alg`,
+  curve, leaked private key), content encryption algorithms.
+- **DCQL:** complete structure incl. `meta`, `claims`, `claim_sets`,
+  `credential_sets`, `trusted_authorities`, claim paths, misspelt members.
+- **German PID:** type identifiers and claim names / namespaces.
+- **Access certificate:** validity, key usage, CA flag, CRL distribution point,
+  subject identifier, policy, contact SAN, chain, revocation.
+- **Registration certificate:** header, signature, chain, required claims,
+  validity, link to the access certificate, Token Status List.
+- **Over-asking:** per credential, by format, type and claim path.
+
+Severity: **error** breaks a MUST or would make the wallet reject or fail the
+request; **warning** is a recommendation or a likely problem; **note** is
+information. Each finding names its rule set and, where possible, its source.
+
+#### What "VALID" does not mean
+
+It means no errors in the checks that ran; see the `NOT CHECKED` section of the
+report. In particular:
+
+- Trust chains and revocation are only checked with trust anchors and
+  `--online`/`--crl`
+- The verifier's handling of the response (`response_uri`, decryption,
+  `redirect_uri`, verification of the presentation) is outside this tool
+- Whether a wallet holds matching credentials, and whether values match
+- Encrypted Request Objects, the DC API (partly checked only) and the client
+  identifier prefixes `verifier_attestation`, `decentralized_identifier`,
+  `openid_federation`
+- Transaction data types: only the generic structure
+- Credential issuance (that is what `eudi-wellknown-validator.js` is for)
+
 ## APPENDIX A - RP Scenarios
 | ID | Description | Credentials | Attributes | Remarks |
 | --- | --- | --- | --- | --- |
