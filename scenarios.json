@@ -5140,6 +5140,1632 @@
         "dcql_query": null, 
         "scope": "eu.europa.ec.eudi.pid.1" 
       } 
+    },
+    "pid_sdjwt_vct_multiple": {
+      "name": "PID (SD-JWT) - several vct_values",
+      "description": "Requests a single atttribute (given_name) from the PID (SD-JWT); multiple vcr_values entries with 1 actual match",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": ["urn:example:unknown:1", "urn:eudi:pid:de:1"] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_meta_empty": {
+      "name": "PID (SD-JWT) - empty meta",
+      "description": "Requests a single attribute (given_name) from the PID (SD-JWT); meta is an empty object",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": {},
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_meta_missing": {
+      "name": "PID (SD-JWT) - missing meta",
+      "description": "Requests a single attribute (given_name) from the PID (SD-JWT); required property meta is missing",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential", 
+            "format": "dc+sd-jwt", 
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_vct_empty": {
+      "name": "PID (SD-JWT) - empty vct_values",
+      "description": "Requests a single attribute (given_name) from the PID (SD-JWT); vct_values is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_wrong_doctype": {
+      "name": "PID (mdoc) - namespace used as doctype",
+      "description": "Reqiests a single attribute (given_name) from the PID (mdoc); doctype_value is set to the domestic namespace instead of the PID doctype",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.de.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_legacy_format": {
+      "name": "PID - legacy format identifier",
+      "description": "Requests a single attribute (given_name) from the PID (SD-JWT); format contains legacy value",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "vc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_unknown_format": {
+      "name": "PID - unsupported format",
+      "description": "Requests a single attribute (given_name) from the PID; format is jwt_vc_json (invalid)",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "jwt_vc_json",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_missing_format": {
+      "name": "PID - missing format",
+      "description": "Requests a single attribute (given_name) from the PID; format property is missing",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_format_meta_mismatch": {
+      "name": "PID - format/meta mismatch",
+      "description": "Requests a single attribute (given_name) from the PID; format is mso_mdoc but meta and claim path are SD-JWT style",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "mso_mdoc",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_dcql_credential_id_duplicate": {
+      "name": "PID (SD-JWT) - DCQL duplicate credential id",
+      "description": "Requests attributes from the PID (SD-JWT); two credential queries share the same id",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          },
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "family_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_dcql_credential_id_invalid": {
+      "name": "PID (SD-JWT) - DCQL invalid characters in credential id",
+      "description": "Requests a single attribute (given_name) from the PID (SD-JWT); invalid credential id value",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid.credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_dcql_credential_id_missing": {
+      "name": "PID (SD-JWT) - DCQL missing credential id",
+      "description": "Requests a single attribute (given_name) from the PID (SD-JWT); required property id is missing on credentials entry",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_dcql_credentials_empty": {
+      "name": "PID (SD-JWT) - DCQL empty credentials array",
+      "description": "Requests attributes from the PID (SD-JWT); credentials is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": { "credentials": [] }
+    },
+    "pid_sdjwt_dcql_unknown_properties": {
+      "name": "PID (SD-JWT) - DCQL unknown properties",
+      "description": "Unknown properties on query",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "x_unknown": "test",
+            "claims": [
+              { "x_unknown": true, "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "x_unknown": 1
+      }
+    },
+    "pid_sdjwt_claim_sets_without_claims": {
+      "name": "PID (SD-JWT) - claim_sets without claims",
+      "description": "Requests attributes from the PID (SD-JWT); claim_sets is present but claims is missing",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [ [ "c_given_name" ] ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_sets_empty": {
+      "name": "PID (SD-JWT) - empty claim_sets",
+      "description": "Requests attributes from the PID (SD-JWT); claim_sets is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [],
+            "claims": [
+              { "id": "c_given_name", "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_sets_missing_id": {
+      "name": "PID (SD-JWT) - claim without id",
+      "description": "Reqests attributes from the PID (SD-JWT); claim_sets is present but one claim has no id",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [ [ "c_given_name" ] ],
+            "claims": [
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_id_duplicate": {
+      "name": "PID (SD-JWT) - duplicate claim id with claim_sets",
+      "description": "Requests attributes from the PID (SD-JWT); multiple claims share one id which is referenced in claim_sets",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [ [ "c_name" ] ],
+            "claims": [
+              { "id": "c_name", "path": [ "given_name" ] },
+              { "id": "c_name", "path": [ "family_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_path_duplicate": {
+      "name": "PID (SD-JWT) - same path twice",
+      "description": "Requests attributes from the PID (SD-JWT); same claim is queried twice",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_sets_preference": {
+      "name": "PID (SD-JWT) - claim_sets preference order",
+      "description": "Requests attributes from the PID (SD-JWT) via claim_sets; both options are satisfiable; only given_name (first option) should be disclosed",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [
+              [ "c_given" ], 
+              [ "c_given", "c_family", "c_birth" ]
+            ],
+            "claims": [
+              { "id": "c_given", "path": [ "given_name" ] },
+              { "id": "c_family", "path": [ "family_name" ] },
+              { "id": "c_birth", "path": [ "birthdate" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_claim_sets_preference": {
+      "name": "PID (mdoc) - claim_sets preference order",
+      "description": "Requests attributes from the PID (mdoc) via claim_sets; both options are satisfiable; only given_name (first option) should be disclosed",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "claim_sets": [
+              [ "c_given" ], 
+              [ "c_given", "c_family", "c_birth" ] ],
+            "claims": [
+              { "id": "c_given", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birth", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_sets_unreferenced": {
+      "name": "PID (SD-JWT) - claim not referenced by claim_sets",
+      "description": "Requests attributes from the PID (SD-JWT); birthdate is in claims but in no claim_set and must not be disclosed",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [ [ "c_given" ] ],
+            "claims": [
+              { "id": "c_given", "path": [ "given_name" ] },
+              { "id": "c_birth", "path": [ "birthdate" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_claim_sets_unsatisfiable": {
+      "name": "PID (SD-JWT) - no satisfiable claim_set",
+      "description": "Requests attributes from the PID (SD-JWT) via claim_sets; every option contains the non-existent middle_name",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_both_inv2.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claim_sets": [
+              [ "c_given", "c_middle" ], 
+              [ "c_family", "c_middle" ]
+            ],
+            "claims": [
+              { "id": "c_given", "path": [ "given_name" ] },
+              { "id": "c_family", "path": [ "family_name" ] },
+              { "id": "c_middle", "path": [ "middle_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_path_empty": {
+      "name": "PID (SD-JWT) - empty path",
+      "description": "Requests attributes from the PID (SD-JWT); path is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_nationalities_all": {
+      "name": "PID (SD-JWT) - nationalities, all elements",
+      "description": "Requests attributes from the PID (SD-JWT); path with null selects all array elements",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "nationalities", null ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_nationalities_index": {
+      "name": "PID (SD-JWT) - nationalities, first element",
+      "description": "Requests attributes from the PID SD-JWT); path with integer index 0",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "nationalities", 0 ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_nationalities_index_oob": {
+      "name": "PID (SD-JWT) - nationalities, index out of range",
+      "description": "Requests attributes from the PID (SD-JWT); path with index 99 selects nothing",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "nationalities", 99 ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_path_negative_index": {
+      "name": "PID (SD-JWT) - negative array index",
+      "description": "Requests attributes from the PID (SD-JWT); array indexing with negative index value",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "nationalities", -1 ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_path_type_mismatch": {
+      "name": "PID (SD-JWT) - index on a string claim",
+      "description": "Requests attributes from the PID (SD-JWT); applies integer indexing to string claim",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name", 0 ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_place_of_birth_object": {
+      "name": "PID (SD-JWT) - whole place_of_birth object",
+      "description": "Requests a single attribute (place_of_birth) from the PID (SD-JWT); parent object instead of place_of_birth.locality",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "place_of_birth" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_age_object": {
+      "name": "PID (SD-JWT) - whole age_equal_or_over object",
+      "description": "Requests age from the PID (SD-JWT); all age flags via the parent object",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "age_equal_or_over" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_path_one_element": {
+      "name": "PID (mdoc) - path without namespace",
+      "description": "Requests attributes from the PID (mdoc); path without namespace",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_path_three_elements": {
+      "name": "PID (mdoc) - path with three elements",
+      "description": "Requests attributes from the PID (mdoc); 3 elements in claim path",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth", "locality" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_wrong_namespace": {
+      "name": "PID (mdoc) - element in wrong namespace",
+      "description": "Requests attributes from the PID (mdoc); claim is requested from incorrect namespace",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_intent_to_retain": {
+      "name": "PID (mdoc) - intent_to_retain",
+      "description": "PID (mdoc) claim query with intent_to_retain=true; check how the consent screen shows it",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "intent_to_retain": true, "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_values_empty": {
+      "name": "PID (SD-JWT) - empty values array",
+      "description": "Requests attributes from the PID (SD-JWT); filtring by values with empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "values": [], "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_nationalities_values": {
+      "name": "PID (SD-JWT) - values on array elements",
+      "description": "Requests attributes from the PID (SD-JWT) with filtering via values; nationalities/null restricted to DE",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "values": [ "DE" ], "path": [ "nationalities", null ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_cs_fallback": {
+      "name": "credential_sets - fallback to second option",
+      "description": "Requests attributes from the PID (SD-JWT); filtering via credential_sets; first option cannot be satisfied (unknown vct), second option is the PID",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "unknown_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:example:unknown:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          },
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {
+            "options": [
+              [ "unknown_credential" ], [ "pid_credential" ]
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_cs_all_optional": {
+      "name": "credential_sets - only an optional set",
+      "description": "Requests attributes from the PID (SD-JWT); single credential_set option w/ required=false",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "required": false, "options": [ [ "pid_credential" ] ] }
+        ]
+      }
+    },
+    "pid_sdjwt_cs_optional_unavailable": {
+      "name": "credential_sets - optional set unavailable",
+      "description": "Requests attributes from the PID (SD-JWT); filtering via crednetial_sets; required PID is available, optional credential is not",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          },
+          {
+            "id": "unknown_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:example:unknown:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "options": [ [ "pid_credential" ] ] },
+          { "required": false, "options": [ [ "unknown_credential" ] ] }
+        ]
+      }
+    },
+    "pid_sdjwt_cs_required_unavailable": {
+      "name": "credential_sets - required set unavailable",
+      "description": "Requests attributes from the PID (SD-JWT); required credential is missing, optional PID is available; nothing may be returned",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          },
+          {
+            "id": "unknown_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:example:unknown:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "options": [ [ "unknown_credential" ] ] },
+          { "required": false, "options": [ [ "pid_credential" ] ] }
+        ]
+      }
+    },
+    "pid_sdjwt_cs_unreferenced": {
+      "name": "credential_sets - unreferenced credential query",
+      "description": "Requests attributes from the ID (SD-JWT) via credential_sets; second query (family_name) is in no set and must not be disclosed",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          },
+          {
+            "id": "pid_unreferenced",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "family_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "options": [ [ "pid_credential" ] ] }
+        ]
+      }
+    },
+    "pid_sdhwt_dcql_credential_sets_empty": {
+      "name": "DCQL - empty credential_sets",
+      "description": "Requests attributes from the PID (SD-JWT); filtering via credential_sets; credential_sets is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": []
+      }
+    },
+    "pid_sdjwt_dcql_credential_sets_options_empty": {
+      "name": "DCQL - empty options",
+      "description": "Requests attributes from the PID (SD-JWT); filtering via credential_sets; options in credetial_sets is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          { "options": [] }
+        ]
+      }
+    },
+    "pid_sdjwt_dcql_credential_sets_option_empty": {
+      "name": "DCQL - empty option",
+      "description": "Requests attributes from the PID (SD-JWT); filtering via credential_sets; options in credential_sets contains an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ],
+        "credential_sets": [
+          {"options": [ [] ] }
+        ]
+      }
+    },
+    "multi_name_no_cs": {
+      "name": "Multi-credential (PID + Employee ID + mDL) without credential_sets",
+      "description": "Requests atttributes from the PID (SD-JWT); filtering via credential_sets; all credential queries are implicitly required",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_multi.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          },
+          {
+            "id": "employee_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          },
+          {
+            "id": "mdl_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
+            "claims": [
+              { "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "path": [ "org.iso.18013.5.1", "family_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "multi_name_no_cs_unavailable": {
+      "name": "Multi-credential with an unavailable credential, no credential_sets",
+      "description": "Requests attributes from the PID (SD-JWT); filtering via credential_sets; one implicitly required credential does not exist",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_multi.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] },
+              { "path": [ "family_name" ] }
+            ]
+          },
+          {
+            "id": "unknown_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:example:unknown:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_multiple_true": {
+      "name": "PID (SD-JWT) - multiple=true",
+      "description": "Requests attributes from the PID (SD-JWT); allows several matching PIDs in the response; check that the server handles an array with one or more entries",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "multiple": true,
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_multiple_true": {
+      "name": "PID (mdoc) - multiple=true",
+      "description": "Requests attributes from the PID (mdoc); allows several matching PIDs in the response",
+      "expectedOutcome": "success",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "multiple": true,
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_no_holder_binding": {
+      "name": "PID (SD-JWT) - holder binding not required",
+      "description": "Requests attrbutes fromt he PID (SD-JWT); require_cryptographic_holder_binding=false; check whether a KB-JWT is still sent",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "require_cryptographic_holder_binding": false,
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_aki_no_match": {
+      "name": "PID (SD-JWT) - non-matching aki",
+      "description": "Requests attributes from the PID (SD-JWT); trusted_authorities contains only an unrelated key identifier",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "trusted_authorities": [
+              { "type": "aki", "values": [ "AAAAAAAAAAAAAAAAAAAAAAAAAAA" ] }
+            ],
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_mdoc_aki_no_match": {
+      "name": "PID (mdoc) - non-matching aki",
+      "description": "Requests attributes from the PID (mdoc); trusted_authorities contains only an unrelated key identifier",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_mdoc_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "trusted_authorities": [
+              { "type": "aki", "values": [ "AAAAAAAAAAAAAAAAAAAAAAAAAAA" ] }
+            ],
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_trusted_authorities_unknown_type": {
+      "name": "PID (SD-JWT) - unknown trusted_authorities type",
+      "description": "Requests attributes from the PID (SD-JWT); no credential can match an unknown authority type",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "trusted_authorities": [
+              { "type": "unknown_type", "values": [ "x" ] }
+            ],
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "pid_sdjwt_trusted_authorities_empty": {
+      "name": "PID (SD-JWT) - empty trusted_authorities",
+      "description": "Requests attributes from the PID (SD-JWT); trusted_authorities is an empty array",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "trusted_authorities": [],
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "regcert_mismatch_credential_type": {
+      "name": "Registration certificate - other credential type",
+      "description": "mDL is requested with a PID WRPRC",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "mdl_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
+            "claims": [
+              { "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "path": [ "org.iso.18013.5.1", "family_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "regcert_mismatch_format": {
+      "name": "Registration certificate - other format",
+      "description": "PID mdoc is requested with a PID SD-JWT WRPRC",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_mdoc_credential",
+            "format": "mso_mdoc",
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
+            "claims": [
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_transaction_data_unknown_type": {
+      "name": "Request object - unknown transaction_data type",
+      "description": "Unrecognised transaction_data type provided in request object payload",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": {
+        "transaction_data": ["eyJ0eXBlIjoidXJuOmV4YW1wbGU6dW5rbm93biIsImNyZWRlbnRpYWxfaWRzIjpbInBpZF9jcmVkZW50aWFsIl19"]
+      },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_transaction_data_malformed": {
+      "name": "Request object - malformed transaction_data",
+      "description": "Malformed transaction_data entry is provided in request object",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "transaction_data": [ "%%%" ] },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_response_type_invalid": {
+      "name": "Request object - invalid response_type",
+      "description": "Requests attributes from the PID (SD-JWT); response_type is code instead of vp_token",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": {"response_type": "code"},
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_response_type_missing": {
+      "name": "Request object - missing response_type",
+      "description": "Requests attributes from the PID (SD-JWT); response_type is Missing from request object",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "response_type": null },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_response_mode_unencrypted": {
+      "name": "Request object - unencrypted response_mode",
+      "description": "Requests attributes from the PID (SD-JWT); direct_post instead of direct_post.jwt",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "response_mode": "direct_post" },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_client_id_mismatch": {
+      "name": "Request object - client_id does not match certificate",
+      "description": "Requests attributes from the PID (SD-JWT); x509_hash does not match the leaf certificate",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "client_id": "x509_hash:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_response_uri_missing": {
+      "name": "Request object - missing response_uri",
+      "description": "Requests attributes from the PID (SD-JWT); response_uri is missing",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": {"response_uri": null},
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_redirect_uri_with_direct_post": {
+      "name": "Request object - redirect_uri with direct_post",
+      "description": "Requests attributes from the PID (SD-JWT); redirect_uri combined with direct_post response modes",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "redirect_uri": "https://example.com/cb" },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_client_metadata_missing": {
+      "name": "Request object - missing client_metadata",
+      "description": "Requests attributes from the PID (SD-JWT); no encryption key is provided for the response",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "client_metadata": null },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_expired": {
+      "name": "Request object - expired request object",
+      "description": "Requests attributes from the PID (SD-JWT); request object is already expired",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "exp": 1000000000 },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_dcql_query_missing": {
+      "name": "Request object - no dcql_query and no scope",
+      "description": "Requests attribtes from the PID (SD-JWT); neither dcql_query nor scope is present",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "payloadOverrides": { "dcql_query": null },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
+    },
+    "req_x5c_missing": {
+      "name": "Request object - missing x5c header",
+      "description": "Requests attributes from the PID (SD-JWT); request object header has no x5c chain",
+      "expectedOutcome": "error",
+      "certs": {
+        "accessCertificate": "certs/access_certificate_03.cer",
+        "accessPrivateKey": "certs/access_certificate_key_03.pem",
+        "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
+      },
+      "headerOverrides": { "x5c": null },
+      "dcqlQuery": {
+        "credentials": [
+          {
+            "id": "pid_credential",
+            "format": "dc+sd-jwt",
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
+            "claims": [
+              { "path": [ "given_name" ] }
+            ]
+          }
+        ]
+      }
     }
   }
 }

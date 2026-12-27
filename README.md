@@ -69,8 +69,8 @@ ngrok http 3000 --host-header=rewrite
 WIP
 
 ## APPENDIX A - RP Scenarios
-| ID | Description | Credentials | Attributes | Remarks |
-| --- | --- | --- | --- | --- |
+| ID | Description | Credentials | Attributes | Remarks | Expected Outcome |
+| --- | --- | --- | --- | --- | --- |
 | pid_sdjwt_name_age18 | Requests name and age from the PID (SD-JWT) | PID (SD) | given_name, family_name, age_equal_or_over.18 | N/A |
 | pid_mdoc_name_age18 | Requests name and age from the PID (mdoc) | PID (mdoc) | given_name, family_name, age_over_18 | N/A |
 | pid_sdjwt_empty_claims | Requests an empty claims set from the PID (SD-JWT) | PID (SD-JWT) | N/A | N/A |
@@ -133,10 +133,62 @@ WIP
 | pid_sdjwt_address | Requests address array from the PID (SD-JWT), alternative method | PID (SD-JWT) | address | N/A |
 | pid_sdjwt_address_null | Requests address array from the PID (SD-JWT), alternative method using null | PID (SD-JWT) | address | N/A |
 | pid_sdjwt_address_null2 | Requests address array from the PID (SD-JWT), alternative method using 0 | PID (SD-JWT) | address | N/A |
+| pid_sdjwt_vct_multiple | Requests a single attribute (given_name) from the PID (SD-JWT); vct_values cotains multiple entries with 1 invalid and 1 matching value | PID (SD-JWT) | given_name | N/A |
+| pid_sdjwt_meta_empty | Requests a single attribute (given_name) from the PID (SD-JWT); meta is an empty object | PID (SD-JWT) | given_name | N/A |
+| pid_sdjwt_meta_missing | Requests a single attribute (given_name) from the PID (SD-JWT); meta is missing | PID (SD-JWT) | given_name | N/A |
+| pid_sdjwt_vct_empty | Requests a single attribute (given_name) from the PID (SD-JWT); vct declaration is missing | PID (SD-JWT) | given_name | Error test case; missing vct declaration |
+| pid_sdjwt_legacy_format | Requests a single attribute (given_name) from the PID (SD-JWT); vct declaration contains a legacy value | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_dcql_credential_id_duplicate | Requests a single attribute (family_name) from the PID (SD-JWT); duplicate id in credentials | PID (SD-JWT) | family_name | Error test case |
+| pid_sdjwt_dcql_credential_id_invalid | Requests a single attribute (given_name) from the PID (SD-JWT); invalid id name in credentials | PID (SD-JWT); invalid id value in credentials | given_name | Error test case |
+| pid_sdjwt_dcql_credential_id_missing | Requests a single attribute (given_name) from the PID (SD-JWT); credential id is missing | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_dcql_credentials_empty | Requests an empty credentials array from the PID (SD-JWT) | PID (SD-JWT) | - | Error test case |
+| pid_sdjwt_dcql_unknown_properties | Requests a single attribute from the PID (SD-JWT); contains invalid fields in request | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_claim_sets_without_claims | Requests no claims from the PID (SD-JWT); non-e mptx claim_sets | PID (SD-JWT) | - | Error test case |
+| pid_sdjwt_claim_sets_empty | Requests a single atribute (given_name) from the PID (SD-JWT); claim_sets is an empty array | PID (SD-JWT) | given_name | Error test case |
+| pid_sdjwt_claim_sets_missing_id | Requests a single attribute (family_name) from the PID (SD-JWT); not all claims have an id | PID (SD-JWT) | family_name | Error test case |
+| pid_sdjwt_claim_id_duplicate | Requests attributes from the PID (SD-JWT); ids of claims are duplicated | PID (SD-JWT) | given_name; family_name | Error test case |
+| pid_sdjwt_claim_path_duplicate | Requests a single attribute (family_name) twice; claims contains the same entry twice | PID (SD-JWT) | family_name | N/A |
+| pid_sdjwt_claim_sets_preference | Requests multiple attributes from the PID (SD-JWT); tests preference order via claim_sets | PID (SD-JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_claim_sets_unreferenced | Requests attributes from the PID (SD-JWT); not all claims are referenced in claim_sets | PID (SD-JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_claim_sets_unsatisfiable | Requests attributes from the PID (SD-JWT); all options in claim_sets contain option that can't be satisfied | PID (SD-JWT) | tbd | Error test case | ❌ |
+| pid_sdjwt_path_empty | Requests attributes from the PID (SD-JWT); claim path is empty | PID (SD-JWT) | - | Error test case | ❌ |
+| pid_sdjwt_nationalities_all | Requests the entire nationalities array (via null) from the PID (SD-JWT) | PID (SD-JWT) | nationalities[] | N/A | ✅ |
+| pid_sdjwt_nationalities_index | Requests the 1st item of the nationalitires array (via index) from the PID (SD-JWT) | PID (SD-JWT) | nationalities[] | N/A | ✅ |
+| pid_sdjwt_nationalities_index_oob | Requests an item of the nationalities array (via OOB index) from the PID (SD-JWT) | PID (SD-JWT) | nationalities[n] | Error test case | ❌ |
+| pid_sdjwt_path_negative_index | Requests an item of the nationalities array (via negative index) from the PID (SD-JWT) | PID (SD-JWT) | nationalities[n] | Error test case | ❌ |
+| pid_sdjwt_place_of_birth_object | Requests place_of_birth (parent object) from the PID (SD-JWT) | PID (SD-JWT) | place_of_birth | N/A | ✅ |
+| pid_sdjwt_age_object | Requests all age claims via the parent object (age_equal_or_over) fromt he PID (SD-JWT) | PID (SD-JWT) | age_equal_or_over | N/A | ⚠️ |
+| pid_sdjwt_path_type_mismatch | Requests attributes of the PID (SD-JWT); index on a string claim | PID (SD-JWT) | - | Error test case | ❌ |
+| pid_sdjwt_values_empty | Requests attributes of the PID (SD-JWT); values array is empty | PID (SD-JWT) | tbd | Error test case | ❌ |
+| pid_sdjwt_nationalities_values | Requests nationalities from the PID (SD-JWT); used values to match for DE PIDs | PID (SD-JWT) | nationalities | N/A | ✅ |
+| pid_sdjwt_cs_fallback | Requests attributes from credentials; unknown credential listed in credential_sets | PID (SD-JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_cs_all_optional | Requests credentials; all entries of credential_sets are optional | PID (SD-JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_cs_optional_unavailable | Requests credentials; optional set in credential_sets is unavailable | PID (SD-JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_cs_required_unavailable | Requests credentials; required entry of credential_sets is unavailable | PID (SD-JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_cs_unreferenced | Requests attributes from the PID (SD-JWT); not all credentials are referenced by credential_sets | PID (SD_JWT) | tbd | N/A | ✅ |
+| pid_sdjwt_dcql_credential_sets_empty | Requests attributes from the PID (SD-JWT); credential_sets is an empty array | PID (SD-JWT) | N/A | ❌ |
+| pid_sdjwt_dcql_credential_sets_options_empty | Requests attributes from the PID (SD-JWT); credential_sets options is an empty array | PID (SD-JWT) | tbd | N/A | ❌ |
+| pid_sdjwt_dcql_credential_sets_option_empty | Requests attributes from the PID (SD-JWT); credential_sets options is empty | PID (SD-JWT) | tbd | N/A | ❌ |
+| pid_sdjwt_multiple_true | Requests a single attribute (given_name) from the PID (SD-JWT); multiple | PID (SD-JWT) | given_name | N/A | ✅ |
+| pid_sdjwt_no_holder_binding | Requests attributes from the PID (SD-JWT); no holder binding requested | PID (SD-JWT) | tbd | N/A | ⚠️ |
+| pid_sdjwt_aki_no_match | Requests attributes from the PID (SD-JWT); invalid aki value | PID (SD-JWT) | tbd | Error test case | ❌ |
+| pid_sdjwt_trusted_authorities_unknown_type | Requests attributed from the PID (SD-JWT); unknown type in trusted_authorities | PID (SD-JWT) | tbd | Error test case | ❌ |
+| pid_sdjwt_trusted_authorities_empty | Requests attributes from the PID (SD-JWT); trusted_authorities is empty | PID (SD-JWT) | tbd | Error test case | ❌ |
+| pid_unknown_format | Requests a single attribute (given_name) from the PID; invalid format value | PID (N/A) | given_name | Error test case |
+| pid_missing_format | Requests a single attribute (given_name) from the PID; missing format field | PID (N/A) | given_name | Error test case |
+| pid_format_meta_mismatch | Requests a single attribute (given_name) from the PID; mismatch between format declaration and claim paths | PID (N/A) | given_name | Error test case |
 | pid_mdoc_invalid | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Overasking test case; improper declaration on WPRRC |
 | pid_mdoc_invalid2 | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invalid claim name) w/ credential_sets |
 | pid_mdoc_invalid2_no_cs | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Error test case (invaid claim name) w/o credential_sets |
 | pid_mdoc_invalid2_cls | Requests invalid claims from the PID (mdoc) | PID (mdoc) | middle_name | Grouping via claim_sets |
+| pid_mdoc_wrong_doctype | Requests given_name from the PID (mdoc); declares incorrect doc_type | PID (mdoc) | given_name | Error test case; incorrect doc_type declaration |
+| pid_mdoc_claim_sets_preference | Requests multiple attributes from the PID (mdoc); tests preference order via claim_sets | PID (mdoc) | N/A | ✅ |
+| pid_mdoc_path_one_element | Requests attributes from the PID (mdoc); mising namespace from claim path | PID (mdoc) | - | Error test case | ❌ |
+| pid_mdoc_path_three_elements | Requests atributes from the PID (mdoc); too many elements in claim path | PID (mdoc) | - | Error test case | ❌ |
+| pid_mdoc_wrong_namespace | Requests attributes from the PID (mdoc); incorrect namespace for the desired claim | PID (mdoc) | - | Error test case | ❌ |
+| pid_mdoc_intent_to_retain | Requests attributes from the PID (mdoc) with the intent to retain | PID (mdoc) | tbd | N/A | ✅ |
+| pid_mdoc_multiple_true | Requests a single attribute (given_name) from the PID (mdoc); multiple | PID (mdoc) | given_name | N/A | ✅ |
+| pid_mdoc_aki_no_match | Requests attributes from the PID (mdoc); invalid aki value | PID (mdoc) | tbd | Error test case | ❌ |
 | pid_mdoc_all | Requets all attributes from the PID (mdoc); both namespaces | PID (mdoc) | tbd | N/A |
 | pid_mdoc_all_nd | Requests all attributes from the PID (mdoc); EU namespace | PID (mdoc) | tbd | N/A |
 | pid_mdoc_all_d | Requests all attributes from the PID (mdoc); domestic namespace | PID (mdoc) | tbd | N/A |
@@ -237,6 +289,22 @@ WIP
 | multi_name3 | Requests name from multiple credentials (all credentials are mandatory) | PID (SD-JWT), mDL (mdoc), Employee ID (SD-JWT) | given_name, fanily_name | N/A |
 | multi_name4 | Requests name from multiple credentials (all credentials are mandatory) | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
 | multi_name5 | Requests name from mulitple credentials (PID types are options, all other credentials are mandatory) | PID (SD-JWT), PID (mdoc), mDL (mdoc), Employee ID (SD-JWT) | given_name, family_name | N/A |
+| multi_name_no_cs | Requests attributes from multiple credentials; no credential_sets | tbd | tbd | N/A | ✅ |
+| multi_name_no_cs_unavailable | Requests attributes from multiple credentials; multiple credentials are defined, no credential_sets | tbd | tbd | N/A | ❌ |
+| regcert_mismatch_credential_type | Mismatch between WRPRC and credential type (overasking) | - | - | Error test case (overasking scenario) | ❌ |
+| regcert_mismatch_format | Format mismatch between WRPRC and query (overasking) | - | - | Error test case (overasking scenario) | ❌ |
+| req_transaction_data_unknown_type | Unknown transaction_data type on request | - | - | Error test case | ❌ |
+| req_transaction_data_malformed | Invalid transaction_data value | - | - | Error test case | ❌ |
+| req_response_type_invalid | Invalid response_type value | - | - | Error test case | ❌ |
+| req_response_type_missing | Response_type missing on request | - | - | Error test case | ❌ |
+| req_response_mode_unencrypted | Unencrypted response_type on request | - | - | Error test case | ❌ |
+| req_client_id_mismatch | Mismatching client_id against certificate | - | - | Error test case | ❌ |
+| req_response_uri_missing | Response_uri missing from request | - | - | Error test case | ❌ |
+| req_redirect_uri_with_direct_post | redirect_uri in conjunction with direct_post | - | - | Error test case | ❌ |
+| req_client_metadata_missing | Missing client_metadata on request | - | - | Error test case | ❌ |
+| req_expired | Expired reqest object | - | - | Error test case | ❌ |
+| req_dcql_query_missing | DCQL query missing from request | - | - | Error test case | ❌ |
+| req_x5c_missing | x5c missing on request | - | - | Error test case | ❌ |
 | pid_scope | Scope test | N/A | N/A | N/A |
 
 ## APPENDIX B - Issuance Scenarios
