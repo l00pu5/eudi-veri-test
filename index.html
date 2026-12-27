@@ -36,7 +36,12 @@
                         <div class="scenario-badges" id="active-scenario-badges"></div>
                         <p class="desc" id="rp-scenario-desc"></p>
                     </div>
-                    <button type="button" class="btn-outline" id="btn-open-scenario-modal" onclick="openScenarioModal()">Scenario Selector</button>
+                    <div class="scenario-nav">
+                        <button type="button" class="btn-outline nav-step" onclick="stepScenario(-1)" aria-label="Previous scenario">&#8249; Prev</button>
+                        <button type="button" class="btn-outline" id="btn-open-scenario-modal" onclick="ScenarioSelector.open()">Scenario Selector</button>
+                        <button type="button" class="btn-outline nav-step" onclick="stepScenario(1)" aria-label="Next scenario">Next &#8250;</button>
+                    </div>
+                    <div class="desc scenario-pos" id="scenario-position"></div>
                 </div>
                 <button id="btn-initiate" class="btn" onclick="startOnboarding()">Start Presentation</button>
             </div>
@@ -222,40 +227,39 @@
     </footer>
 </div>
 
-<!-- scenario selector grid -->
-<div id="scenario-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scenario-modal-title" onclick="if (event.target === this) closeScenarioModal()">
-    <div class="modal-dialog">
+<!-- scenario selector -->
+<div id="scenario-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scenario-modal-title" onclick="if (event.target === this) ScenarioSelector.close()">
+    <div class="modal-dialog selector">
         <div class="modal-header">
             <div style="display: flex; align-items: center; gap: 8px;">
                 <h3 id="scenario-modal-title">Select Presentation Scenario</h3>
                 <span class="badge" id="scenario-count-badge">0</span>
             </div>
-            <button type="button" class="modal-close" onclick="closeScenarioModal()">Close</button>
+            <button type="button" class="modal-close" onclick="ScenarioSelector.close()">Close</button>
         </div>
         <div class="modal-toolbar">
-            <input type="text" id="scenario-search-input" placeholder="Search for name, ID, format or claim..." oninput="renderScenarioGrid()">
-            <div class="filter-group" id="scenario-filter-group">
-                <button type="button" class="filter-btn active" data-filter="all" onclick="setScenarioFilter('all')">All</button>
-                <button type="button" class="filter-btn" data-filter="dc+sd-jwt" onclick="setScenarioFilter('dc+sd-jwt')">SD-JWT</button>
-                <button type="button" class="filter-btn" data-filter="mso_mdoc" onclick="setScenarioFilter('mso_mdoc')">ISO mdoc</button>
-                <button type="button" class="filter-btn" data-filter="multi" onclick="setScenarioFilter('multi')">Multi-Credential</button>
-                <button type="button" class="filter-btn" data-filter="success" onclick="setScenarioFilter('success')">Success Test</button>
-                <button type="button" class="filter-btn" data-filter="error" onclick="setScenarioFilter('error')">Error Test</button>
-            </div>
+            <button type="button" class="filter-btn" id="selector-filter-toggle">Filters</button>
+            <input type="text" id="scenario-search-input" placeholder="Search name, ID, claim, type&hellip;  several words = all, -word excludes">
+            <span class="desc legend"><span class="chip exp-success">success</span> <span class="chip exp-error">error</span> <span class="chip exp-none">not set</span> &nbsp;&uarr;&darr; move &middot; Enter select</span>
         </div>
-        <div class="modal-body">
-            <div id="scenario-card-grid" class="scenario-grid"></div>
-            <p id="scenario-empty-state" class="desc hidden" style="text-align: center; padding: 24px 0;">No suitable scenarios found</p>
+        <div class="selector-body">
+            <nav id="selector-facets" aria-label="Filters"></nav>
+            <div id="selector-list-wrap">
+                <p id="scenario-empty-state" class="desc hidden" style="text-align: center; padding: 24px 0;">No suitable scenarios found</p>
+                <div id="selector-list"></div>
+            </div>
+            <aside id="selector-preview" aria-label="Scenario details"></aside>
         </div>
     </div>
 </div>
 
+<script src="scenario-selector.js"></script>
 <script>
     let pollInterval = null;
     let activeSessionId = null;
     let availableScenarios = {};
     let selectedScenarioId = '';
-    let scenarioFilter = 'all';
+    let runScenarioId = '';
     let availableIssuanceScenarios = {};
 
     function escapeHtml(str) {
@@ -409,7 +413,11 @@
                     selectedScenarioId = (data.activeScenarioId && availableScenarios[data.activeScenarioId])
                         ? data.activeScenarioId
                         : (keys[0] || '');
-                    updateActiveScenarioUI();
+                    ScenarioSelector.load(availableScenarios);
+                    // a link such as /#scenario=pid_sdjwt_name opens that scenario
+                    const linked = new URLSearchParams(location.hash.slice(1)).get('scenario');
+                    if (linked && ScenarioSelector.has(linked)) selectScenario(linked);
+                    else updateActiveScenarioUI();
                 }
             })
             .catch(err => {
@@ -436,6 +444,7 @@
             return;
         }
 
+        document.getElementById('scenario-position').textContent = ScenarioSelector.position();
         nameEl.textContent = sc.name || selectedScenarioId;
         idEl.textContent = selectedScenarioId;
         descEl.textContent = sc.description || '';
@@ -470,111 +479,10 @@
         }
     }
 
-    function openScenarioModal() {
-        document.getElementById('scenario-search-input').value = '';
-        setScenarioFilter('all');
-        document.getElementById('scenario-modal').classList.remove('hidden');
-        document.getElementById('scenario-search-input').focus();
-    }
-
-    function closeScenarioModal() {
-        document.getElementById('scenario-modal').classList.add('hidden');
-    }
-
-    function setScenarioFilter(filter) {
-        scenarioFilter = filter;
-        document.querySelectorAll('#scenario-filter-group .filter-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.filter === filter);
-        });
-        renderScenarioGrid();
-    }
-
-    function renderScenarioGrid() {
-        const grid = document.getElementById('scenario-card-grid');
-        const emptyState = document.getElementById('scenario-empty-state');
-        const countBadge = document.getElementById('scenario-count-badge');
-        const query = (document.getElementById('scenario-search-input').value || '').trim().toLowerCase();
-
-        grid.innerHTML = '';
-        const allIds = Object.keys(availableScenarios);
-
-        const filteredIds = allIds.filter(id => {
-            const sc = availableScenarios[id];
-            const meta = getScenarioMeta(sc);
-
-            if (scenarioFilter === 'multi' && meta.credCount <= 1) return false;
-            if ((scenarioFilter === 'dc+sd-jwt' || scenarioFilter === 'mso_mdoc') && !meta.formats.includes(scenarioFilter)) return false;
-            if (scenarioFilter === 'success' && meta.expectedOutcome !== 'success') return false;
-            if (scenarioFilter === 'error' && meta.expectedOutcome !== 'error') return false;
-
-            if (!query) return true;
-            const haystack = [
-                id,
-                sc.name || '',
-                sc.description || '',
-                meta.formats.join(' '),
-                meta.claimNames.join(' ')
-            ].join(' ').toLowerCase();
-            return haystack.includes(query);
-        });
-
-        countBadge.textContent = `${filteredIds.length} / ${allIds.length}`;
-
-        if (filteredIds.length === 0) {
-            emptyState.classList.remove('hidden');
-            return;
-        }
-        emptyState.classList.add('hidden');
-
-        filteredIds.forEach(id => {
-            const sc = availableScenarios[id];
-            const meta = getScenarioMeta(sc);
-            const isActive = id === selectedScenarioId;
-
-            const card = document.createElement('button');
-            card.type = 'button';
-            const outcomeClass = meta.expectedOutcome ? ` outcome-${meta.expectedOutcome}` : '';
-            card.className = 'scenario-card' + outcomeClass + (isActive ? ' active' : '');
-            card.onclick = () => selectScenario(id);
-
-            const maxClaims = 5;
-            const visibleClaims = meta.claimNames.slice(0, maxClaims);
-            const extraCount = meta.claimNames.length - visibleClaims.length;
-            const claimsText = visibleClaims.length > 0
-                ? visibleClaims.join(', ') + (extraCount > 0 ? ` (+${extraCount})` : '')
-                : 'No specific claims';
-
-            const outcomeBadge = meta.expectedOutcome === 'success'
-                ? '<span class="badge badge-ok">Expected: Success</span>'
-                : (meta.expectedOutcome === 'error' ? '<span class="badge badge-error">Expected: Error</span>' : '');
-
-            const badgesHtml = [
-                outcomeBadge,
-                ...meta.formats.map(f => `<span class="badge">${escapeHtml(f)}</span>`),
-                meta.logicBadge ? `<span class="badge badge-ok">${escapeHtml(meta.logicBadge)}</span>` : ''
-            ].filter(Boolean).join('');
-
-            card.innerHTML = `
-                <div class="scenario-card-top">
-                    <div>
-                        <div class="scenario-card-title">${escapeHtml(sc.name || id)}</div>
-                        <div class="scenario-card-id">${escapeHtml(id)}</div>
-                    </div>
-                    ${isActive ? '<span class="badge badge-active">ACTIVE</span>' : ''}
-                </div>
-                <div class="scenario-badges">${badgesHtml}</div>
-                <p class="scenario-card-desc">${escapeHtml(sc.description || 'No description')}</p>
-                <div class="scenario-card-claims">Claims: ${escapeHtml(claimsText)}</div>
-            `;
-
-            grid.appendChild(card);
-        });
-    }
-
     function selectScenario(scenarioId) {
         selectedScenarioId = scenarioId;
+        history.replaceState(null, '', '#scenario=' + encodeURIComponent(scenarioId));
         updateActiveScenarioUI();
-        closeScenarioModal();
 
         fetch('/api/scenario/select', {
             method: 'POST',
@@ -583,14 +491,25 @@
         }).catch(err => console.error('Error while switching scenario:', err));
     }
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const modal = document.getElementById('scenario-modal');
-            if (modal && !modal.classList.contains('hidden')) {
-                closeScenarioModal();
-            }
+    // switching the scenario ends a session that is still waiting
+    function switchScenario(scenarioId, start) {
+        if (scenarioId !== selectedScenarioId && pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+            activeSessionId = null;
+            document.getElementById('qr-container').classList.add('hidden');
+            resetUI();
         }
-    });
+        selectScenario(scenarioId);
+        if (start) {
+            switchTab('presentation');
+            startOnboarding();
+        }
+    }
+
+    function stepScenario(delta) {
+        ScenarioSelector.step(delta);
+    }
 
     function loadIssuanceScenarios() {
         fetch('/api/issuance/scenarios')
@@ -684,6 +603,7 @@
         document.getElementById('status-text').textContent = 'Awaiting Wallet Callback...';
         document.getElementById('qr-container').classList.add('hidden');
 
+        runScenarioId = selectedScenarioId;
         const url = selectedScenarioId
             ? `/api/presentation/initiate?scenario=${encodeURIComponent(selectedScenarioId)}`
             : '/api/presentation/initiate';
@@ -723,9 +643,13 @@
             .then(data => {
                 if (data.status === 'SUCCESS') {
                     clearInterval(pollInterval);
+                    pollInterval = null;
+                    ScenarioSelector.recordRun(runScenarioId, 'success');
                     displaySuccess(data);
                 } else if (data.status === 'FAILED') {
                     clearInterval(pollInterval);
+                    pollInterval = null;
+                    ScenarioSelector.recordRun(runScenarioId, 'error');
                     alert('Validation failed: ' + (data.errors || []).join(', '));
                     resetUI();
                 }
@@ -920,6 +844,10 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        ScenarioSelector.init({
+            getSelectedId: () => selectedScenarioId,
+            onSelect: switchScenario
+        });
         loadScenarios();
         toggleIssuanceFields();
     });
