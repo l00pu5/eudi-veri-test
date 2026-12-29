@@ -24,6 +24,20 @@
         Loading results from RP backend...
     </div>
 
+    <div id="revocation-section" class="hidden" style="margin-bottom: 16px;">
+        <h2 style="font-size: 15px; margin: 0 0 6px 0;">Revocation Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Credential</th>
+                    <th>Status</th>
+                    <th>Status List</th>
+                </tr>
+            </thead>
+            <tbody id="revocation-body"></tbody>
+        </table>
+    </div>
+
     <h2 style="font-size: 15px; margin: 0 0 6px 0;">Transmitted Claims</h2>
     <table>
         <thead>
@@ -69,6 +83,7 @@
     </div>
 </div>
 
+<script src="revocation-status.js"></script>
 <script>
     function escapeHtml(str) {
         return String(str)
@@ -254,6 +269,9 @@
         renderClaimsTable(displayClaims, presentations);
 
         if (fetchedData) {
+            document.getElementById('revocation-section').classList.remove('hidden');
+            RevocationStatus.renderRows(document.getElementById('revocation-body'), fetchedData.revocationDetails);
+
             const hasMdoc = formatsList.some(f => f === 'ISO mdoc' || String(f).includes('ISO mdoc'));
             const hasSdJwt = formatsList.some(f => f === 'SD-JWT VC' || String(f).includes('SD-JWT VC'))
                 || (!hasMdoc && (fetchedData.integrityLog || []).length > 0);

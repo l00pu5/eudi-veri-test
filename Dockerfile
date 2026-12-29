@@ -24,6 +24,7 @@ COPY styles_support.css ./
 COPY util/logger.js ./util/
 COPY scenarios.json ./
 COPY issuance_scenarios.json ./
+COPY revocation-status.js ./
 
 RUN chown -R node:node /app
 USER node

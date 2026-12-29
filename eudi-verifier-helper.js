@@ -1256,9 +1256,13 @@ class EUDIVerifier {
     }
 
     try {
-      await this._checkRevocationStatus(result.claims.status);
+      await this._checkRevocationStatus(result.claims.status, result);
       result.verifiedPillars.revocationStatus = true;
     } catch (err) {
+      if (!result.revocationDetails) {
+        const ref = result.claims.status?.status_list;
+        result.revocationDetails = { checked: false, status: 'CHECK_FAILED', uri: ref?.uri, idx: ref?.idx, error: err.message };
+      }
       result.errors.push(`Stage 3 (Revocation Status) failed: ${err.message}`);
     }
 
@@ -1388,6 +1392,9 @@ class EUDIVerifier {
     }
 
     result.verifiedPillars.revocationStatus = true;
+
+    // the status in the MSO is not evaluated yet; report that instead of a silent "ok"
+    result.revocationDetails = { checked: false, status: 'NOT_CHECKED' };
 
     if (wiaToken) {
       try {

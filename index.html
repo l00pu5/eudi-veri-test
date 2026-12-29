@@ -173,6 +173,24 @@
                 <p class="desc">Presentation not completed</p>
             </div>
 
+            <div id="failed-view" class="hidden">
+                <h2>Presentation Failed</h2>
+                <p class="desc" id="failed-errors"></p>
+                <div id="failed-revocation">
+                    <h3 style="font-size: 14px; margin: 16px 0 6px 0;">Revocation Status</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Credential</th>
+                                <th>Status</th>
+                                <th>Status List</th>
+                            </tr>
+                        </thead>
+                        <tbody id="failed-revocation-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
             <div id="success-view" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e5e5; padding-bottom: 8px;">
                     <h2 style="margin: 0; border: none; padding: 0;">Verified Presentation</h2>
@@ -182,6 +200,18 @@
                     </div>
                 </div>
                 <p class="desc" id="transport-desc" style="margin-top: 8px;"></p>
+
+                <h3 style="font-size: 14px; margin: 16px 0 6px 0;">Revocation Status</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Credential</th>
+                            <th>Status</th>
+                            <th>Status List</th>
+                        </tr>
+                    </thead>
+                    <tbody id="revocation-body"></tbody>
+                </table>
 
                 <h3 style="font-size: 14px; margin: 16px 0 6px 0;">Transmitted Claims</h3>
                 <table>
@@ -254,6 +284,7 @@
 </div>
 
 <script src="scenario-selector.js"></script>
+<script src="revocation-status.js"></script>
 <script>
     let pollInterval = null;
     let activeSessionId = null;
@@ -650,6 +681,7 @@
                     clearInterval(pollInterval);
                     pollInterval = null;
                     ScenarioSelector.recordRun(runScenarioId, 'error');
+                    displayFailure(data);
                     alert('Validation failed: ' + (data.errors || []).join(', '));
                     resetUI();
                 }
@@ -657,8 +689,20 @@
             .catch(err => console.error('Polling error:', err));
     }
 
+    // replaces an earlier result, so that its status cannot be mistaken for the current one
+    function displayFailure(data) {
+        const details = data.revocationDetails || [];
+        document.getElementById('placeholder').classList.add('hidden');
+        document.getElementById('success-view').classList.add('hidden');
+        document.getElementById('failed-view').classList.remove('hidden');
+        document.getElementById('failed-errors').textContent = (data.errors || []).join('; ');
+        document.getElementById('failed-revocation').classList.toggle('hidden', details.length === 0);
+        RevocationStatus.renderRows(document.getElementById('failed-revocation-body'), details);
+    }
+
     function displaySuccess(data) {
         document.getElementById('placeholder').classList.add('hidden');
+        document.getElementById('failed-view').classList.add('hidden');
         document.getElementById('success-view').classList.remove('hidden');
         document.getElementById('status-container').classList.add('hidden');
         document.getElementById('btn-initiate').disabled = false;
@@ -677,6 +721,7 @@
             transportDesc.textContent = 'Reponse has been transmitted unencrypted (plain text)';
         }
 
+        RevocationStatus.renderRows(document.getElementById('revocation-body'), data.revocationDetails);
         renderDynamicClaims(data.claims || {}, data.presentations);
 
         const formatsList = Array.isArray(data.formats) && data.formats.length > 0

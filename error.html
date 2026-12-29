@@ -80,7 +80,25 @@
         EUDI Wallet &bull; OpenID4VP Direct Post Error Handler
     </footer>
 
+    <script src="revocation-status.js"></script>
     <script>
+        // one row per credential, above the session ID
+        function showRevocation(details) {
+            const entries = RevocationStatus.list(details);
+            entries.forEach(entry => {
+                const row = document.createElement('div');
+                row.className = 'details-row';
+                const label = document.createElement('span');
+                label.className = 'details-label';
+                label.textContent = entries.length > 1 ? `Revocation Status (${entry.credential})` : 'Revocation Status';
+                const value = document.createElement('span');
+                value.className = entry.level === 'error' ? 'details-value danger' : 'details-value';
+                value.textContent = `${entry.label}: ${entry.text}` + (entry.uri ? ` (index ${entry.idx})` : '');
+                row.append(label, value);
+                document.getElementById('row-session-id').before(row);
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
             const errCode = params.get('error') || 'unknown_error';
@@ -103,6 +121,7 @@
                         if (data && data.errors && data.errors.length > 0) {
                             document.getElementById('display-error-desc').innerText = data.errors.join('; ');
                         }
+                        showRevocation(data.revocationDetails);
                     })
                     .catch(e => console.log('Status polling optional:', e));
             }

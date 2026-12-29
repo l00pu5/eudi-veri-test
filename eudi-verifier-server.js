@@ -1571,7 +1571,7 @@ app.post('/api/presentation/callback', testBehavior.replaceResponseUriReply(() =
 
     (verificationResult.revocationDetails || []).forEach(rev => {
       if (rev.uri !== undefined) {
-        console.log("[RP] 🔎 TSL:", state, rev.uri, rev.idx, rev.stastus);
+        console.log("[RP] 🔎 TSL:", state, rev.uri, rev.idx, rev.status);
       }
       else {
         console.log("[RP] no revocation info present on credential");
@@ -1642,6 +1642,7 @@ app.post('/api/presentation/callback', testBehavior.replaceResponseUriReply(() =
       console.error(`[RP] ❌ verification has failed:`, verificationResult.errors);
       tx.status = 'FAILED';
       tx.errors = verificationResult.errors;
+      tx.revocationDetails = verificationResult.revocationDetails || [];
       transactionStore.set(state, tx);
 
       const errDesc = verificationResult.errors ? verificationResult.errors.join('; ') : 'Cryptographic verification has failed';
@@ -1689,7 +1690,8 @@ app.get('/api/presentation/status', (req, res) => {
     return res.json({
       success: false,
       status: 'FAILED',
-      errors: tx.errors
+      errors: tx.errors,
+      revocationDetails: tx.revocationDetails || []
     });
   }
 
