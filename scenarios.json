@@ -11410,7 +11410,7 @@
     },
     "pid_both_claim_sets_aki_or": {
       "name": "PID (SD-JWT or mdoc) - claim_sets_aki",
-      "description": "SD-JWT and mdoc PID as alternatives",
+      "description": "Requets attributes from the PID (SD-JWT or mdoc); claim_sets + aki + credential_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11434,16 +11434,16 @@
               }
             ],
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
             "claim_sets": [
               [
@@ -11476,16 +11476,16 @@
             "format": "mso_mdoc",
             "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]},
-              {"id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name"]},
-              {"id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title"]},
-              {"id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth"]},
-              {"id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street"]},
-              {"id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city"]},
-              {"id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code"]},
-              {"id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country"]}
+              { "id": "c_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birthdate", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "c_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "c_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "c_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "c_street_address", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "c_locality", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "c_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "c_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] }
             ],
             "claim_sets": [
               [
@@ -11525,13 +11525,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["de_pid_credential"], ["pid_mdoc_credential"]]}
+          { "options": [ [ "de_pid_credential" ], [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_both_claim_sets_aki_and": {
       "name": "PID (SD-JWT and mdoc) - claim_sets_aki",
-      "description": "SD-JWT and mdoc PID are both required",
+      "description": "Requests attributes from the PID (SD-JWT & mdoc); tests aki + claim_sets + credential_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11543,7 +11543,7 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "trusted_authorities": [
               {
                 "type": "aki",
@@ -11555,16 +11555,16 @@
               }
             ],
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
             "claim_sets": [
               [
@@ -11595,18 +11595,18 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]},
-              {"id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name"]},
-              {"id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title"]},
-              {"id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth"]},
-              {"id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street"]},
-              {"id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city"]},
-              {"id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code"]},
-              {"id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country"]}
+              { "id": "c_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birthdate", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "c_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "c_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "c_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "c_street_address", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "c_locality", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "c_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "c_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] }
             ],
             "claim_sets": [
               [
@@ -11646,13 +11646,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["de_pid_credential", "pid_mdoc_credential"]]}
+          { "options": [ [ "de_pid_credential", "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_sdjwt_aki_03": {
       "name": "PID (SD-JWT) - aki (current certs)",
-      "description": "pid_sdjwt_aki with current certificates",
+      "description": "Requests attributes from the PID (SD-JWT); tests aki",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11664,7 +11664,7 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "trusted_authorities": [
               {
                 "type": "aki",
@@ -11676,16 +11676,16 @@
               }
             ],
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ]
           }
         ]
@@ -11693,7 +11693,7 @@
     },
     "pid_both_aki_or": {
       "name": "PID (SD-JWT or mdoc) - aki",
-      "description": "SD-JWT and mdoc PID as alternatives",
+      "description": "Requests attributes from the PID (SD-JWT or mdoc); tests aki",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11705,7 +11705,7 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "trusted_authorities": [
               {
                 "type": "aki",
@@ -11717,33 +11717,33 @@
               }
             ],
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ]
           },
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]},
-              {"id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name"]},
-              {"id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title"]},
-              {"id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth"]},
-              {"id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street"]},
-              {"id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city"]},
-              {"id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code"]},
-              {"id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country"]}
+              { "id": "c_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birthdate", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "c_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "c_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "c_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "c_street_address", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "c_locality", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "c_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "c_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] }
             ],
             "trusted_authorities": [
               {
@@ -11758,13 +11758,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["de_pid_credential"], ["pid_mdoc_credential"]]}
+          { "options": [ [ "de_pid_credential" ], [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_both_aki_and": {
       "name": "PID (SD-JWT and mdoc) - aki",
-      "description": "SD-JWT and mdoc PID are both required",
+      "description": "Requests attributes from the PID (SD-JWT & mdoc); tests aki",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11776,7 +11776,7 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "trusted_authorities": [
               {
                 "type": "aki",
@@ -11788,33 +11788,33 @@
               }
             ],
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ]
           },
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]},
-              {"id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name"]},
-              {"id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title"]},
-              {"id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth"]},
-              {"id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street"]},
-              {"id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city"]},
-              {"id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code"]},
-              {"id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country"]}
+              { "id": "c_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birthdate", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "c_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "c_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "c_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "c_street_address", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "c_locality", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "c_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "c_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] }
             ],
             "trusted_authorities": [
               {
@@ -11829,13 +11829,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["de_pid_credential", "pid_mdoc_credential"]]}
+          { "options": [ [ "de_pid_credential", "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_sdjwt_claim_sets_03": {
       "name": "PID (SD-JWT) - claim_sets (current certs)",
-      "description": "pid_sdjwt_claim_sets with current certificates",
+      "description": "Requests attributes from the PID (SD-JWT); tests claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11847,18 +11847,18 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
             "claim_sets": [
               [
@@ -11891,7 +11891,7 @@
     },
     "pid_both_claim_sets_or": {
       "name": "PID (SD-JWT or mdoc) - claim_sets",
-      "description": "SD-JWT and mdoc PID as alternatives",
+      "description": "Requests attributes from the PID (SD-JWT or mdoc); tests claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -11903,18 +11903,18 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
             "claim_sets": [
               [
@@ -11945,18 +11945,18 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]},
-              {"id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name"]},
-              {"id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title"]},
-              {"id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth"]},
-              {"id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street"]},
-              {"id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city"]},
-              {"id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code"]},
-              {"id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country"]}
+              { "id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country" ] }
             ],
             "claim_sets": [
               [
@@ -11986,13 +11986,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["de_pid_credential"], ["pid_mdoc_credential"]]}
+          { "options": [ [ "de_pid_credential" ], [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_both_claim_sets_and": {
       "name": "PID (SD-JWT and mdoc) - claim_sets",
-      "description": "SD-JWT and mdoc PID are both required",
+      "description": "Requests attributes from the PID (SD-JWT and mdoc); tests claim_ets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -12004,18 +12004,18 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_locality", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_locality", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
             "claim_sets": [
               [
@@ -12046,18 +12046,18 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_birthdate", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]},
-              {"id": "c_birth_name", "path": ["eu.europa.ec.eudi.pid.de.1", "birth_name"]},
-              {"id": "c_title", "path": ["eu.europa.ec.eudi.pid.de.1", "academic_title"]},
-              {"id": "c_place_of_birth", "path": ["eu.europa.ec.eudi.pid.1", "place_of_birth"]},
-              {"id": "c_street_address", "path": ["eu.europa.ec.eudi.pid.1", "resident_street"]},
-              {"id": "c_locality", "path": ["eu.europa.ec.eudi.pid.1", "resident_city"]},
-              {"id": "c_postal_code", "path": ["eu.europa.ec.eudi.pid.1", "resident_postal_code"]},
-              {"id": "c_country", "path": ["eu.europa.ec.eudi.pid.1", "resident_country"]}
+              { "id": "c_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_birthdate", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] },
+              { "id": "c_birth_name", "path": [ "eu.europa.ec.eudi.pid.de.1", "birth_name" ] },
+              { "id": "c_title", "path": [ "eu.europa.ec.eudi.pid.de.1", "academic_title" ] },
+              { "id": "c_place_of_birth", "path": [ "eu.europa.ec.eudi.pid.1", "place_of_birth" ] },
+              { "id": "c_street_address", "path": [ "eu.europa.ec.eudi.pid.1", "resident_street" ] },
+              { "id": "c_locality", "path": [ "eu.europa.ec.eudi.pid.1", "resident_city" ] },
+              { "id": "c_postal_code", "path": [ "eu.europa.ec.eudi.pid.1", "resident_postal_code" ] },
+              { "id": "c_country", "path": [ "eu.europa.ec.eudi.pid.1", "resident_country" ] }
             ],
             "claim_sets": [
               [
@@ -12087,13 +12087,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["de_pid_credential", "pid_mdoc_credential"]]}
+          { "options": [ [ "de_pid_credential", "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "empid_sdjwt_full_cls": {
       "name": "Employee ID (SD-JWT) - all claims w/ claim_sets",
-      "description": "All claims, fallback to the name",
+      "description": "Requests attributes from the PID (SD-JWT); claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -12105,28 +12105,28 @@
           {
             "id": "employee_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:company:employee_id:1"]},
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"},
-              {"path": ["employee_id"], "id": "c_employee_id"},
-              {"path": ["department"], "id": "c_department"},
-              {"path": ["role"], "id": "c_role"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" },
+              { "path": [ "employee_id" ], "id": "c_employee_id" },
+              { "path": [ "department" ], "id": "c_department" },
+              { "path": [ "role" ], "id": "c_role" }
             ],
             "claim_sets": [
-              ["c_given_name", "c_family_name", "c_employee_id", "c_department", "c_role"],
-              ["c_given_name", "c_family_name"]
+              [ "c_given_name", "c_family_name", "c_employee_id", "c_department", "c_role" ],
+              [ "c_given_name", "c_family_name" ]
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["employee_credential"]]}
+          { "options": [ [ "employee_credential" ] ] }
         ]
       }
     },
     "mdl_mdoc_full_nondomestic_cls": {
       "name": "mDL (mdoc) - all claims (non-domestic) w/ claim_sets",
-      "description": "All claims, with a reduced fallback set",
+      "description": "Requests multiple claims from the PID (mdoc); claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -12138,30 +12138,24 @@
           {
             "id": "mdl_full_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"]},
-              {"id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"]},
-              {"id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"]},
-              {"id": "claim_birth_place", "path": ["org.iso.18013.5.1", "birth_place"]},
-              {"id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"]},
-              {"id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"]},
-              {"id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"]},
-              {"id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"]},
-              {"id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"]},
-              {"id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"]},
-              {
-                "id": "claim_driving_privileges",
-                "path": ["org.iso.18013.5.1", "driving_privileges"]
-              },
-              {
-                "id": "claim_un_distinguishing_sign",
-                "path": ["org.iso.18013.5.1", "un_distinguishing_sign"]
-              },
-              {"id": "claim_age_over_14", "path": ["org.iso.18013.5.1", "age_over_14"]},
-              {"id": "claim_age_over_16", "path": ["org.iso.18013.5.1", "age_over_16"]},
-              {"id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"]},
-              {"id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"]}
+              { "id": "claim_family_name", "path": [ "org.iso.18013.5.1", "family_name" ] },
+              { "id": "claim_given_name", "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "id": "claim_birth_date", "path": [ "org.iso.18013.5.1", "birth_date" ] },
+              { "id": "claim_birth_place", "path": [ "org.iso.18013.5.1", "birth_place" ] },
+              { "id": "claim_issue_date", "path": [ "org.iso.18013.5.1", "issue_date" ] },
+              { "id": "claim_expiry_date", "path": [ "org.iso.18013.5.1", "expiry_date" ] },
+              { "id": "claim_issuing_country", "path": [ "org.iso.18013.5.1", "issuing_country" ] },
+              { "id": "claim_issuing_authority", "path": [ "org.iso.18013.5.1", "issuing_authority" ] },
+              { "id": "claim_document_number", "path": [ "org.iso.18013.5.1", "document_number" ] },
+              { "id": "claim_portrait", "path": [ "org.iso.18013.5.1", "portrait" ] },
+              { "id": "claim_driving_privileges", "path": [ "org.iso.18013.5.1", "driving_privileges" ] },
+              { "id": "claim_un_distinguishing_sign", "path": [ "org.iso.18013.5.1", "un_distinguishing_sign" ] },
+              { "id": "claim_age_over_14", "path": [ "org.iso.18013.5.1", "age_over_14" ] },
+              { "id": "claim_age_over_16", "path": [ "org.iso.18013.5.1", "age_over_16" ] },
+              { "id": "claim_age_over_18", "path": [ "org.iso.18013.5.1", "age_over_18" ] },
+              { "id": "claim_age_over_21", "path": [ "org.iso.18013.5.1", "age_over_21" ] }
             ],
             "claim_sets": [
               [
@@ -12182,7 +12176,7 @@
                 "claim_age_over_18",
                 "claim_age_over_21"
               ],
-              ["claim_family_name", "claim_given_name", "claim_driving_privileges"]
+              [ "claim_family_name", "claim_given_name", "claim_driving_privileges" ]
             ]
           }
         ]
@@ -12190,7 +12184,7 @@
     },
     "mdl_mdoc_full_domestic_cls": {
       "name": "mDL (mdoc) - all claims (domestic) w/ claim_sets",
-      "description": "All claims, with a reduced fallback set",
+      "description": "Requests attributes from the PID (mdoc); claim_sets, domestic namespace only",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -12202,18 +12196,12 @@
           {
             "id": "mdl_full_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"]},
-              {
-                "id": "claim_digital_issuedate",
-                "path": ["org.iso.18013.5.1.DE", "digital_issuedate"]
-              },
-              {"id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"]},
-              {
-                "id": "claim_driving_privileges",
-                "path": ["org.iso.18013.5.1.DE", "driving_privileges"]
-              }
+              { "id": "claim_digital_issuer", "path": [ "org.iso.18013.5.1.DE", "digital_issuer" ] },
+              { "id": "claim_digital_issuedate", "path": [ "org.iso.18013.5.1.DE", "digital_issuedate" ] },
+              { "id": "claim_portrait_present", "path": [ "org.iso.18013.5.1.DE", "portrait_present" ] },
+              { "id": "claim_driving_privileges", "path": [ "org.iso.18013.5.1.DE", "driving_privileges" ] }
             ],
             "claim_sets": [
               [
@@ -12222,7 +12210,7 @@
                 "claim_portrait_present",
                 "claim_driving_privileges"
               ],
-              ["claim_digital_issuer", "claim_driving_privileges"]
+              [ "claim_digital_issuer", "claim_driving_privileges" ]
             ]
           }
         ]
@@ -12230,7 +12218,7 @@
     },
     "mdl_mdoc_full_all_cls": {
       "name": "mDL (mdoc) - all claims (both namespaces) w/ claim_sets",
-      "description": "All claims, with a reduced fallback set",
+      "description": "Reqiests attributes from the PID (mdoc); both namespaces, claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -12242,40 +12230,28 @@
           {
             "id": "mdl_full_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"id": "claim_family_name", "path": ["org.iso.18013.5.1", "family_name"]},
-              {"id": "claim_given_name", "path": ["org.iso.18013.5.1", "given_name"]},
-              {"id": "claim_birth_date", "path": ["org.iso.18013.5.1", "birth_date"]},
-              {"id": "claim_birth_place", "path": ["org.iso.18013.5.1", "birth_place"]},
-              {"id": "claim_issue_date", "path": ["org.iso.18013.5.1", "issue_date"]},
-              {"id": "claim_expiry_date", "path": ["org.iso.18013.5.1", "expiry_date"]},
-              {"id": "claim_issuing_country", "path": ["org.iso.18013.5.1", "issuing_country"]},
-              {"id": "claim_issuing_authority", "path": ["org.iso.18013.5.1", "issuing_authority"]},
-              {"id": "claim_document_number", "path": ["org.iso.18013.5.1", "document_number"]},
-              {"id": "claim_portrait", "path": ["org.iso.18013.5.1", "portrait"]},
-              {
-                "id": "claim_driving_privileges",
-                "path": ["org.iso.18013.5.1", "driving_privileges"]
-              },
-              {
-                "id": "claim_un_distinguishing_sign",
-                "path": ["org.iso.18013.5.1", "un_distinguishing_sign"]
-              },
-              {"id": "claim_age_over_14", "path": ["org.iso.18013.5.1", "age_over_14"]},
-              {"id": "claim_age_over_16", "path": ["org.iso.18013.5.1", "age_over_16"]},
-              {"id": "claim_age_over_18", "path": ["org.iso.18013.5.1", "age_over_18"]},
-              {"id": "claim_age_over_21", "path": ["org.iso.18013.5.1", "age_over_21"]},
-              {"id": "claim_digital_issuer", "path": ["org.iso.18013.5.1.DE", "digital_issuer"]},
-              {
-                "id": "claim_digital_issuedate",
-                "path": ["org.iso.18013.5.1.DE", "digital_issuedate"]
-              },
-              {"id": "claim_portrait_present", "path": ["org.iso.18013.5.1.DE", "portrait_present"]},
-              {
-                "id": "claim_driving_privileges_de",
-                "path": ["org.iso.18013.5.1.DE", "driving_privileges"]
-              }
+              { "id": "claim_family_name", "path": [ "org.iso.18013.5.1", "family_name" ] },
+              { "id": "claim_given_name", "path": [ "org.iso.18013.5.1", "given_name" ] },
+              { "id": "claim_birth_date", "path": [ "org.iso.18013.5.1", "birth_date" ] },
+              { "id": "claim_birth_place", "path": [ "org.iso.18013.5.1", "birth_place" ] },
+              { "id": "claim_issue_date", "path": [ "org.iso.18013.5.1", "issue_date" ] },
+              { "id": "claim_expiry_date", "path": [ "org.iso.18013.5.1", "expiry_date" ] },
+              { "id": "claim_issuing_country", "path": [ "org.iso.18013.5.1", "issuing_country" ] },
+              { "id": "claim_issuing_authority", "path": [ "org.iso.18013.5.1", "issuing_authority" ] },
+              { "id": "claim_document_number", "path": [ "org.iso.18013.5.1", "document_number" ] },
+              { "id": "claim_portrait", "path": [ "org.iso.18013.5.1", "portrait" ] },
+              { "id": "claim_driving_privileges", "path": [ "org.iso.18013.5.1", "driving_privileges" ] },
+              { "id": "claim_un_distinguishing_sign", "path": [ "org.iso.18013.5.1", "un_distinguishing_sign" ] },
+              { "id": "claim_age_over_14", "path": [ "org.iso.18013.5.1", "age_over_14" ] },
+              { "id": "claim_age_over_16", "path": [ "org.iso.18013.5.1", "age_over_16" ] },
+              { "id": "claim_age_over_18", "path": [ "org.iso.18013.5.1", "age_over_18" ] },
+              { "id": "claim_age_over_21", "path": [ "org.iso.18013.5.1", "age_over_21" ] },
+              { "id": "claim_digital_issuer", "path": [ "org.iso.18013.5.1.DE", "digital_issuer" ] },
+              { "id": "claim_digital_issuedate", "path": [ "org.iso.18013.5.1.DE", "digital_issuedate" ] },
+              { "id": "claim_portrait_present", "path": [ "org.iso.18013.5.1.DE", "portrait_present" ] },
+              { "id": "claim_driving_privileges_de", "path": [ "org.iso.18013.5.1.DE", "driving_privileges" ] }
             ],
             "claim_sets": [
               [
@@ -12321,15 +12297,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt"
       },
-      "payloadOverrides": {"nonce": null},
+      "payloadOverrides": { "nonce": null },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_age_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -12344,15 +12320,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt"
       },
-      "payloadOverrides": {"scope": "pid"},
+      "payloadOverrides": { "scope": "pid" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_age_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -12367,15 +12343,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt"
       },
-      "headerOverrides": {"typ": "invalid-req-type"},
+      "headerOverrides": { "typ": "invalid-req-type" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_age_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -12390,15 +12366,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_name_age.jwt"
       },
-      "payloadOverrides": {"response_mode": "plain_post"},
+      "payloadOverrides": { "response_mode": "plain_post" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_age_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -12418,36 +12394,36 @@
           {
             "id": "pid_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "employee_id_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:company:employee_id:1"]},
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "mdl_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"path": ["org.iso.18013.5.1", "given_name"], "id": "c_given_name"},
-              {"path": ["org.iso.18013.5.1", "family_name"], "id": "c_family_name"}
+              { "path": [ "org.iso.18013.5.1", "given_name" ], "id": "c_given_name" },
+              { "path": [ "org.iso.18013.5.1", "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_sd_jwt"], ["employee_id_sd_jwt"], ["mdl_mdoc"]]}
+          { "options": [ [ "pid_sd_jwt" ], [ "employee_id_sd_jwt" ], [ "mdl_mdoc" ] ] }
         ]
       }
     },
@@ -12465,46 +12441,46 @@
           {
             "id": "pid_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "pid_mdoc",
             "format": "mso_mdoc",
             "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"], "id": "c_family_name"},
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"], "id": "c_given_name"}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ], "id": "c_family_name" },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ], "id": "c_given_name" }
             ],
-            "claim_sets": [["c_family_name", "c_given_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_family_name", "c_given_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "employee_id_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:company:employee_id:1"]},
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "mdl_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"path": ["org.iso.18013.5.1", "given_name"], "id": "c_given_name"},
-              {"path": ["org.iso.18013.5.1", "family_name"], "id": "c_family_name"}
+              { "path": [ "org.iso.18013.5.1", "given_name" ], "id": "c_given_name" },
+              { "path": [ "org.iso.18013.5.1", "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_sd_jwt"], ["pid_mdoc"], ["employee_id_sd_jwt"], ["mdl_mdoc"]]}
+          { "options": [ [ "pid_sd_jwt" ], [ "pid_mdoc" ], [ "employee_id_sd_jwt" ], [ "mdl_mdoc" ] ] }
         ]
       }
     },
@@ -12522,36 +12498,36 @@
           {
             "id": "pid_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "employee_id_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:company:employee_id:1"]},
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "mdl_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"path": ["org.iso.18013.5.1", "given_name"], "id": "c_given_name"},
-              {"path": ["org.iso.18013.5.1", "family_name"], "id": "c_family_name"}
+              { "path": [ "org.iso.18013.5.1", "given_name" ], "id": "c_given_name" },
+              { "path": [ "org.iso.18013.5.1", "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           }
         ],
         "credential_sets": [
-          {"required": true, "options": [["pid_sd_jwt", "employee_id_sd_jwt", "mdl_mdoc"]]}
+          { "required": true, "options": [ [ "pid_sd_jwt", "employee_id_sd_jwt", "mdl_mdoc" ] ] }
         ]
       }
     },
@@ -12569,48 +12545,48 @@
           {
             "id": "pid_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "pid_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"], "id": "c_family_name"},
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"], "id": "c_given_name"}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ], "id": "c_family_name" },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ], "id": "c_given_name" }
             ],
-            "claim_sets": [["c_family_name", "c_given_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_family_name", "c_given_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "employee_id_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:company:employee_id:1"]},
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "mdl_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"path": ["org.iso.18013.5.1", "given_name"], "id": "c_given_name"},
-              {"path": ["org.iso.18013.5.1", "family_name"], "id": "c_family_name"}
+              { "path": [ "org.iso.18013.5.1", "given_name" ], "id": "c_given_name" },
+              { "path": [ "org.iso.18013.5.1", "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           }
         ],
         "credential_sets": [
           {
             "required": true,
-            "options": [["pid_sd_jwt", "pid_mdoc", "employee_id_sd_jwt", "mdl_mdoc"]]
+            "options": [ [ "pid_sd_jwt", "pid_mdoc", "employee_id_sd_jwt", "mdl_mdoc" ] ]
           }
         ]
       }
@@ -12629,50 +12605,50 @@
           {
             "id": "pid_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "pid_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"], "id": "c_family_name"},
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"], "id": "c_given_name"}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ], "id": "c_family_name" },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ], "id": "c_given_name" }
             ],
-            "claim_sets": [["c_family_name", "c_given_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_family_name", "c_given_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "employee_id_sd_jwt",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:company:employee_id:1"]},
+            "meta": { "vct_values": [ "urn:company:employee_id:1" ] },
             "claims": [
-              {"path": ["given_name"], "id": "c_given_name"},
-              {"path": ["family_name"], "id": "c_family_name"}
+              { "path": [ "given_name" ], "id": "c_given_name" },
+              { "path": [ "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           },
           {
             "id": "mdl_mdoc",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "org.iso.18013.5.1.mDL"},
+            "meta": { "doctype_value": "org.iso.18013.5.1.mDL" },
             "claims": [
-              {"path": ["org.iso.18013.5.1", "given_name"], "id": "c_given_name"},
-              {"path": ["org.iso.18013.5.1", "family_name"], "id": "c_family_name"}
+              { "path": [ "org.iso.18013.5.1", "given_name" ], "id": "c_given_name" },
+              { "path": [ "org.iso.18013.5.1", "family_name" ], "id": "c_family_name" }
             ],
-            "claim_sets": [["c_given_name", "c_family_name"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_family_name" ], [ "c_given_name" ] ]
           }
         ],
         "credential_sets": [
           {
             "required": true,
             "options": [
-              ["pid_sd_jwt", "employee_id_sd_jwt", "mdl_mdoc"],
-              ["pid_mdoc", "employee_id_sd_jwt", "mdl_mdoc"]
+              [ "pid_sd_jwt", "employee_id_sd_jwt", "mdl_mdoc" ],
+              [ "pid_mdoc", "employee_id_sd_jwt", "mdl_mdoc" ]
             ]
           }
         ]
@@ -12692,15 +12668,15 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_age_equal_or_over_12", "path": ["age_equal_or_over", "12"]},
-              {"id": "c_age_equal_or_over_13", "path": ["age_equal_or_over", "13"]},
-              {"id": "c_age_equal_or_over_14", "path": ["age_equal_or_over", "14"]},
-              {"id": "c_age_equal_or_over_16", "path": ["age_equal_or_over", "16"]},
-              {"id": "c_age_equal_or_over_18", "path": ["age_equal_or_over", "18"]},
-              {"id": "c_age_equal_or_over_21", "path": ["age_equal_or_over", "21"]},
-              {"id": "c_age_equal_or_over_65", "path": ["age_equal_or_over", "65"]}
+              { "id": "c_age_equal_or_over_12", "path": [ "age_equal_or_over", "12" ] },
+              { "id": "c_age_equal_or_over_13", "path": [ "age_equal_or_over", "13" ] },
+              { "id": "c_age_equal_or_over_14", "path": [ "age_equal_or_over", "14" ] },
+              { "id": "c_age_equal_or_over_16", "path": [ "age_equal_or_over", "16" ] },
+              { "id": "c_age_equal_or_over_18", "path": [ "age_equal_or_over", "18" ] },
+              { "id": "c_age_equal_or_over_21", "path": [ "age_equal_or_over", "21" ] },
+              { "id": "c_age_equal_or_over_65", "path": [ "age_equal_or_over", "65" ] }
             ],
             "claim_sets": [
               [
@@ -12739,15 +12715,15 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_age_over_12", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_12"]},
-              {"id": "c_age_over_13", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_13"]},
-              {"id": "c_age_over_14", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_14"]},
-              {"id": "c_age_over_16", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_16"]},
-              {"id": "c_age_over_18", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]},
-              {"id": "c_age_over_21", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_21"]},
-              {"id": "c_age_over_65", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_65"]}
+              { "id": "c_age_over_12", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_12" ] },
+              { "id": "c_age_over_13", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_13" ] },
+              { "id": "c_age_over_14", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_14" ] },
+              { "id": "c_age_over_16", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_16" ] },
+              { "id": "c_age_over_18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "id": "c_age_over_21", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_21" ] },
+              { "id": "c_age_over_65", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_65" ] }
             ],
             "claim_sets": [
               [
@@ -12786,15 +12762,15 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_age_equal_or_over_12", "path": ["age_equal_or_over", "12"]},
-              {"id": "c_age_equal_or_over_13", "path": ["age_equal_or_over", "13"]},
-              {"id": "c_age_equal_or_over_14", "path": ["age_equal_or_over", "14"]},
-              {"id": "c_age_equal_or_over_16", "path": ["age_equal_or_over", "16"]},
-              {"id": "c_age_equal_or_over_18", "path": ["age_equal_or_over", "18"]},
-              {"id": "c_age_equal_or_over_21", "path": ["age_equal_or_over", "21"]},
-              {"id": "c_age_equal_or_over_65", "path": ["age_equal_or_over", "65"]}
+              { "id": "c_age_equal_or_over_12", "path": [" age_equal_or_over", "12" ] },
+              { "id": "c_age_equal_or_over_13", "path": [ "age_equal_or_over", "13" ] },
+              { "id": "c_age_equal_or_over_14", "path": [ "age_equal_or_over", "14" ] },
+              { "id": "c_age_equal_or_over_16", "path": [ "age_equal_or_over", "16" ] },
+              { "id": "c_age_equal_or_over_18", "path": [ "age_equal_or_over", "18" ] },
+              { "id": "c_age_equal_or_over_21", "path": [ "age_equal_or_over", "21" ] },
+              { "id": "c_age_equal_or_over_65", "path": [ "age_equal_or_over", "65" ] }
             ],
             "claim_sets": [
               [
@@ -12819,15 +12795,15 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_age_over_12", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_12"]},
-              {"id": "c_age_over_13", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_13"]},
-              {"id": "c_age_over_14", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_14"]},
-              {"id": "c_age_over_16", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_16"]},
-              {"id": "c_age_over_18", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]},
-              {"id": "c_age_over_21", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_21"]},
-              {"id": "c_age_over_65", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_65"]}
+              { "id": "c_age_over_12", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_12" ] },
+              { "id": "c_age_over_13", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_13" ] },
+              { "id": "c_age_over_14", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_14" ] },
+              { "id": "c_age_over_16", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_16" ] },
+              { "id": "c_age_over_18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "id": "c_age_over_21", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_21" ] },
+              { "id": "c_age_over_65", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_65" ] }
             ],
             "claim_sets": [
               [
@@ -12851,7 +12827,7 @@
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential"], ["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_credential" ], [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
@@ -12869,15 +12845,15 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_age_equal_or_over_12", "path": ["age_equal_or_over", "12"]},
-              {"id": "c_age_equal_or_over_13", "path": ["age_equal_or_over", "13"]},
-              {"id": "c_age_equal_or_over_14", "path": ["age_equal_or_over", "14"]},
-              {"id": "c_age_equal_or_over_16", "path": ["age_equal_or_over", "16"]},
-              {"id": "c_age_equal_or_over_18", "path": ["age_equal_or_over", "18"]},
-              {"id": "c_age_equal_or_over_21", "path": ["age_equal_or_over", "21"]},
-              {"id": "c_age_equal_or_over_65", "path": ["age_equal_or_over", "65"]}
+              { "id": "c_age_equal_or_over_12", "path": [ "age_equal_or_over", "12" ] },
+              { "id": "c_age_equal_or_over_13", "path": [ "age_equal_or_over", "13" ] },
+              { "id": "c_age_equal_or_over_14", "path": [ "age_equal_or_over", "14" ] },
+              { "id": "c_age_equal_or_over_16", "path": [ "age_equal_or_over", "16" ] },
+              { "id": "c_age_equal_or_over_18", "path": [ "age_equal_or_over", "18" ] },
+              { "id": "c_age_equal_or_over_21", "path": [ "age_equal_or_over", "21" ] },
+              { "id": "c_age_equal_or_over_65", "path": [ "age_equal_or_over", "65" ] }
             ],
             "claim_sets": [
               [
@@ -12902,15 +12878,15 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_age_over_12", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_12"]},
-              {"id": "c_age_over_13", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_13"]},
-              {"id": "c_age_over_14", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_14"]},
-              {"id": "c_age_over_16", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_16"]},
-              {"id": "c_age_over_18", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]},
-              {"id": "c_age_over_21", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_21"]},
-              {"id": "c_age_over_65", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_65"]}
+              { "id": "c_age_over_12", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_12" ] },
+              { "id": "c_age_over_13", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_13" ] },
+              { "id": "c_age_over_14", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_14" ] },
+              { "id": "c_age_over_16", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_16" ] },
+              { "id": "c_age_over_18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "id": "c_age_over_21", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_21" ] },
+              { "id": "c_age_over_65", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_65" ] }
             ],
             "claim_sets": [
               [
@@ -12934,13 +12910,13 @@
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential", "pid_mdoc_credential"]]}
+          { "options": [ [ "pid_credential", "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_sdjwt_overasking_cls": {
       "name": "PID (SD-JWT) - overasked claim grouped out",
-      "description": "birthdate is not registered; fallback claim_set without it. Observe whether the wallet still flags overasking",
+      "description": "birthdate is not registered; fallback claim_set without it",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -12951,16 +12927,16 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_family_name", "path": ["family_name"]},
-              {"id": "c_age_equal_or_over_18", "path": ["age_equal_or_over", "18"]},
-              {"id": "c_birthdate", "path": ["birthdate"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_family_name", "path": [ "family_name" ] },
+              { "id": "c_age_equal_or_over_18", "path": [ "age_equal_or_over", "18" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] }
             ],
             "claim_sets": [
-              ["c_given_name", "c_family_name", "c_age_equal_or_over_18", "c_birthdate"],
-              ["c_given_name", "c_family_name", "c_age_equal_or_over_18"]
+              [ "c_given_name", "c_family_name", "c_age_equal_or_over_18", "c_birthdate" ],
+              [ "c_given_name", "c_family_name", "c_age_equal_or_over_18" ]
             ]
           }
         ]
@@ -12968,7 +12944,7 @@
     },
     "pid_mdoc_overasking_cls": {
       "name": "PID (mdoc) - overasked claim grouped out",
-      "description": "birth_date is not registered; fallback claim_set without it. Observe whether the wallet still flags overasking",
+      "description": "birth_date is not registered; fallback claim_set without it",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -12979,16 +12955,16 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_given_name", "path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"id": "c_family_name", "path": ["eu.europa.ec.eudi.pid.1", "family_name"]},
-              {"id": "c_age_over_18", "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]},
-              {"id": "c_birth_date", "path": ["eu.europa.ec.eudi.pid.1", "birth_date"]}
+              { "id": "c_given_name", "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "id": "c_family_name", "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] },
+              { "id": "c_age_over_18", "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] },
+              { "id": "c_birth_date", "path": [ "eu.europa.ec.eudi.pid.1", "birth_date" ] }
             ],
             "claim_sets": [
-              ["c_given_name", "c_family_name", "c_age_over_18", "c_birth_date"],
-              ["c_given_name", "c_family_name", "c_age_over_18"]
+              [ "c_given_name", "c_family_name", "c_age_over_18", "c_birth_date" ],
+              [ "c_given_name", "c_family_name", "c_age_over_18" ]
             ]
           }
         ]
@@ -12996,7 +12972,7 @@
     },
     "pid_mdoc_crs_test": {
       "name": "PID (mdoc) - credential_sets, one required and one optional set",
-      "description": "mdoc counterpart of pid_sdjwt_crs_test",
+      "description": "Requests attributes from the PID (mdoc); credential_sets with 1 mandatory + 1 optional entry",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13008,30 +12984,30 @@
           {
             "id": "pid_required",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
             ]
           },
           {
             "id": "pid_optional",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]}
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_required"]], "required": true},
-          {"options": [["pid_optional"]], "required": false}
+          { "options": [ [ "pid_required" ] ], "required": true },
+          { "options": [ [ "pid_optional" ] ], "required": false }
         ]
       }
     },
     "pid_mdoc_crs_test2": {
       "name": "PID (mdoc) - credential_sets, two explicitly required sets",
-      "description": "mdoc counterpart of pid_sdjwt_crs_test2",
+      "description": "Requests attributes from the PID (mdoc); crednetial_sets with 2 explicitly required entries",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13043,30 +13019,30 @@
           {
             "id": "pid_required",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
             ]
           },
           {
             "id": "pid_optional",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]}
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_required"]], "required": true},
-          {"options": [["pid_optional"]], "required": true}
+          { "options": [ [ "pid_required" ] ], "required": true },
+          { "options": [ [ "pid_optional" ] ], "required": true }
         ]
       }
     },
     "pid_mdoc_crs_test3": {
       "name": "PID (mdoc) - credential_sets, two implicitly required sets",
-      "description": "mdoc counterpart of pid_sdjwt_crs_test3",
+      "description": "Requests attributes from the PID (mdoc); credential_sets with 2 implicitly required entries",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13078,30 +13054,30 @@
           {
             "id": "pid_required",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"]},
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] },
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
             ]
           },
           {
             "id": "pid_optional",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"]}
+              { "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_required"]]},
-          {"options": [["pid_optional"]]}
+          { "options": [ [ "pid_required" ] ] },
+          { "options": [ [ "pid_optional" ] ] }
         ]
       }
     },
     "pid_mdoc_crs_optional_only": {
       "name": "PID (mdoc) - single optional set",
-      "description": "The only set has required=false",
+      "description": "Requests attributes from the PID (mdoc); crdential_sets with 1 optional entry",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13113,20 +13089,20 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "given_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"required": false, "options": [["pid_mdoc_credential"]]}
+          { "required": false, "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_both_crs_explicit": {
       "name": "PID (SD-JWT + mdoc) - two credential_sets, both explicitly required",
-      "description": "One set per format",
+      "description": "One credential set per crednetial format; both sets are required",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13138,29 +13114,29 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           },
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential"]], "required": true},
-          {"options": [["pid_mdoc_credential"]], "required": true}
+          { "options": [ [ "pid_credential" ] ], "required": true },
+          { "options": [ [ "pid_mdoc_credential" ] ], "required": true }
         ]
       }
     },
     "pid_both_crs_implicit": {
       "name": "PID (SD-JWT + mdoc) - two credential_sets, both implicitly required",
-      "description": "One set per format",
+      "description": "One credential set per format, both sets are implictly required",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13172,29 +13148,29 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           },
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential"]]},
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_credential" ] ] },
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_both_crs_optional": {
       "name": "PID (SD-JWT + mdoc) - two credential_sets, mdoc set optional",
-      "description": "One set per format",
+      "description": "One set per format; 1 set is optional",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13206,29 +13182,29 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           },
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "family_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "family_name" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential"]], "required": true},
-          {"options": [["pid_mdoc_credential"]], "required": false}
+          { "options": [ [ "pid_credential" ] ], "required": true },
+          { "options": [ [ "pid_mdoc_credential" ] ], "required": false }
         ]
       }
     },
     "pid_sdjwt_single_invalid": {
       "name": "PID (SD-JWT) - single invalid claim",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (SD-JWT)",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13240,9 +13216,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["middle_name"]}
+              { "path": [ "middle_name" ] }
             ]
           }
         ]
@@ -13250,7 +13226,7 @@
     },
     "pid_sdjwt_single_invalid_cls": {
       "name": "PID (SD-JWT) - single invalid claim w/ claim_sets",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (SD-JWT); uses claim_sets",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13262,18 +13238,18 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_middle_name", "path": ["middle_name"]}
+              { "id": "c_middle_name", "path": [ "middle_name" ] }
             ],
-            "claim_sets": [["c_middle_name"]]
+            "claim_sets": [ [ "c_middle_name" ] ]
           }
         ]
       }
     },
     "pid_sdjwt_single_invalid_cs": {
       "name": "PID (SD-JWT) - single invalid claim w/ credential_sets",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (SD-JWT); uses credential_sets",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13285,20 +13261,20 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["middle_name"]}
+              { "path": [ "middle_name" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential"]]}
+          { "options": [ [ "pid_credential" ] ] }
         ]
       }
     },
     "pid_sdjwt_single_invalid_cls_cs": {
       "name": "PID (SD-JWT) - single invalid claim w/ claim_sets w/ credential_sets",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (SD-JWT); uses claim_sets & credential_sets",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13310,21 +13286,21 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_middle_name", "path": ["middle_name"]}
+              { "id": "c_middle_name", "path": [ "middle_name" ] }
             ],
             "claim_sets": [["c_middle_name"]]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_credential"]]}
+          { "options": [ [ "pid_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_single_invalid": {
       "name": "PID (mdoc) - single invalid claim",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (mdoc)",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13336,9 +13312,9 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "middle_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
             ]
           }
         ]
@@ -13346,7 +13322,7 @@
     },
     "pid_mdoc_single_invalid_cls": {
       "name": "PID (mdoc) - single invalid claim w/ claim_sets",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (mdoc); uses claim_sets",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13358,18 +13334,18 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_middle_name", "path": ["eu.europa.ec.eudi.pid.1", "middle_name"]}
+              { "id": "c_middle_name", "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
             ],
-            "claim_sets": [["c_middle_name"]]
+            "claim_sets": [ [ "c_middle_name" ] ]
           }
         ]
       }
     },
     "pid_mdoc_single_invalid_cs": {
       "name": "PID (mdoc) - single invalid claim w/ credential_sets",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (mdoc); uses credential_sets",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13381,20 +13357,20 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"path": ["eu.europa.ec.eudi.pid.1", "middle_name"]}
+              { "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_single_invalid_cls_cs": {
       "name": "PID (mdoc) - single invalid claim w/ claim_sets w/ credential_sets",
-      "description": "Requests only the non-existent middle_name",
+      "description": "Requests non-existing attribute (middle_name) from the PID (mdoc); uses claim_sets & credential_sets",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13406,15 +13382,15 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
-              {"id": "c_middle_name", "path": ["eu.europa.ec.eudi.pid.1", "middle_name"]}
+              { "id": "c_middle_name", "path": [ "eu.europa.ec.eudi.pid.1", "middle_name" ] }
             ],
-            "claim_sets": [["c_middle_name"]]
+            "claim_sets": [ [ "c_middle_name" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
@@ -13432,20 +13408,20 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_given_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_given_name", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_given_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_given_name", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
-            "claim_sets": [["c_birthdate", "c_title"], ["c_birthdate"]]
+            "claim_sets": [ [ "c_birthdate", "c_title" ], [ "c_birthdate" ] ]
           }
         ]
       }
@@ -13464,27 +13440,27 @@
           {
             "id": "de_pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"id": "c_given_name", "path": ["given_name"]},
-              {"id": "c_given_name", "path": ["family_name"]},
-              {"id": "c_birthdate", "path": ["birthdate"]},
-              {"id": "c_birth_name", "path": ["birth_name"]},
-              {"id": "c_title", "path": ["title"]},
-              {"id": "c_place_of_birth", "path": ["place_of_birth", "locality"]},
-              {"id": "c_street_address", "path": ["address", "street_address"]},
-              {"id": "c_given_name", "path": ["address", "locality"]},
-              {"id": "c_postal_code", "path": ["address", "postal_code"]},
-              {"id": "c_country", "path": ["address", "country"]}
+              { "id": "c_given_name", "path": [ "given_name" ] },
+              { "id": "c_given_name", "path": [ "family_name" ] },
+              { "id": "c_birthdate", "path": [ "birthdate" ] },
+              { "id": "c_birth_name", "path": [ "birth_name" ] },
+              { "id": "c_title", "path": [ "title" ] },
+              { "id": "c_place_of_birth", "path": [ "place_of_birth", "locality" ] },
+              { "id": "c_street_address", "path": [ "address", "street_address" ] },
+              { "id": "c_given_name", "path": [ "address", "locality" ] },
+              { "id": "c_postal_code", "path": [ "address", "postal_code" ] },
+              { "id": "c_country", "path": [ "address", "country" ] }
             ],
-            "claim_sets": [["c_given_name", "c_title"], ["c_given_name"]]
+            "claim_sets": [ [ "c_given_name", "c_title" ], [ "c_given_name" ] ]
           }
         ]
       }
     },
     "pid_mdoc_age18_v_cls": {
       "name": "PID (mdoc) - age_over_18 w/ values - claim_sets",
-      "description": "pid_mdoc_age18_v with claim_sets",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering with values; uses claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13496,22 +13472,22 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": [true]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ true ]
               }
             ],
-            "claim_sets": [["claim_age18"]]
+            "claim_sets": [ [ "claim_age18" ] ]
           }
         ]
       }
     },
     "pid_mdoc_age18_v_cs": {
       "name": "PID (mdoc) - age_over_18 w/ values - credential_sets",
-      "description": "pid_mdoc_age18_v with credential_sets",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering with values; uses credential_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13523,24 +13499,24 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": [true]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ true ]
               }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_age18_v_cls_cs": {
       "name": "PID (mdoc) - age_over_18 w/ values - claim_sets + credential_sets",
-      "description": "pid_mdoc_age18_v with claim_sets + credential_sets",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering with values; uses claim_sets & credential_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13552,25 +13528,25 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": [true]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ true ]
               }
             ],
-            "claim_sets": [["claim_age18"]]
+            "claim_sets": [ [ "claim_age18" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_age18_v_multi": {
       "name": "PID (mdoc) - age_over_18 w/ values - several values",
-      "description": "pid_mdoc_age18_v with several values",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering via values, with several values",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13582,12 +13558,12 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": [false, true]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ false, true ]
               }
             ]
           }
@@ -13596,7 +13572,7 @@
     },
     "pid_mdoc_age18_v_incorrect_cls": {
       "name": "PID (mdoc) - age_over_18 w/ incorrect values - claim_sets",
-      "description": "pid_mdoc_age18_v_incorrect with claim_sets",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering via values with claim_sets; incorrect value provided",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13608,22 +13584,22 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": ["true"]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ "true" ]
               }
             ],
-            "claim_sets": [["claim_age18"]]
+            "claim_sets": [ [ "claim_age18" ] ]
           }
         ]
       }
     },
     "pid_mdoc_age18_v_incorrect_cs": {
       "name": "PID (mdoc) - age_over_18 w/ incorrect values - credential_sets",
-      "description": "pid_mdoc_age18_v_incorrect with credential_sets",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering via values with credential_sets; incorrect value provided",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13635,24 +13611,24 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": ["true"]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ "true" ]
               }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          {"options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_age18_v_incorrect_cls_cs": {
       "name": "PID (mdoc) - age_over_18 w/ incorrect values - claim_sets + credential_sets",
-      "description": "pid_mdoc_age18_v_incorrect with claim_sets + credential_sets",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering via values with claim_sets & credential_sets; incorrect value provided",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13664,25 +13640,25 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": ["true"]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ "true" ]
               }
             ],
-            "claim_sets": [["claim_age18"]]
+            "claim_sets": [ [ "claim_age18" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          {"options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_age18_v_incorrect_multi": {
       "name": "PID (mdoc) - age_over_18 w/ incorrect values - several values",
-      "description": "pid_mdoc_age18_v_incorrect with several values",
+      "description": "Requests boolean age claim from the PID (mdoc); filtering via values with several values; incorrect values provided",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13694,12 +13670,12 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_age18",
-                "path": ["eu.europa.ec.eudi.pid.de.1", "age_over_18"],
-                "values": ["true", "false"]
+                "path": [ "eu.europa.ec.eudi.pid.de.1", "age_over_18" ],
+                "values": [ "true", "false" ]
               }
             ]
           }
@@ -13708,7 +13684,7 @@
     },
     "pid_mdoc_given_name_v_cls": {
       "name": "PID (mdoc) - given_name via values - claim_sets",
-      "description": "pid_mdoc_given_name_v with claim_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values with several values; uses claim_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13720,22 +13696,22 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["ERIKA"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "ERIKA" ]
               }
             ],
-            "claim_sets": [["claim_given_name"]]
+            "claim_sets": [ [ "claim_given_name" ] ]
           }
         ]
       }
     },
     "pid_mdoc_given_name_v_cs": {
       "name": "PID (mdoc) - given_name via values - credential_sets",
-      "description": "pid_mdoc_given_name_v with credential_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values with several values; uses credential_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13747,24 +13723,24 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["ERIKA"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "ERIKA" ]
               }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_given_name_v_cls_cs": {
       "name": "PID (mdoc) - given_name via values - claim_sets + credential_sets",
-      "description": "pid_mdoc_given_name_v with claim_sets + credential_sets",
+      "description": " Requests claim from the PID (mdoc); filtering via values with several values; users claim_sets + credential_sets",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13776,25 +13752,25 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["ERIKA"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "ERIKA" ]
               }
             ],
-            "claim_sets": [["claim_given_name"]]
+            "claim_sets": [ [ "claim_given_name" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_given_name_v_multi": {
       "name": "PID (mdoc) - given_name via values - several values",
-      "description": "pid_mdoc_given_name_v with several values",
+      "description": "Requests claim from the PID (mdoc); filtering via values with several value options provided",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13806,12 +13782,12 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["KLAUS", "ERIKA"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "KLAUS", "ERIKA" ]
               }
             ]
           }
@@ -13820,7 +13796,7 @@
     },
     "pid_mdoc_given_name_v2_cls": {
       "name": "PID (mdoc) - given_name via values - claim_sets",
-      "description": "pid_mdoc_given_name_v2 with claim_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values; incorrect value case provided; with claim_sets",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -13831,22 +13807,22 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["Erika"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "Erika" ]
               }
             ],
-            "claim_sets": [["claim_given_name"]]
+            "claim_sets": [ [ "claim_given_name" ] ]
           }
         ]
       }
     },
     "pid_mdoc_given_name_v2_cs": {
       "name": "PID (mdoc) - given_name via values - credential_sets",
-      "description": "pid_mdoc_given_name_v2 with credential_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values; incorrect value case provided; with credential_sets",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -13857,24 +13833,24 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["Erika"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "Erika" ]
               }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_given_name_v2_cls_cs": {
       "name": "PID (mdoc) - given_name via values - claim_sets + credential_sets",
-      "description": "pid_mdoc_given_name_v2 with claim_sets + credential_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values; incorrect value case provided; with claim_sets + credential_sets",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
@@ -13885,25 +13861,25 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["Erika"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "Erika" ]
               }
             ],
-            "claim_sets": [["claim_given_name"]]
+            "claim_sets": [ [ "claim_given_name" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_given_name_v2_multi": {
       "name": "PID (mdoc) - given_name via values - several values",
-      "description": "pid_mdoc_given_name_v2 with several values",
+      "description": "Requests claim from the PID (mdoc); filtering via values; incorrect value case provided; with several values (one correct option provided)",
       "expectedOutcome": "success",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13915,12 +13891,12 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["Erika", "ERIKA"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "Erika", "ERIKA" ]
               }
             ]
           }
@@ -13929,7 +13905,7 @@
     },
     "pid_mdoc_given_name_v3_cls": {
       "name": "PID (mdoc) - given_name via values - claim_sets",
-      "description": "pid_mdoc_given_name_v3 with claim_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values; with claim_sets; correct casing, but value can't be satisfied",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13941,22 +13917,22 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["KLAUS"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "KLAUS" ]
               }
             ],
-            "claim_sets": [["claim_given_name"]]
+            "claim_sets": [ [ "claim_given_name" ] ]
           }
         ]
       }
     },
     "pid_mdoc_given_name_v3_cs": {
       "name": "PID (mdoc) - given_name via values - credential_sets",
-      "description": "pid_mdoc_given_name_v3 with credential_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values; with credential_sets; correct value casing but value can't be satisfied",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13968,24 +13944,24 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["KLAUS"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "KLAUS" ]
               }
             ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_given_name_v3_cls_cs": {
       "name": "PID (mdoc) - given_name via values - claim_sets + credential_sets",
-      "description": "pid_mdoc_given_name_v3 with claim_sets + credential_sets",
+      "description": "Requests claim from the PID (mdoc); filtering via values; with claim_sets + credential_sets; correct value casing but value can't be satisfied",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -13997,25 +13973,25 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["KLAUS"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "KLAUS" ]
               }
             ],
-            "claim_sets": [["claim_given_name"]]
+            "claim_sets": [ [ "claim_given_name" ] ]
           }
         ],
         "credential_sets": [
-          {"options": [["pid_mdoc_credential"]]}
+          { "options": [ [ "pid_mdoc_credential" ] ] }
         ]
       }
     },
     "pid_mdoc_given_name_v3_multi": {
       "name": "PID (mdoc) - given_name via values - several values",
-      "description": "pid_mdoc_given_name_v3 with several values",
+      "description": "Requests claim from the PID (mdoc); filtering via values; with several values; correct value casing but none of the values can be satisfied",
       "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
@@ -14027,12 +14003,12 @@
           {
             "id": "pid_mdoc_credential",
             "format": "mso_mdoc",
-            "meta": {"doctype_value": "eu.europa.ec.eudi.pid.1"},
+            "meta": { "doctype_value": "eu.europa.ec.eudi.pid.1" },
             "claims": [
               {
                 "id": "claim_given_name",
-                "path": ["eu.europa.ec.eudi.pid.1", "given_name"],
-                "values": ["KLAUS", "HANS"]
+                "path": [ "eu.europa.ec.eudi.pid.1", "given_name" ],
+                "values": [ "KLAUS", "HANS" ]
               }
             ]
           }
@@ -14047,15 +14023,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "payloadOverrides": {"verifier_info": null},
+      "payloadOverrides": { "verifier_info": null },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14070,15 +14046,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"registrationCert": "badSignature"},
+      "testBehavior": { "registrationCert": "badSignature" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14093,15 +14069,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"registrationCert": "unknownIssuer"},
+      "testBehavior": { "registrationCert": "unknownIssuer" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14116,15 +14092,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "payloadOverrides": {"verifier_info": [{"format": "registration_cert", "data": "not-a-jwt"}]},
+      "payloadOverrides": { "verifier_info": [ { "format": "registration_cert", "data": "not-a-jwt" } ] },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14144,9 +14120,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14159,16 +14135,16 @@
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
-        "registrationCertificate": "certs/registration_certificate_other_rp.jwt"
+        "registrationCertificate": "certs/registration_cert_other_rp.jwt"
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14188,9 +14164,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14205,15 +14181,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"requestSignature": "broken"},
+      "testBehavior": { "requestSignature": "broken" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14228,15 +14204,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"urlScheme": "haip-vp"},
+      "testBehavior": { "urlScheme": "haip-vp" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14245,21 +14221,21 @@
     "flow_scheme_eu_eaap": {
       "name": "Flow - eu-eaap:// scheme",
       "description": "Launch link uses eu-eaap://",
-      "expectedOutcome": "success",
+      "expectedOutcome": "error",
       "certs": {
         "accessCertificate": "certs/access_certificate_03.cer",
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"urlScheme": "eu-eaap"},
+      "testBehavior": { "urlScheme": "eu-eaap" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14275,16 +14251,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "requestUri": {"status": 404, "body": "{\"error\":\"invalid_request\"}"}
+        "requestUri": { "status": 404, "body": "{\"error\":\"invalid_request\"}" }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14300,16 +14276,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "requestUri": {"status": 410, "body": "{\"error\":\"invalid_request\"}"}
+        "requestUri": { "status": 410, "body": "{\"error\":\"invalid_request\"}" }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14325,16 +14301,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "requestUri": {"status": 500, "body": "{\"error\":\"invalid_request\"}"}
+        "requestUri": { "status": 500, "body": "{\"error\":\"invalid_request\"}" }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14350,16 +14326,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "requestUri": {"status": 200, "contentType": "application/oauth-authz-req+jwt", "body": "not-a-jwt"}
+        "requestUri": { "status": 200, "contentType": "application/oauth-authz-req+jwt", "body": "not-a-jwt" }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14374,16 +14350,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "requestUri": {"contentType": "text/plain"}
+        "requestUri": { "contentType": "text/plain" }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14398,15 +14374,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"linkClientId": "x509_hash:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
+      "testBehavior": { "linkClientId": "x509_hash:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14421,15 +14397,15 @@
         "accessPrivateKey": "certs/access_certificate_key_03.pem",
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
-      "testBehavior": {"clientId": "x509_hash:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
+      "testBehavior": { "clientId": "x509_hash:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14447,7 +14423,7 @@
       "testBehavior": {
         "responseUri": {
           "status": 400,
-          "body": {"error": "server_error"}
+          "body": { "error": "server_error" }
         }
       },
       "dcqlQuery": {
@@ -14455,9 +14431,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14475,7 +14451,7 @@
       "testBehavior": {
         "responseUri": {
           "status": 500,
-          "body": {"error": "server_error"}
+          "body": { "error": "server_error" }
         }
       },
       "dcqlQuery": {
@@ -14483,9 +14459,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14501,7 +14477,7 @@
       },
       "testBehavior": {
         "responseUri": {
-          "body": {}
+          "body": { }
         }
       },
       "dcqlQuery": {
@@ -14509,9 +14485,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14527,7 +14503,7 @@
       },
       "testBehavior": {
         "responseUri": {
-          "body": {"redirect_uri": "https://example.com/"}
+          "body": { "redirect_uri": "https://example.com/" }
         }
       },
       "dcqlQuery": {
@@ -14535,9 +14511,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14553,7 +14529,7 @@
       },
       "testBehavior": {
         "responseUri": {
-          "body": {"redirect_uri": "http://example.com/"}
+          "body": { "redirect_uri": "http://example.com/" }
         }
       },
       "dcqlQuery": {
@@ -14561,9 +14537,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14578,16 +14554,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "clientMetadata": {"encrypted_response_enc_values_supported": ["A128GCM"]}
+        "clientMetadata": { "encrypted_response_enc_values_supported": [ "A128GCM" ] }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14602,16 +14578,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "clientMetadata": {"encrypted_response_enc_values_supported": ["A256GCM"]}
+        "clientMetadata": { "encrypted_response_enc_values_supported": [ "A256GCM" ] }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14627,16 +14603,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "clientMetadata": {"encrypted_response_enc_values_supported": null}
+        "clientMetadata": { "encrypted_response_enc_values_supported": null }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14652,16 +14628,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "clientMetadata": {"encrypted_response_enc_values_supported": ["XYZ-UNSUPPORTED"]}
+        "clientMetadata": { "encrypted_response_enc_values_supported": [ "XYZ-UNSUPPORTED" ] }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14681,9 +14657,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14699,16 +14675,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "clientMetadata": {"jwks": null}
+        "clientMetadata": { "jwks": null }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14725,7 +14701,7 @@
       "testBehavior": {
         "clientMetadata": {
           "vp_formats_supported": {
-            "dc+sd-jwt": {"sd-jwt_alg_values": ["ES384"], "kb-jwt_alg_values": ["ES384"]}
+            "dc+sd-jwt": { "sd-jwt_alg_values": [ "ES384" ], "kb-jwt_alg_values": [ "ES384" ] }
           }
         }
       },
@@ -14734,9 +14710,9 @@
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
@@ -14751,16 +14727,16 @@
         "registrationCertificate": "certs/registration_certificate_pid_sd_jwt_full.jwt"
       },
       "testBehavior": {
-        "clientMetadata": {"vp_formats_supported": null}
+        "clientMetadata": { "vp_formats_supported": null }
       },
       "dcqlQuery": {
         "credentials": [
           {
             "id": "pid_credential",
             "format": "dc+sd-jwt",
-            "meta": {"vct_values": ["urn:eudi:pid:de:1"]},
+            "meta": { "vct_values": [ "urn:eudi:pid:de:1" ] },
             "claims": [
-              {"path": ["given_name"]}
+              { "path": [ "given_name" ] }
             ]
           }
         ]
