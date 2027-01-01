@@ -1,11 +1,6 @@
 # DCQL Credential and Claim Filtering Guide
 
-How to select credentials and claims in an OpenID4VP presentation request with `claims`, `values`, `claim_sets` and `credential_sets`: how these mechanisms work together, where they are misunderstood, what they cannot do, and what wallets really make of them.
-
-- **Normative basis:** OpenID for Verifiable Presentations 1.0 (Final), section 6 "Digital Credentials Query Language". HAIP 1.0 applies on top of it. Clarifications come from the editor's drafts of "1.0 incorporating errata set 1" and of 1.1 (repository state of 21 December 2026). Section 19 lists the differences.
-- **Examples:** German PID (SD-JWT VC `urn:eudi:pid:de:1`, mdoc `eu.europa.ec.eudi.pid.1`). Types under `https://example.com/…` are fictional.
-- **Attribute data:** German PID Rulebook 1.0.1 and German mDL Attestation Rulebook 0.0.6 (draft), see section 15.
-- **Status:** 27 December 2026.
+Objective: how to select credentials and claims in an OpenID4VP presentation request with `claims`, `values`, `claim_sets` and `credential_sets`: how these mechanisms work together, where they are misunderstood, what they cannot do, and what wallets really make of them.
 
 How to read this guide:
 
@@ -2679,24 +2674,3 @@ A schema cannot compare values with each other. Add these checks in code:
 | **Selectively disclosable** | the claim can be left out of a presentation without breaking the signature |
 | **`vct`** | type of an SD-JWT VC. In mdoc: document type |
 | **Verifier** | whoever requests and checks the credentials. In EUDI terms: relying party |
-
----
-
-## References
-
-- [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html): sections 6 (DCQL), 7 (claims path pointer), 8 (response), security and privacy considerations, appendix B (formats)
-- [OpenID4VC High Assurance Interoperability Profile 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0-final.html)
-- [German developer guide: PID reference](https://bmi.usercontent.opencode.de/eudi-wallet/developer-guide/resources/pid_reference/)
-- [German developer guide: PID verifier guidelines](https://bmi.usercontent.opencode.de/eudi-wallet/developer-guide/rp/policies/pid_verifier_guidelines/)
-- [German developer guide: registration certificate](https://bmi.usercontent.opencode.de/eudi-wallet/developer-guide/rp/guide/presentation/registrar_certificate_usage/)
-- [EU reference implementation, Android wallet core](https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core/blob/main/README.md)
-- [Credential pooling attacks and CRESTA (arXiv preprint)](https://arxiv.org/pdf/2610.41655)
-- German PID Rulebook (PID-DE) 1.0.1; [published version](https://bmi.usercontent.opencode.de/eudi-wallet/eidas-2.0-architekturkonzept/content/features/PID/german-pid-rulebook/)
-- Attestation Rulebook for the German Mobile Driving Licence 0.0.6 (draft), Kraftfahrt-Bundesamt
-- [German developer guide: PID reference (second page)](https://bmi.usercontent.opencode.de/eudi-wallet/developer-guide/rp/pid_reference/)
-- [OpenID4VP repository with the editor's drafts](https://github.com/openid/OpenID4VP) (state `0b0e68b`, 21 December 2026)
-- [SD-JWT-based Verifiable Digital Credentials, draft 25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25): `aka_vcts`, claims that cannot be hidden
-- [German wallet app for Android](https://github.com/german-national-wallet/de-eudi-wallet-android), [wallet core](https://github.com/german-national-wallet/eudi-lib-android-wallet-core/tree/develop-0.30.2)
-- [German wallet app for iOS](https://github.com/german-national-wallet/de-eudi-wallet-ios), [wallet kit](https://github.com/german-national-wallet/de-eudi-lib-ios-wallet-kit)
-- [d-you wallet: frequently asked questions](https://d-you.gov.de/faq)
-- [inFranken: what is still open for d-you](https://www.infranken.de/ratgeber/verbraucher/digitaler-personalausweis-ab-2-januar-d-you-eudi-wallet-fuehrerschein-datenschutz-art-6403915)
